@@ -29,9 +29,9 @@
   --ll-body-size: 0.99rem;
 }
 
-[data-marker="cobalt"] {
-  --ll-marker: #2563eb;
-  --ll-marker-soft: rgba(37, 99, 235, 0.13);
+[data-marker="black"] {
+  --ll-marker: #1f1b18;
+  --ll-marker-soft: rgba(31, 27, 24, 0.11);
 }
 [data-marker="coral"] {
   --ll-marker: #c2412d;
@@ -133,6 +133,52 @@ h1, h2, h3, h4, .ll-hand {
   align-items: center;
   justify-content: space-between;
   gap: 0.9rem;
+}
+
+.ll-brand-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.ll-brand-btn {
+  width: 38px;
+  height: 38px;
+  padding: 4px;
+  background: var(--ll-paper-card);
+  border: 1.8px solid var(--ll-ink);
+  border-radius: 8px 10px 7px 9px;
+  box-shadow: 2px 2px 0 var(--ll-ink);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.ll-brand-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--ll-ink);
+}
+
+.ll-brand-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--ll-ink);
+}
+
+.ll-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.ll-nav-sep {
+  color: rgba(31, 27, 24, 0.28);
+  font-weight: 600;
+  user-select: none;
 }
 
 .ll-breadcrumbs {
@@ -334,10 +380,12 @@ h1, h2, h3, h4, .ll-hand {
 }
 
 mark.ll-hi {
-  background: linear-gradient(104deg, rgba(246, 223, 123, 0) 0.9%, var(--ll-hi) 2.4%, rgba(246, 223, 123, 0.75) 95%, rgba(246, 223, 123, 0) 98%);
+  background: linear-gradient(104deg, rgba(246, 223, 123, 0) 0.9%, var(--ll-hi) 2.4%, rgba(246, 223, 123, 0.78) 95%, rgba(246, 223, 123, 0) 98%);
   color: var(--ll-ink);
-  padding: 0.05rem 0.35rem;
+  padding: 0.06rem 0.32rem;
   border-radius: 4px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 
 /* ── Taped Memo Alerts ── */
@@ -634,9 +682,51 @@ mark.ll-hi {
 .ll-formula-eq {
   font-family: var(--ll-font-mono);
   font-size: 0.84rem;
-  line-height: 1.5;
+  line-height: 1.55;
   color: var(--ll-ink);
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.ll-preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.15rem;
+}
+
+.ll-def-list {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  font-size: 0.93rem;
+}
+
+.ll-def-list > div:not(.ll-alert) {
+  padding: 0.6rem 0.75rem;
+  background: var(--ll-paper);
+  border: 1.4px dashed rgba(31, 27, 24, 0.22);
+  border-radius: 6px;
+  line-height: 1.55;
+}
+
+.ll-calc-lines li .ll-mono,
+.ll-formula .ll-mono,
+.ll-table td .ll-mono,
+code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.ll-grid-2 > *,
+.ll-grid-3 > *,
+.ll-calc-grid > *,
+.ll-scenario-triad > *,
+.ll-calc-step,
+.ll-acc-item,
+.ll-acc-body {
+  min-width: 0;
 }
 
 .ll-chip-row {
@@ -784,13 +874,26 @@ mark.ll-hi {
     font-size: 0.95rem;
   }
 
-  #sim-presets {
+  #sim-presets,
+  .ll-preset-row {
     flex-direction: column;
   }
 
-  #sim-presets .ll-btn {
+  #sim-presets .ll-btn,
+  .ll-preset-row .ll-btn {
     width: 100%;
     justify-content: flex-start;
+    text-align: left;
+  }
+
+  .ll-def-list > div:not(.ll-alert) {
+    padding: 0.55rem 0.65rem;
+    font-size: 0.9rem;
+  }
+
+  .ll-calc-lines li {
+    padding: 0.45rem 0.55rem;
+    font-size: 0.88rem;
   }
 
   .ll-acc-trigger {
@@ -823,6 +926,10 @@ mark.ll-hi {
     box-shadow: none;
     background: transparent;
     overflow: visible;
+  }
+
+  .ll-table-wrap.ll-sketch > svg.ll-ink-border {
+    display: none;
   }
 
   .ll-table,

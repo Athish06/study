@@ -1,31 +1,45 @@
 <!DOCTYPE html>
-<html lang="en" data-marker="forest" data-density="notebook">
+<html lang="en" data-marker="forest" data-density="compact">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Engineering Study Notebook — Projects</title>
+  <title>Projects</title>
+  <link rel="icon" type="image/png" href="./logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=JetBrains+Mono:wght@400;600&family=Patrick+Hand&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=JetBrains+Mono:wght@400;600&family=Patrick+Hand&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
   <link rel="stylesheet" href="./looseleaf.css" />
 </head>
+
 <body>
   <!-- Clean Top Stationery Bar (No Sidebar) -->
   <header class="ll-topbar">
     <div class="ll-topbar-inner">
-      <nav class="ll-breadcrumbs" id="breadcrumbs" aria-label="Navigation Path">
-        <span class="ll-crumb-current">Projects</span>
-      </nav>
+      <div class="ll-brand-nav">
+        <button type="button" class="ll-brand-btn" data-nav="projects" aria-label="Home — Projects" title="Projects Home">
+          <img src="./logo.png" alt="Logo" class="ll-logo-img" />
+        </button>
+        <span class="ll-nav-sep" aria-hidden="true">|</span>
+        <nav class="ll-breadcrumbs" id="breadcrumbs" aria-label="Navigation Path">
+          <span class="ll-crumb-current">Projects</span>
+        </nav>
+      </div>
 
       <div class="ll-controls-inline">
         <div class="ll-swatches" role="group" aria-label="Marker ink color">
           <span style="font-size:0.82rem; color:var(--ll-ink-muted); margin-right:0.2rem;">Ink:</span>
-          <button class="ll-swatch active" type="button" data-marker-pick="forest" style="background:#2f7d6b;" title="Forest Ink"></button>
-          <button class="ll-swatch" type="button" data-marker-pick="cobalt" style="background:#2563eb;" title="Cobalt Ink"></button>
-          <button class="ll-swatch" type="button" data-marker-pick="coral" style="background:#c2412d;" title="Coral Ink"></button>
-          <button class="ll-swatch" type="button" data-marker-pick="ochre" style="background:#b45309;" title="Ochre Ink"></button>
+          <button class="ll-swatch active" type="button" data-marker-pick="forest" style="background:#2f7d6b;"
+            title="Forest Ink"></button>
+          <button class="ll-swatch" type="button" data-marker-pick="black" style="background:#1f1b18;"
+            title="Black Ink"></button>
+          <button class="ll-swatch" type="button" data-marker-pick="coral" style="background:#c2412d;"
+            title="Coral Ink"></button>
+          <button class="ll-swatch" type="button" data-marker-pick="ochre" style="background:#b45309;"
+            title="Ochre Ink"></button>
         </div>
-        <button class="ll-btn" id="density-toggle-btn" type="button" style="font-size:0.88rem; padding:0.28rem 0.72rem;">Notebook</button>
       </div>
     </div>
   </header>
@@ -41,7 +55,8 @@
           <span class="ll-badge">Click to Open</span>
         </div>
         <div class="ll-grid-3">
-          <button type="button" class="ll-card ll-card-clickable ll-sketch ll-sketch-accent" data-seed="102" data-open-project="whatsapp-crm">
+          <button type="button" class="ll-card ll-card-clickable ll-sketch ll-sketch-accent" data-seed="102"
+            data-open-project="whatsapp-crm">
             <div>
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
                 <span class="ll-badge ll-badge-marker">Project 01</span>
@@ -49,11 +64,13 @@
               </div>
               <h3 style="font-size:1.55rem; margin-bottom:0.4rem;">WhatsApp CRM</h3>
               <p style="margin:0; font-size:0.92rem; color:var(--ll-ink-muted);">
-                Smart customer segmentation, behavioral product insights, scored offer matching, and throttled batch delivery.
+                Smart customer segmentation, behavioral product insights, scored offer matching, and throttled batch
+                delivery.
               </p>
             </div>
-            <div style="display:flex; justify-content:space-between; align-items:center; padding-top:0.6rem; border-top:1.5px dashed rgba(31,27,24,0.2);">
-              <span class="ll-mono" style="font-size:0.82rem; color:var(--ll-ink-muted);">1 logic ready</span>
+            <div
+              style="display:flex; justify-content:space-between; align-items:center; padding-top:0.6rem; border-top:1.5px dashed rgba(31,27,24,0.2);">
+              <span class="ll-mono" style="font-size:0.82rem; color:var(--ll-ink-muted);">2 logics ready</span>
               <span class="ll-hand" style="font-weight:700; color:var(--ll-marker);">Open Project &rarr;</span>
             </div>
           </button>
@@ -104,7 +121,8 @@
         </div>
         <h1>WhatsApp CRM — Core Logics</h1>
         <p class="ll-lead">
-          Choose a core logic inside WhatsApp CRM to inspect how it works, step-by-step math calculations, real failure stories, and improvements.
+          Choose a core logic inside WhatsApp CRM to inspect how it works, step-by-step math calculations, real failure
+          stories, and improvements.
         </p>
       </section>
 
@@ -114,7 +132,8 @@
           <span class="ll-badge">Select a Module</span>
         </div>
         <div class="ll-grid-3">
-          <button type="button" class="ll-card ll-card-clickable ll-sketch ll-sketch-accent" data-seed="202" data-open-module="segmentation">
+          <button type="button" class="ll-card ll-card-clickable ll-sketch ll-sketch-accent" data-seed="202"
+            data-open-module="segmentation">
             <div>
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
                 <span class="ll-badge ll-badge-marker">Logic 01</span>
@@ -122,30 +141,38 @@
               </div>
               <h3 style="font-size:1.5rem; margin-bottom:0.45rem;">Customer Segmentation</h3>
               <p style="margin:0; font-size:0.92rem; color:var(--ll-ink-muted);">
-                Grouping buyers into VIP Champions, At-Risk, Potential (Bulk), Loyal (Frequent), and Occasional — comparing Rigid RFM+B vs. Adaptive Percentile &amp; Pace Churn.
+                Grouping buyers into VIP Champions, At-Risk, Potential (Bulk), Loyal (Frequent), and Occasional —
+                comparing Rigid RFM+B vs. Adaptive Percentile &amp; Pace Churn.
               </p>
             </div>
-            <div style="display:flex; justify-content:space-between; align-items:center; padding-top:0.6rem; border-top:1.5px dashed rgba(31,27,24,0.2);">
-              <span class="ll-mono" style="font-size:0.82rem; color:var(--ll-ink-muted);">Dictionary · Old · Adaptive</span>
+            <div
+              style="display:flex; justify-content:space-between; align-items:center; padding-top:0.6rem; border-top:1.5px dashed rgba(31,27,24,0.2);">
+              <span class="ll-mono" style="font-size:0.82rem; color:var(--ll-ink-muted);">Dictionary · Old ·
+                Adaptive</span>
               <span class="ll-hand" style="font-weight:700; color:var(--ll-marker);">Open Logic &rarr;</span>
             </div>
           </button>
 
-          <div class="ll-card ll-card-kraft ll-card-clickable ll-card-disabled ll-sketch" data-seed="203">
+          <button type="button" class="ll-card ll-card-clickable ll-sketch ll-sketch-accent" data-seed="203"
+            data-open-module="offers">
             <div>
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
-                <span class="ll-badge">Logic 02</span>
-                <span class="ll-badge">Coming Next</span>
+                <span class="ll-badge ll-badge-marker">Logic 02</span>
+                <span class="ll-badge ll-badge-amber">3 Sections</span>
               </div>
-              <h3 style="font-size:1.5rem; margin-bottom:0.45rem;">Behavioral Profiler &amp; Offer Matching</h3>
+              <h3 style="font-size:1.5rem; margin-bottom:0.45rem;">Offer Matching &amp; Smart Upselling</h3>
               <p style="margin:0; font-size:0.92rem; color:var(--ll-ink-muted);">
-                Category affinity, basket-lift pairing, 3-stage scored offer engine, and smart template hydration.
+                Offer creation, Fixed vs. Automated campaigns, Old 6-Layer Waterfall vs. New 3-Stage Scored Engine,
+                Combined Bundle Overlap Gate, Two-Tier Basket Lift, and 2-Track Upsell.
               </p>
             </div>
-            <div style="padding-top:0.6rem; border-top:1.5px dashed rgba(31,27,24,0.2);">
-              <span class="ll-mono" style="font-size:0.82rem; color:var(--ll-ink-muted);">To be added</span>
+            <div
+              style="display:flex; justify-content:space-between; align-items:center; padding-top:0.6rem; border-top:1.5px dashed rgba(31,27,24,0.2);">
+              <span class="ll-mono" style="font-size:0.82rem; color:var(--ll-ink-muted);">Dictionary · Old ·
+                New</span>
+              <span class="ll-hand" style="font-weight:700; color:var(--ll-marker);">Open Logic &rarr;</span>
             </div>
-          </div>
+          </button>
 
           <div class="ll-card ll-card-kraft ll-card-clickable ll-card-disabled ll-sketch" data-seed="204">
             <div>
@@ -186,12 +213,16 @@
       <!-- 3 Clean Clickable Sections -->
       <section class="ll-card ll-sketch" data-seed="302">
         <div class="ll-tabs-bar" role="tablist" aria-label="Segmentation Sections">
-          <button class="ll-tab-btn" role="tab" aria-selected="true" data-seg-tab="dictionary" type="button">1. Term Dictionary</button>
-          <button class="ll-tab-btn" role="tab" aria-selected="false" data-seg-tab="old-rfmb" type="button">2. Rigid RFM+B (Old Logic)</button>
-          <button class="ll-tab-btn" role="tab" aria-selected="false" data-seg-tab="adaptive" type="button">3. Adaptive Logic (New Logic)</button>
+          <button class="ll-tab-btn" role="tab" aria-selected="true" data-seg-tab="dictionary" type="button">1. Term
+            Dictionary</button>
+          <button class="ll-tab-btn" role="tab" aria-selected="false" data-seg-tab="old-rfmb" type="button">2. Rigid
+            RFM+B (Old Logic)</button>
+          <button class="ll-tab-btn" role="tab" aria-selected="false" data-seg-tab="adaptive" type="button">3. Adaptive
+            Logic (New Logic)</button>
         </div>
         <p style="margin:0.85rem 0 0; font-size:0.9rem; color:var(--ll-ink-muted);">
-          Currently showing: <strong id="active-sec-label">1. Term Dictionary</strong>. Click any tab above to switch sections.
+          Currently showing: <strong id="active-sec-label">1. Term Dictionary</strong>. Click any tab above to switch
+          sections.
         </p>
       </section>
 
@@ -213,21 +244,30 @@
                 <span class="ll-badge ll-badge-danger">Old System</span>
               </div>
               <dl style="margin:0; display:flex; flex-direction:column; gap:0.75rem; font-size:0.93rem;">
-                <div><strong>Recency (R):</strong> How many days have passed since the customer's most recent purchase. Smaller is fresher.</div>
-                <div><strong>Frequency (F):</strong> How many separate calendar days a customer visited and bought something.</div>
-                <div><strong>Monetary (M):</strong> Total amount of money a customer spent across all their purchases.</div>
+                <div><strong>Recency (R):</strong> How many days have passed since the customer's most recent purchase.
+                  Smaller is fresher.</div>
+                <div><strong>Frequency (F):</strong> How many separate calendar days a customer visited and bought
+                  something.</div>
+                <div><strong>Monetary (M):</strong> Total amount of money a customer spent across all their purchases.
+                </div>
                 <div><strong>Bulkiness (B):</strong> Typical quantity of units a customer buys per order or visit.</div>
-                <div class="ll-alert ll-alert-danger ll-sketch ll-sketch-danger" data-seed="312" style="margin-top:0.25rem;">
+                <div class="ll-alert ll-alert-danger ll-sketch ll-sketch-danger" data-seed="312"
+                  style="margin-top:0.25rem;">
                   <p class="ll-alert-title">What Are Receipt Lines?</p>
                   <p style="margin:0; font-size:0.92rem;">
                     Each individual product row printed on a customer's bill or transaction sheet.
-                    For example, if one customer walks in on Tuesday afternoon and buys 6 different products in a single basket (milk, bread, soap, oil, rice, tea), the billing sheet records <strong>6 separate receipt lines</strong> even though the customer only made <strong>1 store visit</strong>.
-                    Dividing total units by receipt lines instead of unique visits shrank real multi-item bulk baskets down toward 1.0.
+                    For example, if one customer walks in on Tuesday afternoon and buys 6 different products in a single
+                    basket (milk, bread, soap, oil, rice, tea), the billing sheet records <strong>6 separate receipt
+                      lines</strong> even though the customer only made <strong>1 store visit</strong>.
+                    <mark class="ll-hi">Dividing total units by receipt lines instead of unique visits shrank real multi-item bulk baskets down toward 1.0.</mark>
                   </p>
                 </div>
-                <div><strong>Quintile Buckets (1 to 5):</strong> Slicing all customers into five equal 20% groups from bottom (1) to top (5).</div>
-                <div><strong>Shop Average (Arithmetic Mean) Bulkiness:</strong> Adding everyone's bulkiness together and dividing by customer count — easily dragged upward by a single huge order.</div>
-                <div><strong>Waterfall Gates:</strong> A strict top-to-bottom checklist where each customer stops at the very first matching rule.</div>
+                <div><strong>Quintile Buckets (1 to 5):</strong> Slicing all customers into five equal 20% groups from
+                  bottom (1) to top (5).</div>
+                <div><strong>Shop Average (Arithmetic Mean) Bulkiness:</strong> Adding everyone's bulkiness together and
+                  dividing by customer count — easily dragged upward by a single huge order.</div>
+                <div><strong>Waterfall Gates:</strong> A strict top-to-bottom checklist where each customer stops at the
+                  very first matching rule.</div>
               </dl>
             </div>
 
@@ -238,21 +278,34 @@
                 <span class="ll-badge ll-badge-marker">New System</span>
               </div>
               <dl style="margin:0; display:flex; flex-direction:column; gap:0.75rem; font-size:0.93rem;">
-                <div><strong>Snapshot Today:</strong> The latest purchase date present in the shop's uploaded history, used as the anchor so historical uploads evaluate consistently.</div>
-                <div><strong>Unique Shopping Days (Visits):</strong> Counting distinct calendar dates a customer bought something. Six items bought in one afternoon still count as <strong>1 visit</strong>.</div>
-                <div><strong>Percentile Rank (0% to 100%):</strong> Where a customer stands relative to everyone else in the same shop (100% = top, 50% = dead center). Tied customers share the average rank.</div>
-                <div><strong>Composite Value Score:</strong> Equal average of a customer's Recency %, Frequency %, and Monetary % (0% to 100%).</div>
-                <div class="ll-alert ll-alert-marker ll-sketch ll-sketch-accent" data-seed="314" style="margin-top:0.25rem;">
+                <div><strong>Snapshot Today:</strong> The latest purchase date present in the shop's uploaded history,
+                  used as the anchor so historical uploads evaluate consistently.</div>
+                <div><strong>Unique Shopping Days (Visits):</strong> Counting distinct calendar dates a customer bought
+                  something. Six items bought in one afternoon still count as <strong>1 visit</strong>.</div>
+                <div><strong>Percentile Rank (0% to 100%):</strong> Where a customer stands relative to everyone else in
+                  the same shop (100% = top, 50% = dead center). Tied customers share the average rank.</div>
+                <div><strong>Composite Value Score:</strong> Equal average of a customer's Recency %, Frequency %, and
+                  Monetary % (0% to 100%).</div>
+                <div class="ll-alert ll-alert-marker ll-sketch ll-sketch-accent" data-seed="314"
+                  style="margin-top:0.25rem;">
                   <p class="ll-alert-title">What Is Churn / Churning?</p>
                   <p style="margin:0; font-size:0.92rem;">
-                    When an active customer silently stops returning past their expected visit rhythm — showing signs of drifting away and leaving the store unless won back with a targeted message.
+                    When an active customer <mark class="ll-hi">silently stops returning past their expected visit rhythm</mark> — showing signs of
+                    drifting away and leaving the store unless won back with a targeted message.
                   </p>
                 </div>
-                <div><strong>Personal vs. Shop Repeat Gap:</strong> A repeat buyer's middle day-gap between consecutive visits (Personal Repeat Gap), and the middle gap across all repeat buyers in that shop (Shop Typical Repeat Gap).</div>
-                <div><strong>Median &amp; MAD Spread:</strong> The middle value (Median) and median distance from that middle (MAD, scaled by 1.4826) — measuring spread without distortion from extreme 1-year-absent shoppers.</div>
-                <div><strong>Overdue Window (Churn Window):</strong> Maximum allowed days before flagging Churn (Shop Overdue Window, stretched to 1.5x Personal Repeat Gap if that customer naturally visits slower).</div>
-                <div><strong>Upload Cycle Floor (7 or 30 days):</strong> Safety minimum when everyone bought in the last 1-2 days, derived from Weekly (7d) or Monthly (30d) shop settings.</div>
-                <div><strong>Top-25% Bulk Threshold &amp; Segment Memory:</strong> Requiring top-quarter basket size (not mean), plus remembering last run's VIP, Loyal, or Bulk customers if they go quiet.</div>
+                <div><strong>Personal vs. Shop Repeat Gap:</strong> A repeat buyer's middle day-gap between consecutive
+                  visits (Personal Repeat Gap), and the middle gap across all repeat buyers in that shop (Shop Typical
+                  Repeat Gap).</div>
+                <div><strong>Median &amp; MAD Spread:</strong> The middle value (Median) and median distance from that
+                  middle (MAD, scaled by 1.4826) — measuring spread without distortion from extreme 1-year-absent
+                  shoppers.</div>
+                <div><strong>Overdue Window (Churn Window):</strong> Maximum allowed days before flagging Churn (Shop
+                  Overdue Window, stretched to 1.5x Personal Repeat Gap if that customer naturally visits slower).</div>
+                <div><strong>Upload Cycle Floor (7 or 30 days):</strong> Safety minimum when everyone bought in the last
+                  1-2 days, derived from Weekly (7d) or Monthly (30d) shop settings.</div>
+                <div><strong>Top-25% Bulk Threshold &amp; Segment Memory:</strong> Requiring top-quarter basket size
+                  (not mean), plus remembering last run's VIP, Loyal, or Bulk customers if they go quiet.</div>
               </dl>
             </div>
           </div>
@@ -265,10 +318,15 @@
           </div>
           <div class="ll-ruled-sheet ll-sketch" data-seed="315">
             <p style="margin-top:0;">
-              Both systems start from <strong>Recency</strong>, <strong>Frequency</strong>, <strong>Monetary</strong>, and <strong>Bulkiness</strong>.
+              Both systems start from <strong>Recency</strong>, <strong>Frequency</strong>, <strong>Monetary</strong>,
+              and <strong>Bulkiness</strong>.
             </p>
             <p style="margin-bottom:0;">
-              Consider two shoppers who both spent <strong>₹5,000 across 2 visits</strong>: Customer A bought <strong>2 expensive appliances</strong> (Bulkiness = 1 unit per visit), while Customer B bought <strong>40 cartons of oil, rice, and detergent</strong> (Bulkiness = 20 units per visit). Without Bulkiness, both look identical — yet Customer B responds to wholesale carton packs while Customer A responds to premium upgrades.
+              Consider two shoppers who both spent <strong>₹5,000 across 2 visits</strong>: Customer A bought <strong>2
+                expensive appliances</strong> (<mark class="ll-hi">Bulkiness = 1 unit per visit</mark>), while Customer B bought <strong>40 cartons
+                of oil, rice, and detergent</strong> (<mark class="ll-hi">Bulkiness = 20 units per visit</mark>). Without Bulkiness, both look
+              identical — yet Customer B responds to wholesale carton packs while Customer A responds to premium
+              upgrades.
             </p>
           </div>
         </section>
@@ -289,30 +347,35 @@
               <span class="ll-badge" style="margin-bottom:0.5rem;">Step 1</span>
               <h4>Compute 4 Raw Numbers</h4>
               <p style="margin:0; font-size:0.9rem; color:var(--ll-ink-muted);">
-                Days since latest visit, unique visit days, total spend, and <strong>Units divided by Receipt Lines</strong> (not unique visits!).
+                Days since latest visit, unique visit days, total spend, and <mark class="ll-hi"><strong>Units divided by Receipt
+                  Lines</strong></mark> (not unique visits!).
               </p>
             </div>
             <div class="ll-card ll-sketch" data-seed="322">
               <span class="ll-badge" style="margin-bottom:0.5rem;">Step 2</span>
               <h4>Slice Into 5 Equal 20% Buckets</h4>
               <p style="margin:0; font-size:0.9rem; color:var(--ll-ink-muted);">
-                Assign 1 to 5 for R, F, M by forced 20% bins, sum <strong>Total = R + F + M</strong> (out of 15), and compute Shop Average Bulkiness.
+                Assign 1 to 5 for R, F, M by <mark class="ll-hi">forced 20% bins</mark>, sum <strong>Total = R + F + M</strong> (out of 15), and
+                compute Shop Average Bulkiness.
               </p>
             </div>
             <div class="ll-card ll-sketch" data-seed="323">
               <span class="ll-badge" style="margin-bottom:0.5rem;">Step 3</span>
               <h4>Rigid Waterfall Gates</h4>
               <p style="margin:0; font-size:0.9rem; color:var(--ll-ink-muted);">
-                VIP (&ge; 12), else At-Risk (R=1 &amp; score &gt; 4), else Bulk (5-11 &amp; above average), else Loyal (F &ge; 3 &amp; F &ge; M), else Occasional.
+                VIP (&ge; 12), else At-Risk (R=1 &amp; score &gt; 4), else Bulk (5-11 &amp; above average), else Loyal
+                (F &ge; 3 &amp; F &ge; M), else Occasional.
               </p>
             </div>
           </div>
 
           <!-- Spacious Step-by-Step Math Calculation for Old Logic -->
           <div class="ll-card ll-sketch" data-seed="324">
-            <h3 style="font-size:1.45rem; margin-bottom:0.35rem;">Detailed Calculation Walkthrough: Kaveri Mart (5 Customers, Today = March 31)</h3>
+            <h3 style="font-size:1.45rem; margin-bottom:0.35rem;">Detailed Calculation Walkthrough: Kaveri Mart (5
+              Customers, Today = March 31)</h3>
             <p style="margin-top:0; font-size:0.93rem; color:var(--ll-ink-muted);">
-              Follow every single number from raw receipts to final segment so you can verify every calculation yourself.
+              Follow every single number from raw receipts to final segment so you can verify every calculation
+              yourself.
             </p>
 
             <div class="ll-calc-grid">
@@ -321,10 +384,12 @@
                 <ul class="ll-calc-lines">
                   <li><strong>Asha:</strong> 30 units / 10 receipt rows = <span class="ll-mono">3.0</span></li>
                   <li><strong>Vikram:</strong> 1 TV / 1 receipt row = <span class="ll-mono">1.0</span></li>
-                  <li class="warn"><strong>Kiran:</strong> 100 units across 2 trips, but 10 receipt rows = <span class="ll-mono">100 / 10 = 10.0</span> (real 50/visit shrunk!)</li>
+                  <li class="warn"><strong>Kiran:</strong> 100 units across 2 trips, but 10 receipt rows = <span
+                      class="ll-mono">100 / 10 = 10.0</span> (real 50/visit shrunk!)</li>
                   <li><strong>Meera:</strong> 12 units / 6 receipt rows = <span class="ll-mono">2.0</span></li>
                   <li><strong>Rohan:</strong> 2 snacks / 1 receipt row = <span class="ll-mono">2.0</span></li>
-                  <li><strong>Shop Average Bulkiness:</strong> <span class="ll-mono">(3.0 + 1.0 + 10.0 + 2.0 + 2.0) / 5 = 18.0 / 5 = <strong>3.6</strong></span></li>
+                  <li><strong>Shop Average Bulkiness:</strong> <span class="ll-mono">(3.0 + 1.0 + 10.0 + 2.0 + 2.0) / 5
+                      = 18.0 / 5 = <strong>3.6</strong></span></li>
                 </ul>
               </div>
 
@@ -367,11 +432,17 @@
               <div class="ll-calc-step" style="grid-column: 1 / -1;">
                 <h4>Calculation C — Sum Total Score (R + F + M) &amp; Walk Through Rigid Gates</h4>
                 <ul class="ll-calc-lines">
-                  <li><strong>Asha:</strong> <span class="ll-mono">4 + 5 + 4 = 13</span> &rarr; Total &ge; 12 and F=5 &rarr; <strong>VIP Champions</strong></li>
-                  <li class="warn"><strong>Vikram (₹25,000 today!):</strong> <span class="ll-mono">5 + 1 + 5 = 11</span> &rarr; Fails VIP (11 &lt; 12) &rarr; Fails At-Risk (R=5) &rarr; Fails Bulk (1.0 &le; 3.6) &rarr; Fails Loyal (F=1 &lt; 3) &rarr; <strong>Trapped in Occasional!</strong></li>
-                  <li><strong>Kiran:</strong> <span class="ll-mono">3 + 3 + 2 = 8</span> &rarr; 5 &le; 8 &le; 11 and 10.0 &gt; 3.6 &rarr; <strong>Potential (Bulk)</strong></li>
-                  <li><strong>Meera:</strong> <span class="ll-mono">2 + 4 + 3 = 9</span> &rarr; Not Bulk (2.0 &le; 3.6) &rarr; F=4 &ge; 3 and 4 &ge; 3 &rarr; <strong>Loyal (Frequent)</strong></li>
-                  <li><strong>Rohan:</strong> <span class="ll-mono">1 + 1 + 1 = 3</span> &rarr; R=1, but Total 3 is NOT &gt; 4 &rarr; <strong>Occasional</strong></li>
+                  <li><strong>Asha:</strong> <span class="ll-mono">4 + 5 + 4 = 13</span> &rarr; Total &ge; 12 and F=5
+                    &rarr; <strong>VIP Champions</strong></li>
+                  <li class="warn"><strong>Vikram (₹25,000 today!):</strong> <span class="ll-mono">5 + 1 + 5 = 11</span>
+                    &rarr; Fails VIP (11 &lt; 12) &rarr; Fails At-Risk (R=5) &rarr; Fails Bulk (1.0 &le; 3.6) &rarr;
+                    Fails Loyal (F=1 &lt; 3) &rarr; <strong>Trapped in Occasional!</strong></li>
+                  <li><strong>Kiran:</strong> <span class="ll-mono">3 + 3 + 2 = 8</span> &rarr; 5 &le; 8 &le; 11 and
+                    10.0 &gt; 3.6 &rarr; <strong>Potential (Bulk)</strong></li>
+                  <li><strong>Meera:</strong> <span class="ll-mono">2 + 4 + 3 = 9</span> &rarr; Not Bulk (2.0 &le; 3.6)
+                    &rarr; F=4 &ge; 3 and 4 &ge; 3 &rarr; <strong>Loyal (Frequent)</strong></li>
+                  <li><strong>Rohan:</strong> <span class="ll-mono">1 + 1 + 1 = 3</span> &rarr; R=1, but Total 3 is NOT
+                    &gt; 4 &rarr; <strong>Occasional</strong></li>
                 </ul>
               </div>
             </div>
@@ -396,7 +467,8 @@
                     <td data-label="Old Bulkiness" class="ll-mono">3.0</td>
                     <td data-label="Old 1..5 Scores (R, F, M)" class="ll-mono">R=4, F=5, M=4</td>
                     <td data-label="Total" class="ll-mono"><strong>13</strong></td>
-                    <td data-label="Old Output &amp; Verdict"><span class="ll-badge ll-badge-marker">VIP Champions</span> (13 &ge; 12)</td>
+                    <td data-label="Old Output &amp; Verdict"><span class="ll-badge ll-badge-marker">VIP
+                        Champions</span> (13 &ge; 12)</td>
                   </tr>
                   <tr style="background:rgba(194,65,45,0.06);">
                     <td data-label="Customer"><strong>Vikram</strong></td>
@@ -404,7 +476,8 @@
                     <td data-label="Old Bulkiness" class="ll-mono">1.0</td>
                     <td data-label="Old 1..5 Scores (R, F, M)" class="ll-mono">R=5, F=1, M=5</td>
                     <td data-label="Total" class="ll-mono"><strong>11</strong></td>
-                    <td data-label="Old Output &amp; Verdict"><span class="ll-badge ll-badge-danger">Occasional (Trapped!)</span> 1 pt short of 12</td>
+                    <td data-label="Old Output &amp; Verdict"><span class="ll-badge ll-badge-danger">Occasional
+                        (Trapped!)</span> 1 pt short of 12</td>
                   </tr>
                   <tr>
                     <td data-label="Customer"><strong>Kiran</strong></td>
@@ -412,7 +485,8 @@
                     <td data-label="Old Bulkiness" class="ll-mono">10.0</td>
                     <td data-label="Old 1..5 Scores (R, F, M)" class="ll-mono">R=3, F=3, M=2</td>
                     <td data-label="Total" class="ll-mono"><strong>8</strong></td>
-                    <td data-label="Old Output &amp; Verdict"><span class="ll-badge ll-badge-amber">Potential (Bulk)</span> (50/trip shrunk to 10)</td>
+                    <td data-label="Old Output &amp; Verdict"><span class="ll-badge ll-badge-amber">Potential
+                        (Bulk)</span> (50/trip shrunk to 10)</td>
                   </tr>
                   <tr>
                     <td data-label="Customer"><strong>Meera</strong></td>
@@ -420,7 +494,8 @@
                     <td data-label="Old Bulkiness" class="ll-mono">2.0</td>
                     <td data-label="Old 1..5 Scores (R, F, M)" class="ll-mono">R=2, F=4, M=3</td>
                     <td data-label="Total" class="ll-mono"><strong>9</strong></td>
-                    <td data-label="Old Output &amp; Verdict"><span class="ll-badge ll-badge-marker">Loyal (Frequent)</span> (F=4 &ge; 3 &amp; 4 &ge; 3)</td>
+                    <td data-label="Old Output &amp; Verdict"><span class="ll-badge ll-badge-marker">Loyal
+                        (Frequent)</span> (F=4 &ge; 3 &amp; 4 &ge; 3)</td>
                   </tr>
                   <tr>
                     <td data-label="Customer"><strong>Rohan</strong></td>
@@ -428,7 +503,8 @@
                     <td data-label="Old Bulkiness" class="ll-mono">2.0</td>
                     <td data-label="Old 1..5 Scores (R, F, M)" class="ll-mono">R=1, F=1, M=1</td>
                     <td data-label="Total" class="ll-mono"><strong>3</strong></td>
-                    <td data-label="Old Output &amp; Verdict"><span class="ll-badge">Occasional</span> (3 not &gt; 4)</td>
+                    <td data-label="Old Output &amp; Verdict"><span class="ll-badge">Occasional</span> (3 not &gt; 4)
+                    </td>
                   </tr>
                 </tbody>
               </table>
@@ -443,12 +519,17 @@
             <span class="ll-badge ll-badge-danger">Verified Flaws</span>
           </div>
 
-          <div class="ll-alert ll-alert-danger ll-sketch ll-sketch-danger" data-seed="331" style="margin-bottom:1.35rem;">
+          <div class="ll-alert ll-alert-danger ll-sketch ll-sketch-danger" data-seed="331"
+            style="margin-bottom:1.35rem;">
             <p class="ll-alert-title">Festive-Season Story Check: Why Your Concern Is 100% True</p>
             <p style="margin:0;">
-              During Diwali week, 50 holiday buyers walk into Kaveri Mart over 2 days (buying gift hampers for ₹7,000, 25 units each).
-              Meanwhile, <strong>Meera</strong> (a loyal bi-weekly regular) did her usual ₹6,000 run <strong>9 days ago</strong>.
-              Because those 50 holiday shoppers pack the top 80% of Recency (1-2 days), the old 5-bucket rule shoves Meera into the bottom 20% (<strong>Recency Score = 1</strong>) and tags her <strong>At-Risk</strong> even though 9 days is completely normal for her — while temporary festival buyers jump upward!
+              During Diwali week, 50 holiday buyers walk into Kaveri Mart over 2 days (buying gift hampers for ₹7,000,
+              25 units each).
+              Meanwhile, <strong>Meera</strong> (a loyal bi-weekly regular) did her usual ₹6,000 run <strong>9 days
+                ago</strong>.
+              Because those 50 holiday shoppers pack the top 80% of Recency (1-2 days), <mark class="ll-hi">the old 5-bucket rule shoves
+              Meera into the bottom 20% (<strong>Recency Score = 1</strong>) and tags her <strong>At-Risk</strong></mark> even
+              though 9 days is completely normal for her — while temporary festival buyers jump upward!
             </p>
           </div>
 
@@ -456,13 +537,20 @@
             <div class="ll-acc-item ll-sketch" data-seed="332" data-open="true">
               <button class="ll-acc-trigger" type="button">
                 <span>1. The Festive Rush &amp; Healthy Store Paradox (Forced 20% At-Risk Slice)</span>
-                <svg class="ll-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+                <svg class="ll-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
               </button>
               <div class="ll-acc-body">
                 <div class="ll-scenario-triad">
-                  <div class="ll-triad-cell"><span class="ll-triad-label">Scenario</span>In a thriving store or festive week, all 100 customers bought within the last 10 days (80% in the last 3 days, 20% between 6 and 10 days ago).</div>
-                  <div class="ll-triad-cell expected"><span class="ll-triad-label">Expected</span>Zero customers should trigger an urgent "about to churn" At-Risk alert when everyone visited within 10 days.</div>
-                  <div class="ll-triad-cell actual"><span class="ll-triad-label">What Old Returned</span>5-bucket slicing always forces 20% into Recency = 1, so active shoppers from 6-10 days ago were labeled At-Risk.</div>
+                  <div class="ll-triad-cell"><span class="ll-triad-label">Scenario</span>In a thriving store or festive
+                    week, all 100 customers bought within the last 10 days (80% in the last 3 days, 20% between 6 and 10
+                    days ago).</div>
+                  <div class="ll-triad-cell expected"><span class="ll-triad-label">Expected</span>Zero customers should
+                    trigger an urgent "about to churn" At-Risk alert when everyone visited within 10 days.</div>
+                  <div class="ll-triad-cell actual"><span class="ll-triad-label">What Old Returned</span>5-bucket
+                    slicing always forces 20% into Recency = 1, so active shoppers from 6-10 days ago were labeled
+                    At-Risk.</div>
                 </div>
               </div>
             </div>
@@ -470,13 +558,20 @@
             <div class="ll-acc-item ll-sketch" data-seed="333" data-open="false">
               <button class="ll-acc-trigger" type="button">
                 <span>2. High-Value Shoppers Trapped in Occasional (21 Dead-End Combos)</span>
-                <svg class="ll-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+                <svg class="ll-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
               </button>
               <div class="ll-acc-body">
                 <div class="ll-scenario-triad">
-                  <div class="ll-triad-cell"><span class="ll-triad-label">Scenario</span>Vikram buys a ₹25,000 TV today (R=5, F=1, M=5, total 11). Or a regular visits moderately (F=3) and spends top money (M=5), total 11.</div>
-                  <div class="ll-triad-cell expected"><span class="ll-triad-label">Expected</span>Both sit in the store's top 20% spenders and belong in Loyal / High-Value.</div>
-                  <div class="ll-triad-cell actual"><span class="ll-triad-label">What Old Returned</span>Missed VIP (11 &lt; 12), and failed Loyal (F &ge; 3 and F &ge; M failed because 1 &lt; 3 and 3 &lt; 5). 21 of 125 combos fell into Occasional.</div>
+                  <div class="ll-triad-cell"><span class="ll-triad-label">Scenario</span>Vikram buys a ₹25,000 TV today
+                    (R=5, F=1, M=5, total 11). Or a regular visits moderately (F=3) and spends top money (M=5), total
+                    11.</div>
+                  <div class="ll-triad-cell expected"><span class="ll-triad-label">Expected</span>Both sit in the
+                    store's top 20% spenders and belong in Loyal / High-Value.</div>
+                  <div class="ll-triad-cell actual"><span class="ll-triad-label">What Old Returned</span>Missed VIP (11
+                    &lt; 12), and failed Loyal (F &ge; 3 and F &ge; M failed because 1 &lt; 3 and 3 &lt; 5). 21 of 125
+                    combos fell into Occasional.</div>
                 </div>
               </div>
             </div>
@@ -484,13 +579,20 @@
             <div class="ll-acc-item ll-sketch" data-seed="334" data-open="false">
               <button class="ll-acc-trigger" type="button">
                 <span>3. One Wholesale Outlier Destroys Bulk (+ Receipt-Line Distortion)</span>
-                <svg class="ll-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+                <svg class="ll-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
               </button>
               <div class="ll-acc-body">
                 <div class="ll-scenario-triad">
-                  <div class="ll-triad-cell"><span class="ll-triad-label">Scenario</span>40 customers steadily buy 8-12 units per visit, then 1 contractor buys 5,000 bolts. Also, a parent buys 10 grocery items on 1 bill (10 receipt lines).</div>
-                  <div class="ll-triad-cell expected"><span class="ll-triad-label">Expected</span>Steady bulk buyers keep Potential (Bulk), and the parent's 1 trip reads as 10 units per visit.</div>
-                  <div class="ll-triad-cell actual"><span class="ll-triad-label">What Old Returned</span>The 5,000-unit order dragged the arithmetic mean up from ~5.5 to 23+, wiping out 81% of bulk buyers. Dividing by receipt lines shrank 10 items to 1.0.</div>
+                  <div class="ll-triad-cell"><span class="ll-triad-label">Scenario</span>40 customers steadily buy 8-12
+                    units per visit, then 1 contractor buys 5,000 bolts. Also, a parent buys 10 grocery items on 1 bill
+                    (10 receipt lines).</div>
+                  <div class="ll-triad-cell expected"><span class="ll-triad-label">Expected</span>Steady bulk buyers
+                    keep Potential (Bulk), and the parent's 1 trip reads as 10 units per visit.</div>
+                  <div class="ll-triad-cell actual"><span class="ll-triad-label">What Old Returned</span>The 5,000-unit
+                    order dragged the arithmetic mean up from ~5.5 to 23+, wiping out 81% of bulk buyers. Dividing by
+                    receipt lines shrank 10 items to 1.0.</div>
                 </div>
               </div>
             </div>
@@ -498,13 +600,18 @@
             <div class="ll-acc-item ll-sketch" data-seed="335" data-open="false">
               <button class="ll-acc-trigger" type="button">
                 <span>4. Equal-Bucket Ties Collapse on Small &amp; Single-Visit Shops</span>
-                <svg class="ll-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+                <svg class="ll-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
               </button>
               <div class="ll-acc-body">
                 <div class="ll-scenario-triad">
-                  <div class="ll-triad-cell"><span class="ll-triad-label">Scenario</span>A small neighborhood shop has 20 customers where 12 (60%) have exactly 1 visit so far.</div>
-                  <div class="ll-triad-cell expected"><span class="ll-triad-label">Expected</span>Graceful tie ranking without bucket boundary collisions.</div>
-                  <div class="ll-triad-cell actual"><span class="ll-triad-label">What Old Returned</span>Forcing 60% identical values into 20%-wide bins collapsed bucket edges and caused arbitrary splits.</div>
+                  <div class="ll-triad-cell"><span class="ll-triad-label">Scenario</span>A small neighborhood shop has
+                    20 customers where 12 (60%) have exactly 1 visit so far.</div>
+                  <div class="ll-triad-cell expected"><span class="ll-triad-label">Expected</span>Graceful tie ranking
+                    without bucket boundary collisions.</div>
+                  <div class="ll-triad-cell actual"><span class="ll-triad-label">What Old Returned</span>Forcing 60%
+                    identical values into 20%-wide bins collapsed bucket edges and caused arbitrary splits.</div>
                 </div>
               </div>
             </div>
@@ -512,13 +619,18 @@
             <div class="ll-acc-item ll-sketch" data-seed="336" data-open="false">
               <button class="ll-acc-trigger" type="button">
                 <span>5. Wrong Rule Order &amp; No Previous-Segment Memory</span>
-                <svg class="ll-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+                <svg class="ll-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
               </button>
               <div class="ll-acc-body">
                 <div class="ll-scenario-triad">
-                  <div class="ll-triad-cell"><span class="ll-triad-label">Scenario</span>A weekly milk-and-bread loyal regular buys 1 extra pack; meanwhile, last month's VIP stops visiting completely.</div>
-                  <div class="ll-triad-cell expected"><span class="ll-triad-label">Expected</span>Weekly shoppers stay Loyal (Frequent), and slipping former VIPs move straight to At-Risk.</div>
-                  <div class="ll-triad-cell actual"><span class="ll-triad-label">What Old Returned</span>Bulk ran before Loyal, pulling daily buyers out of Loyal. Previous tier was never checked for churn memory.</div>
+                  <div class="ll-triad-cell"><span class="ll-triad-label">Scenario</span>A weekly milk-and-bread loyal
+                    regular buys 1 extra pack; meanwhile, last month's VIP stops visiting completely.</div>
+                  <div class="ll-triad-cell expected"><span class="ll-triad-label">Expected</span>Weekly shoppers stay
+                    Loyal (Frequent), and slipping former VIPs move straight to At-Risk.</div>
+                  <div class="ll-triad-cell actual"><span class="ll-triad-label">What Old Returned</span>Bulk ran before
+                    Loyal, pulling daily buyers out of Loyal. Previous tier was never checked for churn memory.</div>
                 </div>
               </div>
             </div>
@@ -539,9 +651,12 @@
           <div class="ll-card ll-card-kraft ll-sketch" data-seed="340" style="margin-bottom:1.35rem;">
             <h3 style="margin-bottom:0.55rem; font-size:1.35rem;">What Inputs (Parameters) It Takes</h3>
             <div class="ll-grid-3">
-              <div><strong>1. Shop Transactions:</strong> Customer ID, Purchase Date, Quantity Bought, Amount Paid.</div>
-              <div><strong>2. Shop Upload Cycle:</strong> Weekly (7-day floor) or Monthly (30-day floor) if everyone shopped in the last 1-2 days.</div>
-              <div><strong>3. Previous Segment Memory:</strong> Each customer's earlier segment so quiet former VIP, Loyal, or Bulk shoppers are caught fast.</div>
+              <div><strong>1. Shop Transactions:</strong> Customer ID, Purchase Date, Quantity Bought, Amount Paid.
+              </div>
+              <div><strong>2. Shop Upload Cycle:</strong> Weekly (7-day floor) or Monthly (30-day floor) if everyone
+                shopped in the last 1-2 days.</div>
+              <div><strong>3. Previous Segment Memory:</strong> Each customer's earlier segment so quiet former VIP,
+                Loyal, or Bulk shoppers are caught fast.</div>
             </div>
           </div>
 
@@ -550,11 +665,15 @@
             <div class="ll-acc-item ll-sketch ll-sketch-accent" data-seed="341" data-open="true">
               <button class="ll-acc-trigger" type="button">
                 <span>Atomic Step 1 &amp; 2: Clean Trip Metrics &amp; Smooth Relative Percentiles (0% to 100%)</span>
-                <svg class="ll-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+                <svg class="ll-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
               </button>
               <div class="ll-acc-body">
                 <p style="margin-top:0;">
-                  Count <strong>Frequency</strong> by <strong>unique calendar shopping days</strong>, and measure <strong>Bulkiness = Total Units / Unique Visits</strong> (Kiran's 100 units across 2 visits stays <strong>50.0</strong>, never shrunk to 10.0 by receipt lines).
+                  Count <strong>Frequency</strong> by <strong>unique calendar shopping days</strong>, and measure
+                  <mark class="ll-hi"><strong>Bulkiness = Total Units / Unique Visits</strong></mark> (Kiran's 100 units across 2 visits stays
+                  <strong>50.0</strong>, never shrunk to 10.0 by receipt lines).
                 </p>
                 <div class="ll-formula">
                   <div class="ll-formula-row">
@@ -571,7 +690,8 @@
                   </div>
                 </div>
                 <p style="margin-bottom:0; font-size:0.92rem; color:var(--ll-ink-muted);">
-                  Ties share the average rank position; if everyone in a shop shares the exact same number, everyone receives 50% (0.50) with zero divide errors.
+                  Ties share the average rank position; if everyone in a shop shares the exact same number, everyone
+                  receives 50% (0.50) with zero divide errors.
                 </p>
               </div>
             </div>
@@ -579,10 +699,13 @@
             <div class="ll-acc-item ll-sketch ll-sketch-accent" data-seed="342" data-open="true">
               <button class="ll-acc-trigger" type="button">
                 <span>Atomic Step 3: Learn Shop &amp; Personal Visit Pace (Churn Window Math)</span>
-                <svg class="ll-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+                <svg class="ll-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
               </button>
               <div class="ll-acc-body">
-                <p style="margin-top:0;">Instead of forcing 20% of shoppers into At-Risk, ask whether each customer has crossed their overdue window:</p>
+                <p style="margin-top:0;">Instead of forcing 20% of shoppers into At-Risk, ask whether each customer has
+                  crossed their overdue window:</p>
                 <div class="ll-formula">
                   <div class="ll-formula-row">
                     <span class="ll-formula-label">1. Personal Repeat Gap (g_i)</span>
@@ -597,8 +720,10 @@
                     <span class="ll-formula-eq">1.4826 * median(|Customer Recency - Median Recency|)</span>
                   </div>
                   <div class="ll-formula-row">
-                    <span class="ll-formula-label">4. Shop Overdue Window (Churn Floor: 7d weekly / 30d monthly if &lt; 2d)</span>
-                    <span class="ll-formula-eq">max(2 * Median Recency, Median Recency + 1.5 * Spread, 2 * g_store)</span>
+                    <span class="ll-formula-label">4. Shop Overdue Window (Churn Floor: 7d weekly / 30d monthly if &lt;
+                      2d)</span>
+                    <span class="ll-formula-eq">max(2 * Median Recency, Median Recency + 1.5 * Spread, 2 *
+                      g_store)</span>
                   </div>
                   <div class="ll-formula-row">
                     <span class="ll-formula-label">5. Personal Churn Limit</span>
@@ -606,7 +731,7 @@
                   </div>
                   <div class="ll-formula-row">
                     <span class="ll-formula-label">6. Is Churning?</span>
-                    <span class="ll-formula-eq">True only if Customer Recency Days &gt; Personal Churn Limit</span>
+                    <span class="ll-formula-eq"><mark class="ll-hi">True only if Customer Recency Days &gt; Personal Churn Limit</mark></span>
                   </div>
                 </div>
               </div>
@@ -615,14 +740,21 @@
             <div class="ll-acc-item ll-sketch ll-sketch-accent" data-seed="343" data-open="true">
               <button class="ll-acc-trigger" type="button">
                 <span>Atomic Step 4 &amp; 5: Whale-Proof Bulk (Q3) &amp; 5-Tier Decision Order</span>
-                <svg class="ll-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+                <svg class="ll-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
               </button>
               <div class="ll-acc-body">
                 <ol style="margin:0; padding-left:1.3rem; display:flex; flex-direction:column; gap:0.55rem;">
-                  <li><strong>VIP Champions:</strong> Top 20% Value Score of the shop (&ge; 80th percentile) AND strong Money or Visits (&ge; 60%) AND Not Churning AND &ge; 2 visits.</li>
-                  <li><strong>At-Risk:</strong> Churning AND worth winning back (previously VIP/Loyal/Bulk, OR &ge; 2 visits with mid+ history, OR top-40% lifetime spender). Cold 1-time snack buyers stay Occasional.</li>
-                  <li><strong>Potential (Bulk):</strong> Top 25% Bulkiness (&ge; 75%) AND Bulkiness % &ge; Frequency % AND Value &ge; 25th percentile AND Not Churning.</li>
-                  <li><strong>Loyal (Frequent):</strong> Frequency % &ge; 60% OR Monetary % &ge; 60% AND Not Churning AND (&ge; 2 visits OR top-20% big single purchase &ge; 80%). Rescues Vikram!</li>
+                  <li><strong>VIP Champions:</strong> Top 20% Value Score of the shop (&ge; 80th percentile) AND strong
+                    Money or Visits (&ge; 60%) AND Not Churning AND &ge; 2 visits.</li>
+                  <li><strong>At-Risk:</strong> Churning AND worth winning back (previously VIP/Loyal/Bulk, OR &ge; 2
+                    visits with mid+ history, OR top-40% lifetime spender). Cold 1-time snack buyers stay Occasional.
+                  </li>
+                  <li><strong>Potential (Bulk):</strong> <mark class="ll-hi">Top 25% Bulkiness (&ge; 75%)</mark> AND Bulkiness % &ge; Frequency %
+                    AND Value &ge; 25th percentile AND Not Churning.</li>
+                  <li><strong>Loyal (Frequent):</strong> Frequency % &ge; 60% OR Monetary % &ge; 60% AND Not Churning
+                    AND (<mark class="ll-hi">&ge; 2 visits OR top-20% big single purchase &ge; 80%</mark>). Rescues Vikram!</li>
                   <li><strong>Occasional:</strong> Everyone remaining.</li>
                 </ol>
               </div>
@@ -631,16 +763,19 @@
 
           <!-- Spacious Step-by-Step Numerical Calculation for New Logic -->
           <div class="ll-card ll-sketch ll-sketch-accent" data-seed="344">
-            <h3 style="font-size:1.45rem; margin-bottom:0.35rem;">Detailed Calculation Walkthrough: Same 5 Kaveri Mart Customers</h3>
+            <h3 style="font-size:1.45rem; margin-bottom:0.35rem;">Detailed Calculation Walkthrough: Same 5 Kaveri Mart
+              Customers</h3>
             <p style="margin-top:0; font-size:0.93rem; color:var(--ll-ink-muted);">
-              Every rank, tie average, Value Score, median/MAD spread, and overdue limit worked out line by line (N = 5).
+              Every rank, tie average, Value Score, median/MAD spread, and overdue limit worked out line by line (N =
+              5).
             </p>
 
             <div class="ll-calc-grid">
               <div class="ll-calc-step">
                 <h4>Step 1 — Recency % (Freshest = Rank 1 &rarr; 1.00)</h4>
                 <ul class="ll-calc-lines">
-                  <li>Vikram (0d, Rank 1): <span class="ll-mono">1 - (1 - 1)/5 = <strong>1.00</strong> (100%)</span></li>
+                  <li>Vikram (0d, Rank 1): <span class="ll-mono">1 - (1 - 1)/5 = <strong>1.00</strong> (100%)</span>
+                  </li>
                   <li>Asha (2d, Rank 2): <span class="ll-mono">1 - (2 - 1)/5 = <strong>0.80</strong> (80%)</span></li>
                   <li>Kiran (5d, Rank 3): <span class="ll-mono">1 - (3 - 1)/5 = <strong>0.60</strong> (60%)</span></li>
                   <li>Meera (7d, Rank 4): <span class="ll-mono">1 - (4 - 1)/5 = <strong>0.40</strong> (40%)</span></li>
@@ -659,7 +794,8 @@
                       <span class="ll-stat-chip">Kiran (2v, R3) = 0.60</span>
                     </div>
                   </li>
-                  <li><strong>Tied 1-Visit (Vikram &amp; Rohan):</strong> share Ranks 1 &amp; 2 &rarr; avg rank <span class="ll-mono">1.5 / 5 = <strong>0.30</strong></span> each</li>
+                  <li><strong>Tied 1-Visit (Vikram &amp; Rohan):</strong> share Ranks 1 &amp; 2 &rarr; avg rank <span
+                      class="ll-mono">1.5 / 5 = <strong>0.30</strong></span> each</li>
                   <li>
                     <strong>Total Spend %:</strong>
                     <div class="ll-chip-row">
@@ -676,32 +812,51 @@
               <div class="ll-calc-step">
                 <h4>Step 3 — Trip Bulkiness &amp; Bulkiness %</h4>
                 <ul class="ll-calc-lines">
-                  <li>Vikram: <span class="ll-mono">1 / 1 = 1.0</span> (Rank 1 &rarr; <span class="ll-mono">0.20</span>)</li>
-                  <li>Meera (12 / 6 = <span class="ll-mono">2.0</span>) &amp; Rohan (2 / 1 = <span class="ll-mono">2.0</span>): tie Ranks 2 &amp; 3 &rarr; <span class="ll-mono">2.5 / 5 = <strong>0.50</strong></span></li>
-                  <li>Asha: <span class="ll-mono">30 / 10 = 3.0</span> (Rank 4 &rarr; <span class="ll-mono">0.80</span>)</li>
-                  <li><strong>Kiran:</strong> <span class="ll-mono">100 / 2 = <strong>50.0</strong></span> (Rank 5 &rarr; <span class="ll-mono"><strong>1.00</strong></span>)</li>
+                  <li>Vikram: <span class="ll-mono">1 / 1 = 1.0</span> (Rank 1 &rarr; <span class="ll-mono">0.20</span>)
+                  </li>
+                  <li>Meera (12 / 6 = <span class="ll-mono">2.0</span>) &amp; Rohan (2 / 1 = <span
+                      class="ll-mono">2.0</span>): tie Ranks 2 &amp; 3 &rarr; <span class="ll-mono">2.5 / 5 =
+                      <strong>0.50</strong></span></li>
+                  <li>Asha: <span class="ll-mono">30 / 10 = 3.0</span> (Rank 4 &rarr; <span class="ll-mono">0.80</span>)
+                  </li>
+                  <li><strong>Kiran:</strong> <span class="ll-mono">100 / 2 = <strong>50.0</strong></span> (Rank 5
+                    &rarr; <span class="ll-mono"><strong>1.00</strong></span>)</li>
                 </ul>
               </div>
 
               <div class="ll-calc-step">
                 <h4>Step 4 — Composite Value Score = (R% + F% + M%) / 3</h4>
                 <ul class="ll-calc-lines">
-                  <li><strong>Asha:</strong> <span class="ll-mono">(0.80 + 1.00 + 0.80) / 3 = <strong>0.867</strong></span> (&ge; Shop P80 = 0.787)</li>
-                  <li><strong>Vikram:</strong> <span class="ll-mono">(1.00 + 0.30 + 1.00) / 3 = <strong>0.767</strong></span></li>
-                  <li><strong>Meera:</strong> <span class="ll-mono">(0.40 + 0.80 + 0.60) / 3 = <strong>0.600</strong></span></li>
-                  <li><strong>Kiran:</strong> <span class="ll-mono">(0.60 + 0.60 + 0.40) / 3 = <strong>0.533</strong></span> (&ge; Shop P25 = 0.533)</li>
-                  <li><strong>Rohan:</strong> <span class="ll-mono">(0.20 + 0.30 + 0.20) / 3 = <strong>0.233</strong></span></li>
+                  <li><strong>Asha:</strong> <span class="ll-mono">(0.80 + 1.00 + 0.80) / 3 =
+                      <strong>0.867</strong></span> (&ge; Shop P80 = 0.787)</li>
+                  <li><strong>Vikram:</strong> <span class="ll-mono">(1.00 + 0.30 + 1.00) / 3 =
+                      <strong>0.767</strong></span></li>
+                  <li><strong>Meera:</strong> <span class="ll-mono">(0.40 + 0.80 + 0.60) / 3 =
+                      <strong>0.600</strong></span></li>
+                  <li><strong>Kiran:</strong> <span class="ll-mono">(0.60 + 0.60 + 0.40) / 3 =
+                      <strong>0.533</strong></span> (&ge; Shop P25 = 0.533)</li>
+                  <li><strong>Rohan:</strong> <span class="ll-mono">(0.20 + 0.30 + 0.20) / 3 =
+                      <strong>0.233</strong></span></li>
                 </ul>
               </div>
 
               <div class="ll-calc-step" style="grid-column: 1 / -1;">
                 <h4>Step 5 — Pace-Based Overdue Window Calculation (Shop &amp; Personal)</h4>
                 <ul class="ll-calc-lines">
-                  <li><strong>Median Recency:</strong> middle of <span class="ll-mono">[0, 2, 5, 7, 9] = <strong>5.0 days</strong></span></li>
-                  <li><strong>MAD Spread:</strong> distances from 5 are <span class="ll-mono">[5, 3, 0, 2, 4]</span> &rarr; sorted <span class="ll-mono">[0, 2, 3, 4, 5]</span> &rarr; Median = <span class="ll-mono">3.0</span> &rarr; <span class="ll-mono">Spread = 1.4826 * 3.0 = <strong>4.45 days</strong></span></li>
-                  <li><strong>Shop Typical Repeat Gap (g_store):</strong> middle of customer gaps <span class="ll-mono">[7d (Asha), 14d (Meera), 20d (Kiran)] = <strong>14.0 days</strong></span></li>
-                  <li><strong>Shop Overdue Window:</strong> <span class="ll-mono">max(2 * 5, 5 + 1.5 * 4.45, 2 * 14) = max(10, 11.67, 28) = <strong>28.0 days</strong></span> (Kiran stretches to <span class="ll-mono">max(28, 1.5 * 20) = <strong>30.0 days</strong></span>)</li>
-                  <li><strong>Result:</strong> Every customer is 0d to 9d &le; 28d &rarr; <strong>0 false At-Risk flags!</strong> Even in Diwali week when 50 new buyers enter, Meera at 9d stays safely active.</li>
+                  <li><strong>Median Recency:</strong> middle of <span class="ll-mono">[0, 2, 5, 7, 9] = <strong>5.0
+                        days</strong></span></li>
+                  <li><strong>MAD Spread:</strong> distances from 5 are <span class="ll-mono">[5, 3, 0, 2, 4]</span>
+                    &rarr; sorted <span class="ll-mono">[0, 2, 3, 4, 5]</span> &rarr; Median = <span
+                      class="ll-mono">3.0</span> &rarr; <span class="ll-mono">Spread = 1.4826 * 3.0 = <strong>4.45
+                        days</strong></span></li>
+                  <li><strong>Shop Typical Repeat Gap (g_store):</strong> middle of customer gaps <span
+                      class="ll-mono">[7d (Asha), 14d (Meera), 20d (Kiran)] = <strong>14.0 days</strong></span></li>
+                  <li><strong>Shop Overdue Window:</strong> <span class="ll-mono">max(2 * 5, 5 + 1.5 * 4.45, 2 * 14) =
+                      max(10, 11.67, 28) = <strong>28.0 days</strong></span> (Kiran stretches to <span
+                      class="ll-mono">max(28, 1.5 * 20) = <strong>30.0 days</strong></span>)</li>
+                  <li><strong>Result:</strong> Every customer is 0d to 9d &le; 28d &rarr; <strong>0 false At-Risk
+                      flags!</strong> Even in Diwali week when 50 new buyers enter, Meera at 9d stays safely active.
+                  </li>
                 </ul>
               </div>
             </div>
@@ -726,7 +881,8 @@
                     <td data-label="Percentiles (R%, F%, M%, B%)" class="ll-mono">0.80, 1.00, 0.80, 0.80</td>
                     <td data-label="Value Score" class="ll-mono"><strong>0.867</strong></td>
                     <td data-label="Churning?">No (2d &le; 28d)</td>
-                    <td data-label="New Segment &amp; Reason"><span class="ll-badge ll-badge-marker">VIP Champions</span> (Top 20% + F=1.00 + 10 visits)</td>
+                    <td data-label="New Segment &amp; Reason"><span class="ll-badge ll-badge-marker">VIP
+                        Champions</span> (Top 20% + F=1.00 + 10 visits)</td>
                   </tr>
                   <tr style="background:rgba(47,125,107,0.08);">
                     <td data-label="Customer"><strong>Vikram</strong></td>
@@ -734,7 +890,8 @@
                     <td data-label="Percentiles (R%, F%, M%, B%)" class="ll-mono">1.00, 0.30, 1.00, 0.20</td>
                     <td data-label="Value Score" class="ll-mono"><strong>0.767</strong></td>
                     <td data-label="Churning?">No (0d &le; 28d)</td>
-                    <td data-label="New Segment &amp; Reason"><span class="ll-badge ll-badge-marker">Loyal (Frequent)</span> (Rescued! M%=1.00 &ge; 0.80)</td>
+                    <td data-label="New Segment &amp; Reason"><span class="ll-badge ll-badge-marker">Loyal
+                        (Frequent)</span> (Rescued! M%=1.00 &ge; 0.80)</td>
                   </tr>
                   <tr>
                     <td data-label="Customer"><strong>Kiran</strong></td>
@@ -742,7 +899,8 @@
                     <td data-label="Percentiles (R%, F%, M%, B%)" class="ll-mono">0.60, 0.60, 0.40, 1.00</td>
                     <td data-label="Value Score" class="ll-mono"><strong>0.533</strong></td>
                     <td data-label="Churning?">No (5d &le; 30d)</td>
-                    <td data-label="New Segment &amp; Reason"><span class="ll-badge ll-badge-amber">Potential (Bulk)</span> (B%=1.00 &ge; 0.75 &amp; B% &ge; F%)</td>
+                    <td data-label="New Segment &amp; Reason"><span class="ll-badge ll-badge-amber">Potential
+                        (Bulk)</span> (B%=1.00 &ge; 0.75 &amp; B% &ge; F%)</td>
                   </tr>
                   <tr>
                     <td data-label="Customer"><strong>Meera</strong></td>
@@ -750,7 +908,8 @@
                     <td data-label="Percentiles (R%, F%, M%, B%)" class="ll-mono">0.40, 0.80, 0.60, 0.50</td>
                     <td data-label="Value Score" class="ll-mono"><strong>0.600</strong></td>
                     <td data-label="Churning?">No (7d &le; 28d)</td>
-                    <td data-label="New Segment &amp; Reason"><span class="ll-badge ll-badge-marker">Loyal (Frequent)</span> (F%=0.80 &ge; 0.60, 6 visits)</td>
+                    <td data-label="New Segment &amp; Reason"><span class="ll-badge ll-badge-marker">Loyal
+                        (Frequent)</span> (F%=0.80 &ge; 0.60, 6 visits)</td>
                   </tr>
                   <tr>
                     <td data-label="Customer"><strong>Rohan</strong></td>
@@ -758,7 +917,8 @@
                     <td data-label="Percentiles (R%, F%, M%, B%)" class="ll-mono">0.20, 0.30, 0.20, 0.50</td>
                     <td data-label="Value Score" class="ll-mono"><strong>0.233</strong></td>
                     <td data-label="Churning?">No (9d &le; 28d)</td>
-                    <td data-label="New Segment &amp; Reason"><span class="ll-badge">Occasional</span> (Low spend, 1 visit, not overdue)</td>
+                    <td data-label="New Segment &amp; Reason"><span class="ll-badge">Occasional</span> (Low spend, 1
+                      visit, not overdue)</td>
                   </tr>
                 </tbody>
               </table>
@@ -774,15 +934,18 @@
           </div>
           <div class="ll-card ll-sketch" data-seed="350">
             <p style="margin-top:0; font-size:0.93rem;">
-              Pick a scenario below to run both the <strong>Old Rigid RFM+B</strong> and <strong>New Adaptive Logic</strong> live and inspect who shifts:
+              Pick a scenario below to run both the <strong>Old Rigid RFM+B</strong> and <strong>New Adaptive
+                Logic</strong> live and inspect who shifts:
             </p>
             <div style="display:flex; flex-wrap:wrap; gap:0.6rem; margin-bottom:1.15rem;" id="sim-presets">
-              <button class="ll-btn ll-btn-active" type="button" data-preset="kaveri">1. Kaveri Mart (5 Customers)</button>
+              <button class="ll-btn ll-btn-active" type="button" data-preset="kaveri">1. Kaveri Mart (5
+                Customers)</button>
               <button class="ll-btn" type="button" data-preset="diwali">2. Diwali Rush (+50 Holiday Buyers)</button>
               <button class="ll-btn" type="button" data-preset="whale">3. 5,000-Unit Contractor Outlier</button>
               <button class="ll-btn" type="button" data-preset="small">4. Small Cold-Start Shop (8 Walk-ins)</button>
             </div>
-            <div id="sim-summary" class="ll-alert ll-alert-marker ll-sketch ll-sketch-accent" data-seed="351" style="margin-bottom:1rem;"></div>
+            <div id="sim-summary" class="ll-alert ll-alert-marker ll-sketch ll-sketch-accent" data-seed="351"
+              style="margin-bottom:1rem;"></div>
             <div class="ll-table-wrap ll-sketch" data-seed="352">
               <table class="ll-table" id="sim-table">
                 <thead>
@@ -810,19 +973,25 @@
           <div class="ll-grid-2">
             <div class="ll-card ll-sketch" data-seed="361">
               <h4>Zero Crashes on Tiny Counts &amp; Heavy Ties</h4>
-              <p style="margin:0; font-size:0.92rem;">Even when 60% of a 12-customer shop only visited once, or a brand-new shop has 1 customer, continuous average-rank percentiles always evaluate cleanly without bucket errors.</p>
+              <p style="margin:0; font-size:0.92rem;">Even when 60% of a 12-customer shop only visited once, or a
+                brand-new shop has 1 customer, continuous average-rank percentiles always evaluate cleanly without
+                bucket errors.</p>
             </div>
             <div class="ll-card ll-sketch" data-seed="362">
               <h4>Weekend Sale Cycle Floor (7d / 30d)</h4>
-              <p style="margin:0; font-size:0.92rem;">If a small shop uploads one weekend sale where everyone bought yesterday, the Upload Cycle Floor (7 days weekly / 30 days monthly) prevents a false 2-day churn panic.</p>
+              <p style="margin:0; font-size:0.92rem;">If a small shop uploads one weekend sale where everyone bought
+                yesterday, the <mark class="ll-hi">Upload Cycle Floor (7 days weekly / 30 days monthly)</mark> prevents a false 2-day churn panic.
+              </p>
             </div>
             <div class="ll-card ll-sketch" data-seed="363">
               <h4>Walk-In Protection on Small Lists</h4>
-              <p style="margin:0; font-size:0.92rem;">A 1-visit customer cannot accidentally become VIP (&ge; 2 visits required), and cheap 1-visit walk-ins stay in Occasional instead of flooding At-Risk.</p>
+              <p style="margin:0; font-size:0.92rem;">A 1-visit customer cannot accidentally become VIP (&ge; 2 visits
+                required), and cheap 1-visit walk-ins stay in Occasional instead of flooding At-Risk.</p>
             </div>
             <div class="ll-card ll-sketch" data-seed="364">
               <h4>Whale / Catering Order Immunity</h4>
-              <p style="margin:0; font-size:0.92rem;">One 300-box party order in a small bakery cannot knock the other 5 regular carton buyers out of Potential (Bulk) thanks to the Top-25% cutoff.</p>
+              <p style="margin:0; font-size:0.92rem;">One 300-box party order in a small bakery cannot knock the other 5
+                regular carton buyers out of Potential (Bulk) thanks to the Top-25% cutoff.</p>
             </div>
           </div>
         </section>
@@ -835,11 +1004,17 @@
           </div>
           <div class="ll-ruled-sheet ll-sketch" data-seed="370">
             <ol style="margin:0; padding-left:1.25rem; display:flex; flex-direction:column; gap:0.65rem;">
-              <li><strong>Festive Rank Compression:</strong> Within one snapshot, 50 big ₹7,000 gift buyers still lower steady ₹3,000 regulars' Monetary % temporarily, and rapid 2-day festive trips can pull median gaps down slightly.</li>
-              <li><strong>No Time-Decay on Old Spend:</strong> Lifetime Monetary counts ₹40,000 spent 10 months ago equally with spend from this week.</li>
-              <li><strong>Stagnant Shop Relative VIPs:</strong> If everyone in an inactive shop only spent ₹150 twice months ago and uploads stop, the top 20% of that weak group still qualifies as VIP.</li>
-              <li><strong>Small-N Step Swings (N &lt; 15):</strong> With 10 customers, 1 customer equals 10% of the entire rank, so adding 1 shopper shifts peers noticeably.</li>
-              <li><strong>Crisp Percentage Cliffs:</strong> Sitting at 59.8% Visits and 59.5% Spend drops a customer from Loyal to Occasional despite matching a 60.1% customer closely.</li>
+              <li><strong>Festive Rank Compression:</strong> Within one snapshot, 50 big ₹7,000 gift buyers still lower
+                steady ₹3,000 regulars' Monetary % temporarily, and rapid 2-day festive trips can pull median gaps down
+                slightly.</li>
+              <li><strong>No Time-Decay on Old Spend:</strong> Lifetime Monetary counts ₹40,000 spent 10 months ago
+                equally with spend from this week.</li>
+              <li><strong>Stagnant Shop Relative VIPs:</strong> If everyone in an inactive shop only spent ₹150 twice
+                months ago and uploads stop, the top 20% of that weak group still qualifies as VIP.</li>
+              <li><strong>Small-N Step Swings (N &lt; 15):</strong> With 10 customers, 1 customer equals 10% of the
+                entire rank, so adding 1 shopper shifts peers noticeably.</li>
+              <li><strong>Crisp Percentage Cliffs:</strong> Sitting at 59.8% Visits and 59.5% Spend drops a customer
+                from Loyal to Occasional despite matching a 60.1% customer closely.</li>
             </ol>
           </div>
         </section>
@@ -853,14 +1028,778 @@
             <div class="ll-card ll-sketch ll-sketch-accent" data-seed="381">
               <h3>1. Time-Decayed &amp; Seasonally Normalized RFM</h3>
               <p style="margin:0; font-size:0.93rem;">
-                Give recent 30-60 day purchases heavier weight than 9-month-old spikes using smooth decay, and measure holiday surges against a rolling store baseline. Solves both Festive Rank Compression and Lifetime Memory Bias while staying transparent even on 10-customer shops.
+                Give recent 30-60 day purchases heavier weight than 9-month-old spikes using smooth decay, and measure
+                holiday surges against a rolling store baseline. Solves both Festive Rank Compression and Lifetime
+                Memory Bias while staying transparent even on 10-customer shops.
               </p>
             </div>
             <div class="ll-card ll-sketch" data-seed="382">
               <h3>2. Soft Clustering &amp; "Alive" Probability (50+ Customers)</h3>
               <p style="margin:0; font-size:0.93rem;">
-                Gaussian Mixture Models give smooth blend probabilities ("75% Loyal, 25% VIP") with no hard 60% cliffs, while BG/NBD probabilistic models output an exact "Chance Customer Is Still Active (0%-100%)". Our current Adaptive Percentile + Pace engine remains the best balance across 5 to 10,000+ customers with zero training risk.
+                Gaussian Mixture Models give smooth blend probabilities ("75% Loyal, 25% VIP") with no hard 60% cliffs,
+                while BG/NBD probabilistic models output an exact "Chance Customer Is Still Active (0%-100%)". Our
+                current Adaptive Percentile + Pace engine remains the best balance across 5 to 10,000+ customers with
+                zero training risk.
               </p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         VIEW 4: OFFER MATCHING & SMART UPSELLING (3 CLEAN CLICKABLE SECTIONS)
+         ==================================================================== -->
+    <div class="ll-view" id="view-offers" hidden>
+      <section class="ll-hero ll-sketch ll-sketch-accent" data-seed="401">
+        <div class="ll-hero-top">
+          <button type="button" class="ll-btn" data-nav="whatsapp-crm">&larr; Back to WhatsApp CRM</button>
+          <span class="ll-stamp">Logic 02</span>
+        </div>
+        <h1>Offer Matching &amp; Smart Upselling</h1>
+        <p class="ll-lead">
+          Choosing the right deals for every customer automatically — comparing the rigid
+          <mark class="ll-hi">6-Layer Waterfall &amp; Segment Ladder</mark> against the
+          <mark class="ll-hi">3-Stage Scored Engine &amp; 2-Track Smart Upsell</mark> (with Slot Protection, Combined Bundle Overlap Gate, and Two-Tier Basket Lift).
+        </p>
+      </section>
+
+      <!-- 3 Clean Clickable Sections -->
+      <section class="ll-card ll-sketch" data-seed="402">
+        <div class="ll-tabs-bar" role="tablist" aria-label="Offer Matching Sections">
+          <button class="ll-tab-btn" role="tab" aria-selected="true" data-offer-tab="dictionary" type="button">1. Term
+            Dictionary</button>
+          <button class="ll-tab-btn" role="tab" aria-selected="false" data-offer-tab="old-waterfall" type="button">2.
+            6-Layer Waterfall (Old Logic)</button>
+          <button class="ll-tab-btn" role="tab" aria-selected="false" data-offer-tab="new-engine" type="button">3.
+            3-Stage Scored Engine (New Logic)</button>
+        </div>
+        <p style="margin:0.85rem 0 0; font-size:0.9rem; color:var(--ll-ink-muted);">
+          Currently showing: <strong id="offer-active-sec-label">1. Term Dictionary</strong>. Click any tab above to
+          switch sections.
+        </p>
+      </section>
+
+      <!-- ================================================================
+           SECTION 1: TERM DICTIONARY & SETUP
+           ================================================================ -->
+      <div class="ll-tab-section" id="offer-sec-dictionary">
+        <section>
+          <div class="ll-sec-head">
+            <h2>1. Building Block Terms (Segments, Offers &amp; Campaign Modes)</h2>
+            <span class="ll-badge">Core Concepts</span>
+          </div>
+
+          <div class="ll-grid-2" style="margin-bottom:1.35rem;">
+            <div class="ll-card ll-sketch" data-seed="403">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem;">
+                <h3 style="margin:0; font-size:1.38rem;">Customer Segments (From Logic 01)</h3>
+                <span class="ll-badge ll-badge-marker">6 Groups</span>
+              </div>
+              <dl class="ll-def-list">
+                <div><strong>VIP Champions:</strong> Top spenders and frequent repeat visitors.</div>
+                <div><strong>At-Risk:</strong> Valuable past buyers who crossed their overdue visit window and might churn.</div>
+                <div><strong>Potential (Bulk):</strong> Shoppers who buy large quantities per visit.</div>
+                <div><strong>Loyal (Frequent):</strong> Active steady regulars or high-value buyers.</div>
+                <div><strong>Occasional:</strong> Low-frequency, low-spend casual shoppers or new 1-time walk-ins.</div>
+                <div><strong>Dormant:</strong> Contacts sitting in your customer list with zero recorded purchases yet.</div>
+              </dl>
+            </div>
+
+            <div class="ll-card ll-sketch" data-seed="404">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem;">
+                <h3 style="margin:0; font-size:1.38rem;">Offers &amp; Campaign Modes</h3>
+                <span class="ll-badge">Store Setup</span>
+              </div>
+              <dl class="ll-def-list">
+                <div><strong>General Offer (Open to All):</strong> Target Segments is left empty. Anyone can receive it if its items or category match them.</div>
+                <div><strong>Segment-Targeted Offer:</strong> Shop owner picks exact Target Segments (e.g., ONLY <em>VIP Champions</em> or ONLY <em>At-Risk</em>). Outsiders stay blocked unless they qualify for Upsell.</div>
+                <div><strong>Individual vs. Combined Bundle:</strong> Individual discounts each listed item separately (15% off Tea); Combined requires buying multiple listed items together (Rice + Oil + Bread together for 30% off).</div>
+                <div><strong>Category Scope:</strong> An optional aisle tag (e.g., Groceries or Electronics) letting the matcher score category affinity even when no individual products are pinned.</div>
+                <div><strong>Fixed Product / Spotlight Mode:</strong> Every customer receives the exact same featured product or pinned offer (personal matching turned off, greetings stay personal).</div>
+                <div><strong>Automated Offers Mode:</strong> Evaluates all active valid offers and picks up to 5 best-fit deals per customer (<strong>Offer Title/Discount/Product</strong> prints #1; <strong>Offer List</strong> prints all up to 5).</div>
+                <div><strong>Template Hydration:</strong> Fills placeholders cleanly using safe fallbacks and hiding empty optional sections so blank lines or "None" never go to WhatsApp.</div>
+              </dl>
+            </div>
+          </div>
+
+          <div class="ll-grid-2">
+            <div class="ll-card ll-sketch" data-seed="405">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem;">
+                <h3 style="margin:0; font-size:1.38rem;">Old Logic Terms (6-Layer Waterfall)</h3>
+                <span class="ll-badge ll-badge-danger">Old System</span>
+              </div>
+              <dl class="ll-def-list">
+                <div><strong>Top-N Products:</strong> The N items a customer bought most often (8 for VIPs, 10 for Loyal shoppers, 5 for everyone else).</div>
+                <div><strong>Greedy Cap (Stop at 5):</strong> Collecting deals one layer at a time and halting the moment 5 offers fill the bag — even if better urgent deals wait in later layers.</div>
+                <div class="ll-alert ll-alert-danger ll-sketch ll-sketch-danger" data-seed="406">
+                  <p class="ll-alert-title">Priority Inversion</p>
+                  <p style="margin:0; font-size:0.91rem;">
+                    When <mark class="ll-hi">generic early-layer items fill all 5 seats first and starve an urgent late-layer offer</mark> (like an At-Risk 50% Win-Back coupon) out of the message completely.
+                  </p>
+                </div>
+                <div><strong>Segment-Ladder Upsell:</strong> A blind staircase pushing everyone one step up (Occasional &rarr; Loyal, At-Risk &rarr; Loyal, Loyal &rarr; VIP, Bulk &rarr; VIP).</div>
+                <div><strong>Free-Rider Leakage:</strong> Handing Loyal-tier or VIP discounts to a ₹50 single-snack buyer nowhere near moving up a tier.</div>
+              </dl>
+            </div>
+
+            <div class="ll-card ll-sketch ll-sketch-accent" data-seed="407">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem;">
+                <h3 style="margin:0; font-size:1.38rem;">New Logic Terms (3-Stage Engine)</h3>
+                <span class="ll-badge ll-badge-marker">New System</span>
+              </div>
+              <dl class="ll-def-list">
+                <div><strong>Category Affinity Score (0% to 100%):</strong> Blended score of Spend Share (50%) + Visit Share (30%) + Freshness Share (20%), normalized across categories so shares always total 100%.</div>
+                <div><strong>Basket-Lift Companion Product:</strong> An item B frequently bought alongside anchor item A above random chance, checked across same-day baskets first and cross-visit customer history second.</div>
+                <div><strong>Domain Fit:</strong> True if a segment or upsell offer actually touches the customer's bought category, top products, or companion item.</div>
+                <div><strong>Normalized Discount (0.0 to 1.0):</strong> Putting % off, Flat ₹ off, and BOGO on one equal tie-break scale (BOGO = 1.0, 20% = 0.20, max flat ₹50 = 1.00).</div>
+                <div class="ll-alert ll-alert-marker ll-sketch ll-sketch-accent" data-seed="408">
+                  <p class="ll-alert-title">Slot-Protected (Reserved Seats)</p>
+                  <p style="margin:0; font-size:0.91rem;">
+                    Picture each message having <strong>5 seats</strong> (Seat 1 to Seat 5). Instead of generic staples stealing all 5 seats first, Slot Protection <mark class="ll-hi">reserves up to 2 protected seats strictly for Segment Direct and Smart Upsell offers</mark> before generic deals fill remaining empty seats.
+                  </p>
+                </div>
+                <div><strong>Category Diversity Cap (Max 2 per Category):</strong> Allows at most 2 offers from the same category inside a 5-offer list so one aisle cannot drown out other categories.</div>
+                <div><strong>Track A Upsell (Borderline Ascension):</strong> Next-tier segment deals given ONLY to active top-borderline buyers in their tier (never At-Risk or Dormant).</div>
+                <div><strong>Track B Upsell (Trade-Up &amp; VIP Luxury):</strong> Higher-priced unowned premium items for active non-VIPs, or unowned Top-5% Store Luxury items for VIP Champions.</div>
+              </dl>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="ll-sec-head">
+            <h2>Offer Creation, CSV Upload &amp; Campaign Modes</h2>
+            <span class="ll-badge">Workflow</span>
+          </div>
+          <div class="ll-ruled-sheet ll-sketch" data-seed="409">
+            <p style="margin-top:0;">
+              <strong>1. Uploading &amp; Normalizing Offers:</strong> Shop owners create offers individually or upload an Offers CSV. Every Product ID is checked against the store's Product Catalog before inserting, and display segment names (such as "At-Risk" or "Potential Bulk") plus discount types ("fixed" &rarr; flat) normalize automatically.
+            </p>
+            <p style="margin-bottom:0;">
+              <strong>2. Fixed Product vs. Automated Campaigns:</strong> In <em>Fixed Product / Spotlight</em> mode, every customer gets the exact same pinned kit or product promo while greetings stay personal. In <em>Automated Offers</em> mode, the engine ranks active deals individually per shopper — and if the owner manually pins a per-segment dropdown offer in Campaign Creator, that offer takes Seat #1 while the engine fills Seats #2 to #5.
+            </p>
+          </div>
+        </section>
+
+        <!-- Concrete Store Reference Dataset -->
+        <section>
+          <div class="ll-sec-head">
+            <h2>Kaveri Mart Reference Data (Used Across Old &amp; New Comparisons)</h2>
+            <span class="ll-badge ll-badge-amber">9 Offers · 3 Buyers</span>
+          </div>
+
+          <div class="ll-table-wrap ll-sketch" data-seed="410" style="margin-bottom:1.35rem;">
+            <table class="ll-table">
+              <thead>
+                <tr>
+                  <th>Offer ID &amp; Title</th>
+                  <th>Discount</th>
+                  <th>Mode</th>
+                  <th>Products &amp; Category</th>
+                  <th>Target Segment</th>
+                  <th>Validity</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Offer ID &amp; Title"><strong>O1: Morning Bread Deal</strong></td>
+                  <td data-label="Discount" class="ll-mono">10% off</td>
+                  <td data-label="Mode">Individual</td>
+                  <td data-label="Products &amp; Category">Whole Wheat Bread (Groceries)</td>
+                  <td data-label="Target Segment"><span class="ll-badge">Open to All</span></td>
+                  <td data-label="Validity">Valid (30d left)</td>
+                </tr>
+                <tr>
+                  <td data-label="Offer ID &amp; Title"><strong>O2: Fresh Milk Saver</strong></td>
+                  <td data-label="Discount" class="ll-mono">12% off</td>
+                  <td data-label="Mode">Individual</td>
+                  <td data-label="Products &amp; Category">Organic Milk (Groceries)</td>
+                  <td data-label="Target Segment"><span class="ll-badge">Open to All</span></td>
+                  <td data-label="Validity">Valid (30d left)</td>
+                </tr>
+                <tr>
+                  <td data-label="Offer ID &amp; Title"><strong>O3: Classic Tea Pack</strong></td>
+                  <td data-label="Discount" class="ll-mono">15% off</td>
+                  <td data-label="Mode">Individual</td>
+                  <td data-label="Products &amp; Category">Assam Tea (Groceries)</td>
+                  <td data-label="Target Segment"><span class="ll-badge">Open to All</span></td>
+                  <td data-label="Validity">Valid (30d left)</td>
+                </tr>
+                <tr>
+                  <td data-label="Offer ID &amp; Title"><strong>O4: Basmati Rice Special</strong></td>
+                  <td data-label="Discount" class="ll-mono">₹50 flat (store max)</td>
+                  <td data-label="Mode">Individual</td>
+                  <td data-label="Products &amp; Category">Basmati Rice (Groceries)</td>
+                  <td data-label="Target Segment"><span class="ll-badge">Open to All</span></td>
+                  <td data-label="Validity">Valid (30d left)</td>
+                </tr>
+                <tr style="background:rgba(194,65,45,0.06);">
+                  <td data-label="Offer ID &amp; Title"><strong>O5: Expired Oil Promo</strong></td>
+                  <td data-label="Discount" class="ll-mono">25% off</td>
+                  <td data-label="Mode">Individual</td>
+                  <td data-label="Products &amp; Category">Olive Oil (Groceries)</td>
+                  <td data-label="Target Segment"><span class="ll-badge">Open to All</span></td>
+                  <td data-label="Validity"><span class="ll-badge ll-badge-danger">Expired 15d ago</span></td>
+                </tr>
+                <tr style="background:rgba(47,125,107,0.06);">
+                  <td data-label="Offer ID &amp; Title"><strong>O6: We Miss You Win-Back!</strong></td>
+                  <td data-label="Discount" class="ll-mono">50% off</td>
+                  <td data-label="Mode">Individual</td>
+                  <td data-label="Products &amp; Category">Storewide (No pinned SKU)</td>
+                  <td data-label="Target Segment"><span class="ll-badge ll-badge-danger">At-Risk</span></td>
+                  <td data-label="Validity"><span class="ll-badge ll-badge-amber">2 days left (Urgent)</span></td>
+                </tr>
+                <tr>
+                  <td data-label="Offer ID &amp; Title"><strong>O7: VIP Ultimate Bundle</strong></td>
+                  <td data-label="Discount" class="ll-mono">40% off</td>
+                  <td data-label="Mode">Combined</td>
+                  <td data-label="Products &amp; Category">Bread + Rice + Mouse + Monitor</td>
+                  <td data-label="Target Segment"><span class="ll-badge ll-badge-marker">VIP Champions</span></td>
+                  <td data-label="Validity">Valid (20d left)</td>
+                </tr>
+                <tr>
+                  <td data-label="Offer ID &amp; Title"><strong>O8: Loyal Frequent Reward</strong></td>
+                  <td data-label="Discount" class="ll-mono">10% off</td>
+                  <td data-label="Mode">Individual</td>
+                  <td data-label="Products &amp; Category">Storewide (No pinned SKU)</td>
+                  <td data-label="Target Segment"><span class="ll-badge ll-badge-marker">Loyal (Frequent)</span></td>
+                  <td data-label="Validity">Valid (20d left)</td>
+                </tr>
+                <tr>
+                  <td data-label="Offer ID &amp; Title"><strong>O9: Monitor Luxury Upgrade</strong></td>
+                  <td data-label="Discount" class="ll-mono">15% off</td>
+                  <td data-label="Mode">Individual</td>
+                  <td data-label="Products &amp; Category">4K Monitor (Electronics · Top-5% Luxury)</td>
+                  <td data-label="Target Segment"><span class="ll-badge">Open to All</span></td>
+                  <td data-label="Validity">Valid (15d left)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="ll-grid-3">
+            <div class="ll-card ll-sketch" data-seed="411">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+                <h4 style="margin:0; font-size:1.28rem;">Meera</h4>
+                <span class="ll-badge ll-badge-danger">At-Risk</span>
+              </div>
+              <p style="margin:0; font-size:0.9rem; color:var(--ll-ink-muted);">
+                48 days silent after regular visits. Bought Tea (#1), Milk (#2), Bread (#3), Rice (#4), Olive Oil (#5) in Groceries (85% affinity) + Dish Soap (15%). Include Upsell = <strong>ON</strong>.
+              </p>
+            </div>
+            <div class="ll-card ll-sketch ll-sketch-accent" data-seed="412">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+                <h4 style="margin:0; font-size:1.28rem;">Asha</h4>
+                <span class="ll-badge ll-badge-marker">VIP Champions</span>
+              </div>
+              <p style="margin:0; font-size:0.9rem; color:var(--ll-ink-muted);">
+                Active weekly regular, Value Score 0.867. Bought Bread, Basmati Rice, and Wireless Mouse (Groceries 70%, Electronics 30%). Never bought 4K Monitor, and 4K Monitor is her Companion Product. Upsell = <strong>ON</strong>.
+              </p>
+            </div>
+            <div class="ll-card ll-sketch" data-seed="413">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+                <h4 style="margin:0; font-size:1.28rem;">Rohan</h4>
+                <span class="ll-badge">Occasional</span>
+              </div>
+              <p style="margin:0; font-size:0.9rem; color:var(--ll-ink-muted);">
+                1 snack visit 9 days ago for ₹200. Recency = 20%, Spend = 20%, Composite Value Score = <strong>0.233</strong> (bottom tier). Include Upsell = <strong>ON</strong>.
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================================================================
+           SECTION 2: 1. 6-LAYER WATERFALL (OLD LOGIC)
+           ================================================================ -->
+      <div class="ll-tab-section" id="offer-sec-old-waterfall" hidden>
+        <section>
+          <div class="ll-sec-head">
+            <h2>2. Old Logic — 6-Layer Waterfall &amp; Segment-Ladder Upsell</h2>
+            <span class="ll-badge ll-badge-danger">Greedy Stop at 5</span>
+          </div>
+
+          <div class="ll-card ll-sketch" data-seed="420" style="margin-bottom:1.35rem;">
+            <h3 style="margin-bottom:0.55rem; font-size:1.38rem;">How the Old 6 Layers Executed Step by Step</h3>
+            <p style="margin-top:0; font-size:0.93rem; color:var(--ll-ink-muted);">
+              First, the matcher split offers into General (O1, O2, O3, O4, O5, O9) and Segment-Targeted (O6, O7, O8) without checking expiry dates. Then it walked sequentially down Layers 1 to 6 and halted immediately once 5 slots were filled:
+            </p>
+            <div class="ll-grid-3">
+              <div class="ll-calc-step">
+                <h4>Layers 1 &amp; 2</h4>
+                <ul class="ll-calc-lines">
+                  <li><strong>Layer 1:</strong> General offers matching customer's Top-N items (5, 8, or 10).</li>
+                  <li><strong>Layer 2:</strong> General offers matching #1 Favorite Category.</li>
+                </ul>
+              </div>
+              <div class="ll-calc-step">
+                <h4>Layers 3 &amp; 4</h4>
+                <ul class="ll-calc-lines">
+                  <li><strong>Layer 3:</strong> General offers matching #1 Favorite Premium SKU.</li>
+                  <li><strong>Layer 4:</strong> General offers matching #1 Favorite Bulk SKU.</li>
+                </ul>
+              </div>
+              <div class="ll-calc-step">
+                <h4>Layers 5 &amp; 6</h4>
+                <ul class="ll-calc-lines">
+                  <li><strong>Layer 5:</strong> Customer's own Segment offers.</li>
+                  <li><strong>Layer 6:</strong> Hardcoded next-rung Segment Ladder (Occasional/At-Risk &rarr; Loyal; Loyal/Bulk &rarr; VIP).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Atomic Failure Trace on Meera -->
+          <div class="ll-card ll-sketch ll-sketch-danger" data-seed="421">
+            <h3 style="font-size:1.4rem; margin-bottom:0.35rem;">Step-by-Step Failure Trace: Meera (At-Risk) Under Old Logic</h3>
+            <p style="margin-top:0; font-size:0.93rem; color:var(--ll-ink-muted);">
+              Watch how greedy Layer-1 filling starves Meera's urgent 50% Win-Back deal right out of her WhatsApp message:
+            </p>
+            <div class="ll-calc-grid">
+              <div class="ll-calc-step">
+                <h4>Case A: Meera Bought 5 Staple Items (Bread, Milk, Tea, Rice, Oil)</h4>
+                <ul class="ll-calc-lines">
+                  <li><strong>Layer 1 checks Top-N:</strong> Adds O1 Bread 10% &rarr; <strong>Seat 1</strong></li>
+                  <li>Adds O2 Milk 12% &rarr; <strong>Seat 2</strong></li>
+                  <li>Adds O3 Tea 15% &rarr; <strong>Seat 3</strong></li>
+                  <li>Adds O4 Rice ₹50 &rarr; <strong>Seat 4</strong></li>
+                  <li class="warn">Adds O5 Expired Oil 25% &rarr; <strong>Seat 5</strong> (Expired 15 days ago!)</li>
+                  <li class="warn"><mark class="ll-hi"><strong>5 / 5 Cap Reached &rarr; STOP!</strong> Layers 2–6 never run. <strong>O6 ("We Miss You 50% Win-Back") is starved out!</strong></mark></li>
+                </ul>
+              </div>
+              <div class="ll-calc-step">
+                <h4>Case B: What If Meera Only Had 2 Items (Bread &amp; Milk)?</h4>
+                <ul class="ll-calc-lines">
+                  <li><strong>Layer 1:</strong> Uses 2 seats (O1 Bread, O2 Milk). Still 3 empty seats left.</li>
+                  <li><strong>Layers 2–4:</strong> No extra Groceries offers left to add.</li>
+                  <li><strong>Layer 5:</strong> Finally reaches At-Risk &rarr; adds O6 ("We Miss You 50%").</li>
+                  <li class="warn"><strong>Layer 6 (Blind Ladder):</strong> Looks up <code>At-Risk &rarr; Loyal</code> and <mark class="ll-hi">sends <strong>O8 ("Thanks for shopping constantly — Loyal Reward")</strong> to a churning customer!</mark></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Top 5 Flaws Accordion -->
+        <section>
+          <div class="ll-sec-head">
+            <h2>Top 5 Major Concerns of the Old Waterfall</h2>
+            <span class="ll-badge ll-badge-danger">Verified Failures</span>
+          </div>
+
+          <div class="ll-accordion">
+            <div class="ll-acc-item ll-sketch" data-seed="422" data-open="true">
+              <button class="ll-acc-trigger" type="button">
+                <span>1. Priority Inversion &amp; Cap Starvation</span>
+                <svg class="ll-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </button>
+              <div class="ll-acc-body">
+                <div class="ll-scenario-triad">
+                  <div class="ll-triad-cell"><span class="ll-triad-label">Scenario</span>Meera (At-Risk) has 5 everyday Groceries offers (O1–O5) plus 1 dedicated 50% At-Risk Win-Back offer (O6).</div>
+                  <div class="ll-triad-cell expected"><span class="ll-triad-label">Expected</span>O6 Win-Back enters her message first at #1.</div>
+                  <div class="ll-triad-cell actual"><span class="ll-triad-label">What Old Returned</span>Layer 1 filled all 5 slots with common staples and stopped before Layer 5 ever ran, completely dropping O6.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ll-acc-item ll-sketch" data-seed="423" data-open="false">
+              <button class="ll-acc-trigger" type="button">
+                <span>2. Expired Offers Still Match + Arbitrary #1 Offer</span>
+                <svg class="ll-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </button>
+              <div class="ll-acc-body">
+                <div class="ll-scenario-triad">
+                  <div class="ll-triad-cell"><span class="ll-triad-label">Scenario</span>O5 (Olive Oil) expired 15 days ago, while O6 expires in 2 days. A template uses {{offer_title}} for Offer #1.</div>
+                  <div class="ll-triad-cell expected"><span class="ll-triad-label">Expected</span>Expired O5 is blocked before scoring, and highest-value urgent deals rank #1.</div>
+                  <div class="ll-triad-cell actual"><span class="ll-triad-label">What Old Returned</span>Expiry dates were ignored completely so expired O5 went to buyers, and Offer #1 was just random database insertion order.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ll-acc-item ll-sketch" data-seed="424" data-open="false">
+              <button class="ll-acc-trigger" type="button">
+                <span>3. Broken Category Affinity &amp; Stranger Co-Purchase</span>
+                <svg class="ll-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </button>
+              <div class="ll-acc-body">
+                <div class="ll-scenario-triad">
+                  <div class="ll-triad-cell"><span class="ll-triad-label">Scenario</span>Shopper buys ten ₹10 candies today (₹100 Snacks) and two ₹5,000 electronics today (₹10,000 Electronics). On Saturday, Coffee buyers share a calendar date with 40 unrelated Milk buyers.</div>
+                  <div class="ll-triad-cell expected"><span class="ll-triad-label">Expected</span>99% spend = Electronics Favorite Category; Coffee companions come strictly from same-customer baskets.</div>
+                  <div class="ll-triad-cell actual"><span class="ll-triad-label">What Old Returned</span>Unnormalized recency weights gave 10 candy rows 2.00 points (Snacks 2.255 &gt; Electronics 0.945), and calendar-only basket grouping mixed strangers!</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ll-acc-item ll-sketch" data-seed="425" data-open="false">
+              <button class="ll-acc-trigger" type="button">
+                <span>4. Commercially Backwards Upsell, Free-Rider Loss &amp; VIP Dead-End</span>
+                <svg class="ll-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </button>
+              <div class="ll-acc-body">
+                <div class="ll-scenario-triad">
+                  <div class="ll-triad-cell"><span class="ll-triad-label">Scenario</span>Include Upsell is turned ON for Meera (At-Risk), Rohan (₹200 Occasional), and Asha (VIP).</div>
+                  <div class="ll-triad-cell expected"><span class="ll-triad-label">Expected</span>Win-back for At-Risk, no free margin leak to ₹200 buyers, and luxury/companion upgrades for VIPs.</div>
+                  <div class="ll-triad-cell actual"><span class="ll-triad-label">What Old Returned</span>Both Meera and Rohan got "Loyal Reward", while Asha (VIP) hit a dead-end with zero upsells.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ll-acc-item ll-sketch" data-seed="426" data-open="false">
+              <button class="ll-acc-trigger" type="button">
+                <span>5. Segment Leaks, Bundle Traps &amp; CSV/Display Disconnects</span>
+                <svg class="ll-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </button>
+              <div class="ll-acc-body">
+                <div class="ll-scenario-triad">
+                  <div class="ll-triad-cell"><span class="ll-triad-label">Scenario</span>CSV uses "At-Risk" / "Potential Bulk" labels, includes a 10-item Combined bundle, and prints {{offer_product}}.</div>
+                  <div class="ll-triad-cell expected"><span class="ll-triad-label">Expected</span>Clean label normalization, relevant bundle filtering, and readable product names ("Basmati Rice").</div>
+                  <div class="ll-triad-cell actual"><span class="ll-triad-label">What Old Returned</span>Display labels failed key checks, 10-item combos triggered from 1 item owned, and raw codes like PROD004 appeared in texts.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================================================================
+           SECTION 3: 3-STAGE SCORED ENGINE (NEW LOGIC)
+           ================================================================ -->
+      <div class="ll-tab-section" id="offer-sec-new-engine" hidden>
+        <section>
+          <div class="ll-sec-head">
+            <h2>3. New Logic — How It Builds on the Old 6 Layers (3-Stage Engine)</h2>
+            <span class="ll-badge ll-badge-marker">Additive + Fair</span>
+          </div>
+
+          <div class="ll-grid-3" style="margin-bottom:1.35rem;">
+            <div class="ll-card ll-sketch ll-sketch-accent" data-seed="430">
+              <span class="ll-badge ll-badge-marker" style="margin-bottom:0.5rem;">Stage 1</span>
+              <h4>Hard Eligibility Gates</h4>
+              <p style="margin:0; font-size:0.9rem; color:var(--ll-ink-muted);">
+                Drop expired offers (Gate 1A), enforce Segment Access &amp; Borderline Upsell + Domain Fit (Gate 1B), and enforce the Combined Bundle Overlap Gate (Gate 1C).
+              </p>
+            </div>
+            <div class="ll-card ll-sketch ll-sketch-accent" data-seed="431">
+              <span class="ll-badge ll-badge-marker" style="margin-bottom:0.5rem;">Stage 2</span>
+              <h4>Score All Signals Together</h4>
+              <p style="margin:0; font-size:0.9rem; color:var(--ll-ink-muted);">
+                <mark class="ll-hi">Kept all 6 signals from the old waterfall</mark> plus Basket Lift &amp; Urgency — adding points simultaneously so strong offers rise naturally instead of stopping at Layer 1.
+              </p>
+            </div>
+            <div class="ll-card ll-sketch ll-sketch-accent" data-seed="432">
+              <span class="ll-badge ll-badge-marker" style="margin-bottom:0.5rem;">Stage 3</span>
+              <h4>Slot-Protected &amp; Diverse Top 5</h4>
+              <p style="margin:0; font-size:0.9rem; color:var(--ll-ink-muted);">
+                Reserve up to 2 protected seats for Segment Direct or Smart Upsell deals first, then fill up to 5 seats total with at most 2 deals per category.
+              </p>
+            </div>
+          </div>
+
+          <!-- Stage 1 Gates + Deep Dive A + Deep Dive B -->
+          <div class="ll-accordion" style="margin-bottom:1.5rem;">
+            <div class="ll-acc-item ll-sketch ll-sketch-accent" data-seed="433" data-open="true">
+              <button class="ll-acc-trigger" type="button">
+                <span>Stage 1 Gates (1A Date, 1B Hard Segment Access, 1C Bundle Overlap)</span>
+                <svg class="ll-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </button>
+              <div class="ll-acc-body">
+                <ol style="margin:0; padding-left:1.3rem; display:flex; flex-direction:column; gap:0.65rem;">
+                  <li><strong>Gate 1A — Date Validity:</strong> Today must sit between Valid From and Valid Until. Expired promos (like O5 Olive Oil) are dropped before scoring.</li>
+                  <li><strong>Gate 1B — Hard Segment Access Gate:</strong>
+                    General offers (empty Target Segments) pass. Segment-targeted offers (e.g., VIP Champions) pass ONLY if Customer X belongs to that segment, OR Include Upsell = ON and Customer X passes <mark class="ll-hi"><strong>Track A Borderline Upsell + Domain Fit</strong></mark>. Otherwise strictly BLOCKED.</li>
+                  <li><strong>Gate 1C — Combined Bundle Overlap Gate:</strong> For General Combined bundles of 2+ items, Customer X must already buy at least <strong>50% (round_up(N / 2))</strong> of the bundle items — or pass the 3-Item Starter Cross-Sell Exception below.</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="ll-acc-item ll-sketch ll-sketch-accent" data-seed="434" data-open="true">
+              <button class="ll-acc-trigger" type="button">
+                <span>Deep Dive A: Combined Bundle Overlap Gate (With Vikram's 3 Bundles)</span>
+                <svg class="ll-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </button>
+              <div class="ll-acc-body">
+                <p style="margin-top:0;">
+                  <strong>Why it exists:</strong> Without this check, buying just 1 pack of Espresso Beans could trigger a 4-item or 6-item general bundle packed with random items the customer never touched.
+                </p>
+                <div class="ll-formula">
+                  <div class="ll-formula-row">
+                    <span class="ll-formula-label">Way 1 — Standard 50% Rule</span>
+                    <span class="ll-formula-eq">Customer must already own/buy at least <mark class="ll-hi">round_up(Bundle Size / 2)</mark> items (2-item &rarr; 1; 3-item &rarr; 2; 4-item &rarr; 2; 5-item &rarr; 3)</span>
+                  </div>
+                  <div class="ll-formula-row">
+                    <span class="ll-formula-label">Way 2 — Small 3-Item Starter Cross-Sell Exception</span>
+                    <span class="ll-formula-eq">If <mark class="ll-hi">Bundle Size &le; 3 items AND Customer owns &ge; 1 Anchor item AND Customer's Basket-Lift Companion item is inside that bundle</mark> &rarr; PASSES!</span>
+                  </div>
+                </div>
+                <p style="margin:0.75rem 0 0.5rem; font-size:0.92rem;">
+                  <strong>Vikram Example:</strong> Already buys <strong>Espresso Beans</strong> &amp; <strong>Fresh Milk</strong>. His Basket-Lift Companion is <strong>Burr Coffee Grinder</strong>. Never bought Filter, Kettle, Mug, or Oat Milk:
+                </p>
+                <div class="ll-table-wrap ll-sketch" data-seed="435">
+                  <table class="ll-table">
+                    <thead>
+                      <tr>
+                        <th>General Combined Bundle</th>
+                        <th>Items in Pack</th>
+                        <th>50% Target</th>
+                        <th>Owned</th>
+                        <th>Starter Exception?</th>
+                        <th>Verdict</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr style="background:rgba(194,65,45,0.06);">
+                        <td data-label="General Combined Bundle"><strong>Bundle 1 (4 items): Cafe Starter Kit</strong></td>
+                        <td data-label="Items in Pack">Espresso Beans, Paper Filter, Kettle, Ceramic Mug</td>
+                        <td data-label="50% Target" class="ll-mono">2 items</td>
+                        <td data-label="Owned" class="ll-mono">1 (Beans)</td>
+                        <td data-label="Starter Exception?">No (4 items &gt; 3)</td>
+                        <td data-label="Verdict"><span class="ll-badge ll-badge-danger">DROPPED</span></td>
+                      </tr>
+                      <tr>
+                        <td data-label="General Combined Bundle"><strong>Bundle 2 (4 items): Morning Barista Pack</strong></td>
+                        <td data-label="Items in Pack">Espresso Beans, Burr Grinder, Fresh Milk, Mug</td>
+                        <td data-label="50% Target" class="ll-mono">2 items</td>
+                        <td data-label="Owned" class="ll-mono">2 (Beans + Milk)</td>
+                        <td data-label="Starter Exception?">Not needed</td>
+                        <td data-label="Verdict"><span class="ll-badge ll-badge-marker">PASSES (50% Met)</span></td>
+                      </tr>
+                      <tr style="background:rgba(47,125,107,0.07);">
+                        <td data-label="General Combined Bundle"><strong>Bundle 3 (3 items): Espresso Upgrade Trio</strong></td>
+                        <td data-label="Items in Pack">Espresso Beans, Burr Grinder, Oat Milk</td>
+                        <td data-label="50% Target" class="ll-mono">2 items</td>
+                        <td data-label="Owned" class="ll-mono">1 (Beans)</td>
+                        <td data-label="Starter Exception?">YES (Size &le; 3 + Companion Grinder inside)</td>
+                        <td data-label="Verdict"><span class="ll-badge ll-badge-marker">PASSES (Exception)</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="ll-acc-item ll-sketch ll-sketch-accent" data-seed="436" data-open="true">
+              <button class="ll-acc-trigger" type="button">
+                <span>Deep Dive B: Two-Tier Customer-Scoped Basket Lift (100-Basket Walkthrough)</span>
+                <svg class="ll-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </button>
+              <div class="ll-acc-body">
+                <p style="margin-top:0;">
+                  <strong>Why simple counting fails:</strong> If 90% of shoppers buy Organic Milk, simple co-purchase counts crown Milk next to Espresso Beans — even though Espresso buyers buy Milk at the exact same rate as everyone else! <mark class="ll-hi"><strong>Lift</strong> removes baseline popularity bias.</mark>
+                </p>
+                <div class="ll-formula">
+                  <div class="ll-formula-row">
+                    <span class="ll-formula-label">Basket Lift Formula (P(A and B) / (P(A) * P(B)))</span>
+                    <span class="ll-formula-eq">Lift(A &rarr; B) = (Co-Occurrences &times; Total Baskets) / (Count(A) &times; Count(B)) [Safety floor: Co-Occurrences &ge; 2]</span>
+                  </div>
+                </div>
+                <div class="ll-calc-grid">
+                  <div class="ll-calc-step">
+                    <h4>100 Store Baskets: Milk Coincidence vs. True Companion</h4>
+                    <ul class="ll-calc-lines">
+                      <li><strong>Totals:</strong> Total Baskets = 100 · Espresso = 10 baskets (10%) · Milk = 90 baskets (90%) · Burr Grinder = 8 baskets (8%).</li>
+                      <li><strong>Shared Pairs:</strong> Espresso + Milk = 9 baskets · Espresso + Burr Grinder = 6 baskets (Simple counting wrongly picks Milk 9 &gt; 6!).</li>
+                      <li class="warn"><strong>Lift(Espresso &rarr; Organic Milk):</strong> <span class="ll-mono">(9 &times; 100) / (10 &times; 90) = 900 / 900 = <strong>1.00</strong></span> &rarr; <mark class="ll-hi">Pure coincidence!</mark> (9/10 = 90%, identical to storewide 90%.)</li>
+                      <li><strong>Lift(Espresso &rarr; Burr Grinder):</strong> <span class="ll-mono">(6 &times; 100) / (10 &times; 8) = 600 / 80 = <strong>7.50</strong></span> &rarr; <mark class="ll-hi"><strong>7.5x stronger than chance!</strong></mark> (6 &ge; 2 passes safety floor &rarr; Winner!)</li>
+                    </ul>
+                  </div>
+                  <div class="ll-calc-step">
+                    <h4>Why "Two-Tier" &amp; "Customer-Scoped" (Same-Day vs. Cross-Visit)</h4>
+                    <ul class="ll-calc-lines">
+                      <li><strong>Tier 1 — Same-Day Basket (Same Customer, Same Date):</strong> Groups rows only when <mark class="ll-hi">BOTH Customer AND Date match</mark> (so Saturday strangers Asha and Vikram are never glued into one fake cart!). Requires &ge; 2 shared same-day baskets.</li>
+                      <li><strong>Tier 2 — Cross-Visit History Fallback (Same Customer Across Visits):</strong> If a store CSV only logs 1 item per date (e.g., Asha bought Espresso Mar 1 and Grinder Mar 12), Tier 1 sees zero pairs! Tier 2 checks <mark class="ll-hi">each customer's own multi-visit list</mark> (never mixing strangers), still requires &ge; 2 customers, and computes the exact same Lift.</li>
+                      <li><strong>Final Fallback:</strong> Only if neither Tier 1 nor Tier 2 reaches &ge; 2 does it pick the top unowned bestseller in the customer's favorite category.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ll-acc-item ll-sketch ll-sketch-accent" data-seed="437" data-open="true">
+              <button class="ll-acc-trigger" type="button">
+                <span>Stage 2 &amp; Stage 3: Exact Multi-Signal Weights &amp; Slot-Protected Selection</span>
+                <svg class="ll-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </button>
+              <div class="ll-acc-body">
+                <div class="ll-formula">
+                  <div class="ll-formula-row">
+                    <span class="ll-formula-label">Signal 1 — Segment Direct Match (+3.80 or +0.75)</span>
+                    <span class="ll-formula-eq">+3.80 (Slot-Protected) if storewide or Domain Fit holds · +0.75 (unprotected) if unrelated category</span>
+                  </div>
+                  <div class="ll-formula-row">
+                    <span class="ll-formula-label">Signal 2 — Personal Product Match (+2.00 to +2.50)</span>
+                    <span class="ll-formula-eq">+2.00 base for matching Top-N, Premium #1, or Bulk #1 + up to +0.50 rank bonus (#1 hit = +2.50 total)</span>
+                  </div>
+                  <div class="ll-formula-row">
+                    <span class="ll-formula-label">Signal 3 — Category Affinity (+1.50 &times; Affinity %)</span>
+                    <span class="ll-formula-eq">Example: 85% Groceries affinity &rarr; +1.50 &times; 0.85 = +1.275 points</span>
+                  </div>
+                  <div class="ll-formula-row">
+                    <span class="ll-formula-label">Signal 4 — Basket-Lift Cross-Sell (+1.20)</span>
+                    <span class="ll-formula-eq">+1.20 if offer contains Customer's Complementary Product (and not already matched in Signal 2)</span>
+                  </div>
+                  <div class="ll-formula-row">
+                    <span class="ll-formula-label">Signal 5A — Track A Borderline Ascension (+0.90, Slot-Protected)</span>
+                    <span class="ll-formula-eq">Never At-Risk/Dormant · Occ&rarr;Loyal: Val &ge; 0.28 or max(R%,M%) &ge; 45% · Loyal&rarr;VIP: Val &ge; 0.50 or max(F%,M%) &ge; 60% · Bulk&rarr;VIP: Val &ge; 0.40</span>
+                  </div>
+                  <div class="ll-formula-row">
+                    <span class="ll-formula-label">Signal 5B — Track B Trade-Up &amp; VIP Luxury (+1.00 / +1.10, Slot-Protected)</span>
+                    <span class="ll-formula-eq">Active Non-VIP unowned higher-priced premium: +1.00 · VIP unowned Top-5% Store Luxury / adjacent premium: +1.10</span>
+                  </div>
+                  <div class="ll-formula-row">
+                    <span class="ll-formula-label">Zero-Relevance Cutoff &amp; Signal 6 Tie-Breakers (+0.00 to +1.00)</span>
+                    <span class="ll-formula-eq">If Signals 1..5B = 0.0 &rarr; DROPPED! Else add +0.50 &times; Normalized Discount + 0.50 if expiring &le; 3 days. Then Seat Top 2 Protected + Fill to 5 (Max 2 per Category).</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Atomic Walkthroughs for Meera, Asha, Rohan -->
+          <div class="ll-card ll-sketch ll-sketch-accent" data-seed="438" style="margin-bottom:1.5rem;">
+            <h3 style="font-size:1.45rem; margin-bottom:0.35rem;">Atomic Step-by-Step Walkthroughs on Kaveri Mart's 3 Buyers</h3>
+            <p style="margin-top:0; font-size:0.93rem; color:var(--ll-ink-muted);">
+              Every gate check, exact addition, Protected Seat fill, and Max-2-per-Category diversity check worked out step by step:
+            </p>
+            <div class="ll-calc-grid">
+              <div class="ll-calc-step" style="grid-column: 1 / -1;">
+                <h4>Walkthrough 1 — Meera (At-Risk · Groceries 85% · Top #1 Tea · Upsell ON)</h4>
+                <ul class="ll-calc-lines">
+                  <li><strong>Stage 1 (Filter O1..O9):</strong> O1–O4 pass · O5 Olive Oil <span class="ll-mono">DROPPED (Gate 1A Expired)</span> · O6 At-Risk Win-Back PASSES · O7 VIP Bundle &amp; O8 Loyal Reward <span class="ll-mono">BLOCKED (Gate 1B, no loyalty praise for churning buyers!)</span> · O9 Monitor passes to Stage 2.</li>
+                  <li><strong>Stage 2 Scoring:</strong>
+                    <span class="ll-mono">O6 Win-Back = 3.80 (Segment) + 0.25 (50% disc) + 0.50 (&le;3d) = <strong>4.55 [Protected]</strong></span> ·
+                    <span class="ll-mono">O4 Rice = 2.20 (#4) + 1.275 (Aff) + 0.50 (Max ₹50) = <strong>3.975</strong></span> ·
+                    <span class="ll-mono">O3 Tea = 2.50 (#1) + 1.275 + 0.075 = <strong>3.850</strong></span> ·
+                    <span class="ll-mono">O2 Milk = 2.40 (#2) + 1.275 + 0.060 = <strong>3.735</strong></span> ·
+                    <span class="ll-mono">O1 Bread = 2.30 (#3) + 1.275 + 0.050 = <strong>3.625</strong></span> ·
+                    O9 Monitor = <span class="ll-mono">0.0 base &rarr; DROPPED (Zero Relevance)</span>.
+                  </li>
+                  <li><strong>Stage 3 Seating (5 Seats, Max 2 per Category):</strong> <mark class="ll-hi">Protected Seat #1 = <strong>O6 Win-Back (4.55)</strong></mark> &rarr; Seat #2 = <strong>O4 Rice (3.975, Groc 1/2)</strong> &rarr; Seat #3 = <strong>O3 Tea (3.850, Groc 2/2)</strong> &rarr; O2 &amp; O1 skipped (Groceries cap 2 reached). <strong>Offer #1 is now O6 ("We Miss You 50% OFF")!</strong></li>
+                </ul>
+              </div>
+
+              <div class="ll-calc-step">
+                <h4>Walkthrough 2 — Asha (VIP · Groc 70% / Elec 30% · Companion = 4K Monitor)</h4>
+                <ul class="ll-calc-lines">
+                  <li><strong>Stage 1:</strong> O5 dropped, O6 blocked, O8 blocked (already VIP). O7 VIP Bundle, O9 Monitor, and O1..O4 pass.</li>
+                  <li><strong>Stage 2:</strong>
+                    <span class="ll-mono">O7 VIP Bundle = 3.80 + 2.50 + 1.05 + 0.20 = <strong>7.55 [Protected]</strong></span> ·
+                    <span class="ll-mono">O9 Monitor = 0.45 (30% Elec) + 1.20 (Lift) + 1.10 (Track B VIP Luxury) + 0.075 = <strong>2.825 [Protected]</strong></span> ·
+                    <span class="ll-mono">O4 Rice = <strong>3.75</strong></span> · <span class="ll-mono">O1 Bread = <strong>3.30</strong></span>.
+                  </li>
+                  <li><strong>Stage 3 Final Sort:</strong> Protected seats lock in O7 &amp; O9 first (<mark class="ll-hi">VIP is no longer a dead-end!</mark>), then O4 &amp; O1 fill Groceries seats &rarr; <strong>#1 O7 (7.55) &rarr; #2 O4 (3.75) &rarr; #3 O1 (3.30) &rarr; #4 O9 Monitor Luxury (2.825)</strong>.</li>
+                </ul>
+              </div>
+
+              <div class="ll-calc-step">
+                <h4>Walkthrough 3 — Rohan (Occasional · ₹200 Spend · Value Score 0.233)</h4>
+                <ul class="ll-calc-lines">
+                  <li><strong>Track A Borderline Check (Occasional &rarr; Loyal):</strong> Requires <span class="ll-mono">Value Score &ge; 0.28</span> OR <span class="ll-mono">max(Recency%, Spend%) &ge; 45%</span>.</li>
+                  <li><strong>Rohan's Numbers:</strong> <span class="ll-mono">Value Score = 0.233 (&lt; 0.28)</span>, <span class="ll-mono">Recency% = 20%</span>, <span class="ll-mono">Spend% = 20%</span> &rarr; <strong>Fails Track A!</strong></li>
+                  <li><strong>Verdict:</strong> Stage 1 Gate 1B <strong>blocks O8 Loyal Reward</strong> cleanly — <mark class="ll-hi">ending Free-Rider margin leakage on one-time ₹200 snack buyers!</mark></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Interactive Simulator -->
+        <section>
+          <div class="ll-sec-head">
+            <h2>Interactive Offer Engine Simulator: Old 6-Layer vs. New 3-Stage</h2>
+            <span class="ll-badge ll-badge-amber">Live Comparison</span>
+          </div>
+          <div class="ll-card ll-sketch" data-seed="440">
+            <p style="margin-top:0; font-size:0.93rem;">
+              Pick a customer or scenario below to compare every offer's fate under the <strong>Old 6-Layer Waterfall</strong> vs. the <strong>New 3-Stage Scored Engine</strong>:
+            </p>
+            <div class="ll-preset-row" id="offer-sim-presets">
+              <button class="ll-btn ll-btn-active" type="button" data-offer-preset="meera">1. Meera (At-Risk)</button>
+              <button class="ll-btn" type="button" data-offer-preset="asha">2. Asha (VIP Champions)</button>
+              <button class="ll-btn" type="button" data-offer-preset="rohan">3. Rohan (₹200 Occasional)</button>
+              <button class="ll-btn" type="button" data-offer-preset="vikram">4. Vikram (Combined Bundles)</button>
+            </div>
+            <div id="offer-sim-summary" class="ll-alert ll-alert-marker ll-sketch ll-sketch-accent" data-seed="441"
+              style="margin-bottom:1rem;"></div>
+            <div class="ll-table-wrap ll-sketch" data-seed="442">
+              <table class="ll-table" id="offer-sim-table">
+                <thead>
+                  <tr>
+                    <th>Offer / Bundle</th>
+                    <th>Old 6-Layer Result</th>
+                    <th>New Stage 1 Gate</th>
+                    <th>New Score Breakdown</th>
+                    <th>New Final Status</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Small-Scale Shops, Remaining Concerns, Better Approaches -->
+        <section>
+          <div class="ll-sec-head">
+            <h2>Small-Scale Shops (5 to 150 Customers)</h2>
+            <span class="ll-badge">Small Shop Safe</span>
+          </div>
+          <div class="ll-grid-3">
+            <div class="ll-card ll-sketch" data-seed="451">
+              <h4>Equal or Zero Catalog Prices</h4>
+              <p style="margin:0; font-size:0.9rem;">If all products share similar prices, Track B trade-up skips quietly while affinity, basket lift, and segment rules keep matching normally.</p>
+            </div>
+            <div class="ll-card ll-sketch" data-seed="452">
+              <h4>No Segment-Targeted Offers</h4>
+              <p style="margin:0; font-size:0.9rem;">If a small owner only makes general product/category promos, Track A finds nothing above and Track B carries Upsell via higher-priced unowned SKUs.</p>
+            </div>
+            <div class="ll-card ll-sketch" data-seed="453">
+              <h4>Zero Offers Safety Net</h4>
+              <p style="margin:0; font-size:0.9rem;">Automated templates using {{offer_list}} never go blank when offers are missing — falling back cleanly to store greeting + favorite item.</p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="ll-sec-head">
+            <h2>Honest Remaining 5 Concerns &amp; Future Approaches</h2>
+            <span class="ll-badge ll-badge-amber">Limits &amp; Roadmap</span>
+          </div>
+          <div class="ll-grid-2">
+            <div class="ll-ruled-sheet ll-sketch" data-seed="454">
+              <h3 style="margin-bottom:0.65rem;">Remaining 5 Concerns</h3>
+              <ol style="margin:0; padding-left:1.25rem; display:flex; flex-direction:column; gap:0.55rem; font-size:0.92rem;">
+                <li><strong>Fixed Scoring Weights (+3.80, +2.50, +1.50):</strong> Chosen logically rather than learned dynamically from actual redemption rates.</li>
+                <li><strong>Cold-Start Shoppers (0 Purchases):</strong> Empty affinities match only storewide or broad segment deals.</li>
+                <li><strong>Rare-Item Lift Inflation:</strong> On tiny CSVs, two rare SKUs bought together twice can spike Lift sharply despite low total volume.</li>
+                <li><strong>Track A Borderline Cliffs (0.495 vs. 0.505):</strong> A Loyal shopper just below 0.50 misses VIP ascension while a neighbor at 0.505 qualifies.</li>
+                <li><strong>Single-Category Stores (Max 2 Cap):</strong> A bakery with 5 general Bakery promos caps {{offer_list}} at 2 general Bakery offers unless segmented.</li>
+              </ol>
+            </div>
+            <div class="ll-card ll-sketch ll-sketch-accent" data-seed="455">
+              <h3 style="margin-bottom:0.65rem;">Is There an Even Better Approach?</h3>
+              <dl class="ll-def-list">
+                <div><strong>1. Conversion Feedback Loop (Contextual Bandits):</strong> Log WhatsApp offer clicks and follow-up orders per store, then tune signal weights dynamically based on what actually converts in that specific shop.</div>
+                <div><strong>2. Collaborative Filtering (500+ Customers):</strong> Learn hidden taste similarity across large customer bases to predict completely unseen desires — whereas for 5 to 500 customer retail stores, our <strong>3-Stage Scored Engine + 2-Track Upsell</strong> stays fast, transparent, and zero-training-risk.</div>
+              </dl>
             </div>
           </div>
         </section>
@@ -870,4 +1809,5 @@
 
   <script src="./app.js"></script>
 </body>
+
 </html>

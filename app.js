@@ -75,6 +75,12 @@
       projects: document.getElementById("view-projects"),
       "whatsapp-crm": document.getElementById("view-whatsapp-crm"),
       segmentation: document.getElementById("view-segmentation"),
+      offers: document.getElementById("view-offers"),
+    };
+
+    const titles = {
+      segmentation: "Customer Segmentation",
+      offers: "Offer Matching & Smart Upselling",
     };
 
     Object.entries(map).forEach(([k, el]) => {
@@ -96,7 +102,7 @@
           `<span>/</span>` +
           `<button type="button" class="ll-crumb-btn" data-nav="whatsapp-crm">WhatsApp CRM</button>` +
           `<span>/</span>` +
-          `<span class="ll-crumb-current">Customer Segmentation</span>`;
+          `<span class="ll-crumb-current">${titles[viewName] || "Module"}</span>`;
       }
       crumbs.querySelectorAll("[data-nav]").forEach((btn) => {
         btn.addEventListener("click", () => setView(btn.getAttribute("data-nav")));
@@ -119,7 +125,7 @@
     });
   }
 
-  // ── 3. Theme Marker Ink & Page Density Controls ──
+  // ── 3. Theme Marker Ink Controls ──
   function initThemeControls() {
     const root = document.documentElement;
     const swatches = document.querySelectorAll("[data-marker-pick]");
@@ -131,33 +137,14 @@
         renderSketchBorders();
       });
     });
-
-    const toggleDensity = () => {
-      const current = root.getAttribute("data-density") === "compact" ? "notebook" : "compact";
-      root.setAttribute("data-density", current);
-      const label = current === "compact" ? "Compact" : "Notebook";
-      const dBtn = document.getElementById("density-toggle-btn");
-      if (dBtn) dBtn.textContent = label;
-      requestAnimationFrame(renderSketchBorders);
-    };
-
-    const dBtn = document.getElementById("density-toggle-btn");
-    if (dBtn) dBtn.addEventListener("click", toggleDensity);
   }
 
-  // ── 4. 3-Section Tabs & Ruled Accordions inside Customer Segmentation ──
-  function initSectionsAndAccordions() {
-    const tabBtns = document.querySelectorAll("[data-seg-tab]");
-    const secMap = {
-      dictionary: { el: document.getElementById("sec-dictionary"), title: "1. Term Dictionary" },
-      "old-rfmb": { el: document.getElementById("sec-old-rfmb"), title: "2. Rigid RFM+B (Old Logic)" },
-      adaptive: { el: document.getElementById("sec-adaptive"), title: "3. Adaptive Logic (New Logic)" },
-    };
-    const labelEl = document.getElementById("active-sec-label");
-
+  // ── 4. 3-Section Tabs & Ruled Accordions (Logic 01 & Logic 02) ──
+  function bindTabGroup(attrName, secMap, labelEl) {
+    const tabBtns = document.querySelectorAll(`[${attrName}]`);
     tabBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
-        const target = btn.getAttribute("data-seg-tab");
+        const target = btn.getAttribute(attrName);
         tabBtns.forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
         Object.entries(secMap).forEach(([k, info]) => {
           if (info.el) info.el.hidden = k !== target;
@@ -166,6 +153,28 @@
         requestAnimationFrame(renderSketchBorders);
       });
     });
+  }
+
+  function initSectionsAndAccordions() {
+    bindTabGroup(
+      "data-seg-tab",
+      {
+        dictionary: { el: document.getElementById("sec-dictionary"), title: "1. Term Dictionary" },
+        "old-rfmb": { el: document.getElementById("sec-old-rfmb"), title: "2. Rigid RFM+B (Old Logic)" },
+        adaptive: { el: document.getElementById("sec-adaptive"), title: "3. Adaptive Logic (New Logic)" },
+      },
+      document.getElementById("active-sec-label")
+    );
+
+    bindTabGroup(
+      "data-offer-tab",
+      {
+        dictionary: { el: document.getElementById("offer-sec-dictionary"), title: "1. Term Dictionary" },
+        "old-waterfall": { el: document.getElementById("offer-sec-old-waterfall"), title: "2. 6-Layer Waterfall (Old Logic)" },
+        "new-engine": { el: document.getElementById("offer-sec-new-engine"), title: "3. 3-Stage Scored Engine (New Logic)" },
+      },
+      document.getElementById("offer-active-sec-label")
+    );
 
     document.querySelectorAll(".ll-acc-trigger").forEach((trigger) => {
       trigger.addEventListener("click", () => {
@@ -429,12 +438,264 @@
     renderSimulation("kaveri");
   }
 
+  // ── 7. Logic 02 Simulator: Old 6-Layer Waterfall vs. New 3-Stage Engine ──
+  const OFFER_SIM_DATA = {
+    meera: {
+      title: "Meera — At-Risk (Groceries 85%, bought Bread/Milk/Tea/Rice/Oil, Upsell ON)",
+      summary:
+        "<strong>Old Logic</strong> fills all 5 seats with Groceries Layer 1 staples (including expired Olive Oil) and starves <strong>O6 Win-Back (50%)</strong> out completely. <strong>New Engine</strong> drops expired O5, blocks VIP/Loyal Praise, puts O6 in <strong>Protected Seat #1 (4.55)</strong>, and enforces Max 2 Groceries!",
+      rows: [
+        {
+          offer: "O6: We Miss You Win-Back! (At-Risk, 50%, 2d left)",
+          oldRes: "STARVED (Layer 5 never reached!)",
+          oldBadge: "ll-badge-danger",
+          gate: "PASS (Direct Segment)",
+          breakdown: "3.80 Seg + 0.25 Disc + 0.50 Urgent = 4.55 [Protected]",
+          newRes: "Seat #1 — Offer #1!",
+          newBadge: "ll-badge-marker",
+          highlight: true,
+        },
+        {
+          offer: "O4: Basmati Rice Special (₹50 flat, Rank #4)",
+          oldRes: "Matched Seat #4 (Layer 1)",
+          oldBadge: "ll-badge",
+          gate: "PASS (General)",
+          breakdown: "2.20 Prod + 1.275 Aff + 0.50 MaxFlat = 3.975",
+          newRes: "Seat #2 (Groceries 1/2)",
+          newBadge: "ll-badge-marker",
+        },
+        {
+          offer: "O3: Classic Tea Pack (15%, Rank #1)",
+          oldRes: "Matched Seat #3 (Layer 1)",
+          oldBadge: "ll-badge",
+          gate: "PASS (General)",
+          breakdown: "2.50 Prod + 1.275 Aff + 0.075 Disc = 3.850",
+          newRes: "Seat #3 (Groceries 2/2)",
+          newBadge: "ll-badge-marker",
+        },
+        {
+          offer: "O2: Fresh Milk Saver (12%, Rank #2)",
+          oldRes: "Matched Seat #2 (Layer 1)",
+          oldBadge: "ll-badge",
+          gate: "PASS (General)",
+          breakdown: "2.40 Prod + 1.275 Aff + 0.060 Disc = 3.735",
+          newRes: "Skipped (Max 2 Groceries Cap)",
+          newBadge: "ll-badge-amber",
+        },
+        {
+          offer: "O1: Morning Bread Deal (10%, Rank #3)",
+          oldRes: "Matched Seat #1 (Layer 1)",
+          oldBadge: "ll-badge",
+          gate: "PASS (General)",
+          breakdown: "2.30 Prod + 1.275 Aff + 0.050 Disc = 3.625",
+          newRes: "Skipped (Max 2 Groceries Cap)",
+          newBadge: "ll-badge-amber",
+        },
+        {
+          offer: "O5: Expired Oil Promo (25%, expired 15d ago)",
+          oldRes: "SENT AS SEAT #5! (No expiry check)",
+          oldBadge: "ll-badge-danger",
+          gate: "DROPPED (Gate 1A Expired)",
+          breakdown: "—",
+          newRes: "Blocked Safely",
+          newBadge: "ll-badge",
+          highlight: true,
+        },
+        {
+          offer: "O8: Loyal Frequent Reward (Target: Loyal)",
+          oldRes: "If space left, Layer 6 sent to At-Risk!",
+          oldBadge: "ll-badge-danger",
+          gate: "BLOCKED (Gate 1B At-Risk)",
+          breakdown: "—",
+          newRes: "Blocked (No False Praise)",
+          newBadge: "ll-badge",
+        },
+        {
+          offer: "O9: 4K Monitor Luxury (Electronics, unowned)",
+          oldRes: "Ignored",
+          oldBadge: "ll-badge",
+          gate: "PASS to Stage 2",
+          breakdown: "Signals 1..5B = 0.0 (At-Risk skips Track B)",
+          newRes: "DROPPED (Gate 2 Zero Relevance)",
+          newBadge: "ll-badge",
+        },
+      ],
+    },
+    asha: {
+      title: "Asha — VIP Champions (Groc 70% / Elec 30%, Companion = 4K Monitor, Upsell ON)",
+      summary:
+        "<strong>Old Logic</strong> hits a dead-end at Layer 6 because no tier exists above VIP (zero luxury upsells!). <strong>New Engine</strong> unlocks <strong>Track B VIP Luxury (+1.10)</strong> + <strong>Basket-Lift Cross-Sell (+1.20)</strong> so Asha receives both her VIP Bundle and the 4K Monitor upgrade!",
+      rows: [
+        {
+          offer: "O7: VIP Ultimate Bundle (40% off, VIP)",
+          oldRes: "Matched late (Layer 5)",
+          oldBadge: "ll-badge-marker",
+          gate: "PASS (Direct VIP)",
+          breakdown: "3.80 + 2.50 + 1.05 + 0.20 = 7.55 [Protected]",
+          newRes: "Seat #1 (7.55) — Protected!",
+          newBadge: "ll-badge-marker",
+          highlight: true,
+        },
+        {
+          offer: "O4: Basmati Rice Special (₹50 flat)",
+          oldRes: "Matched Seat #2 (Layer 1)",
+          oldBadge: "ll-badge",
+          gate: "PASS (General)",
+          breakdown: "2.20 Prod + 1.05 Aff + 0.50 = 3.75",
+          newRes: "Seat #2 (3.75, Groceries 1/2)",
+          newBadge: "ll-badge-marker",
+        },
+        {
+          offer: "O1: Morning Bread Deal (10%)",
+          oldRes: "Matched Seat #1 (Layer 1)",
+          oldBadge: "ll-badge",
+          gate: "PASS (General)",
+          breakdown: "2.30 Prod + 1.05 Aff + 0.05 = 3.40",
+          newRes: "Seat #3 (3.40, Groceries 2/2)",
+          newBadge: "ll-badge-marker",
+        },
+        {
+          offer: "O9: 4K Monitor Luxury (Electronics Top-5%)",
+          oldRes: "MISSED! (VIP Dead-End in Layer 6)",
+          oldBadge: "ll-badge-danger",
+          gate: "PASS (General)",
+          breakdown: "0.45 Aff + 1.20 Lift + 1.10 VIP Lux + 0.075 = 2.825 [Protected]",
+          newRes: "Seat #4 (Protected VIP Upsell!)",
+          newBadge: "ll-badge-marker",
+          highlight: true,
+        },
+        {
+          offer: "O5: Expired Oil Promo (expired 15d ago)",
+          oldRes: "Risk of matching if owned",
+          oldBadge: "ll-badge-danger",
+          gate: "DROPPED (Gate 1A Expired)",
+          breakdown: "—",
+          newRes: "Blocked Safely",
+          newBadge: "ll-badge",
+        },
+      ],
+    },
+    rohan: {
+      title: "Rohan — Occasional (₹200 single snack visit, Value Score 0.233, Upsell ON)",
+      summary:
+        "<strong>Old Logic</strong> blindly climbed <code>Occasional &rarr; Loyal</code> and leaked storewide Loyal discounts to a ₹200 snack buyer. <strong>New Engine</strong> checks Track A Borderline Ascension (<code>Val 0.233 &lt; 0.28</code> and <code>max(R%,M%) = 20% &lt; 45%</code>) and blocks free-rider leakage!",
+      rows: [
+        {
+          offer: "O8: Loyal Frequent Reward (10% off, Loyal)",
+          oldRes: "LEAKED! (Blind Layer 6 Ladder)",
+          oldBadge: "ll-badge-danger",
+          gate: "BLOCKED (Gate 1B Track A Failed)",
+          breakdown: "Val 0.233 < 0.28 · R% 20%, M% 20% < 45%",
+          newRes: "Margin Protected!",
+          newBadge: "ll-badge-marker",
+          highlight: true,
+        },
+        {
+          offer: "O7: VIP Ultimate Bundle (VIP)",
+          oldRes: "Not reached",
+          oldBadge: "ll-badge",
+          gate: "BLOCKED (Gate 1B)",
+          breakdown: "Wrong tier + no VIP ascension",
+          newRes: "Blocked",
+          newBadge: "ll-badge",
+        },
+        {
+          offer: "O9: 4K Monitor Luxury (Electronics)",
+          oldRes: "Ignored",
+          oldBadge: "ll-badge",
+          gate: "PASS to Stage 2",
+          breakdown: "Signals 1..5B = 0.0 (no Electronics affinity)",
+          newRes: "DROPPED (Zero Relevance)",
+          newBadge: "ll-badge",
+        },
+      ],
+    },
+    vikram: {
+      title: "Vikram — Combined Bundle Overlap Gate (Owns Espresso Beans + Milk; Companion = Burr Grinder)",
+      summary:
+        "Testing Gate 1C on <strong>General Combined Bundles</strong>: Old Logic had no overlap gate, pitching 4-item or 10-item combos after 1 coffee buy. New Engine enforces <strong>50% overlap (round_up(N/2))</strong> or the <strong>3-item Starter Exception</strong> (1 anchor + Basket-Lift Companion)!",
+      rows: [
+        {
+          offer: "Bundle 1 (4 items): Cafe Starter Kit [Beans, Filter, Kettle, Mug]",
+          oldRes: "MATCHED! (Only owned 1 of 4)",
+          oldBadge: "ll-badge-danger",
+          gate: "DROPPED (Gate 1C: Needs 2, owns 1; > 3 items)",
+          breakdown: "Stopped at Stage 1",
+          newRes: "Blocked (Prevents Stranger Spam)",
+          newBadge: "ll-badge-danger",
+          highlight: true,
+        },
+        {
+          offer: "Bundle 2 (4 items): Morning Barista Pack [Beans, Grinder, Milk, Mug]",
+          oldRes: "Matched",
+          oldBadge: "ll-badge",
+          gate: "PASS (Gate 1C: Owns 2 >= 2)",
+          breakdown: "Owns Beans + Milk (50% of 4)",
+          newRes: "Eligible & Scored!",
+          newBadge: "ll-badge-marker",
+        },
+        {
+          offer: "Bundle 3 (3 items): Espresso Upgrade Trio [Beans, Grinder, Oat Milk]",
+          oldRes: "Matched blindly",
+          oldBadge: "ll-badge",
+          gate: "PASS (Gate 1C: 3-Item Starter Exception)",
+          breakdown: "Owns 1 Anchor (Beans) + Bundle has Companion (Burr Grinder, Lift 7.50)",
+          newRes: "Smart Starter Match!",
+          newBadge: "ll-badge-marker",
+          highlight: true,
+        },
+      ],
+    },
+  };
+
+  function renderOfferSimulation(presetKey) {
+    const data = OFFER_SIM_DATA[presetKey];
+    if (!data) return;
+
+    const sumEl = document.getElementById("offer-sim-summary");
+    if (sumEl) {
+      sumEl.innerHTML =
+        `<p class="ll-alert-title">${data.title}</p>` +
+        `<p style="margin:0; font-size:0.92rem; line-height:1.55;">${data.summary}</p>`;
+    }
+
+    const tbody = document.querySelector("#offer-sim-table tbody");
+    if (!tbody) return;
+    tbody.innerHTML = data.rows
+      .map(
+        (r) =>
+          `<tr style="${r.highlight ? "background:rgba(47,125,107,0.07);" : ""}">` +
+          `<td data-label="Offer / Bundle"><strong>${r.offer}</strong></td>` +
+          `<td data-label="Old 6-Layer Result"><span class="ll-badge ${r.oldBadge}">${r.oldRes}</span></td>` +
+          `<td data-label="New Stage 1 Gate" class="ll-mono">${r.gate}</td>` +
+          `<td data-label="New Score Breakdown" class="ll-mono">${r.breakdown}</td>` +
+          `<td data-label="New Final Status"><span class="ll-badge ${r.newBadge}">${r.newRes}</span></td>` +
+          `</tr>`
+      )
+      .join("");
+
+    requestAnimationFrame(renderSketchBorders);
+  }
+
+  function initOfferSimulator() {
+    const btns = document.querySelectorAll("#offer-sim-presets [data-offer-preset]");
+    btns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-offer-preset");
+        btns.forEach((b) => b.classList.toggle("ll-btn-active", b === btn));
+        renderOfferSimulation(key);
+      });
+    });
+    renderOfferSimulation("meera");
+  }
+
   // ── Boot ──
   window.addEventListener("DOMContentLoaded", () => {
     initNavigation();
     initThemeControls();
     initSectionsAndAccordions();
     initSimulator();
+    initOfferSimulator();
     setView("projects");
     window.addEventListener("resize", () => requestAnimationFrame(renderSketchBorders));
     window.addEventListener("orientationchange", () => setTimeout(renderSketchBorders, 120));

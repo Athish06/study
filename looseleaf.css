@@ -1,0 +1,876 @@
+/* ==========================================================================
+   Looseleaf Paper & Ink Design System (Full-Width Notebook Canvas)
+   ========================================================================== */
+
+:root {
+  --ll-paper: #faf6ec;
+  --ll-paper-2: #f1ead9;
+  --ll-paper-card: #fffdf7;
+  --ll-rule: #d9e3ea;
+  --ll-margin: #e5989b;
+  --ll-ink: #1f1b18;
+  --ll-ink-muted: #61594f;
+  --ll-marker: #2f7d6b;
+  --ll-marker-soft: rgba(47, 125, 107, 0.14);
+  --ll-hi: #f6df7b;
+  --ll-danger: #c2412d;
+  --ll-danger-soft: rgba(194, 65, 45, 0.12);
+  --ll-amber: #b45309;
+  --ll-amber-soft: rgba(180, 83, 9, 0.12);
+  --ll-tape: rgba(235, 221, 178, 0.78);
+  --ll-shadow: rgba(31, 27, 24, 0.12);
+
+  --ll-font-hand: 'Patrick Hand', 'Architects Daughter', 'Comic Sans MS', cursive, sans-serif;
+  --ll-font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --ll-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --ll-pad-card: 1.65rem;
+  --ll-gap-sec: 2.25rem;
+  --ll-body-size: 0.99rem;
+}
+
+[data-marker="cobalt"] {
+  --ll-marker: #2563eb;
+  --ll-marker-soft: rgba(37, 99, 235, 0.13);
+}
+[data-marker="coral"] {
+  --ll-marker: #c2412d;
+  --ll-marker-soft: rgba(194, 65, 45, 0.13);
+}
+[data-marker="ochre"] {
+  --ll-marker: #b45309;
+  --ll-marker-soft: rgba(180, 83, 9, 0.13);
+}
+
+[data-density="compact"] {
+  --ll-pad-card: 1.15rem;
+  --ll-gap-sec: 1.45rem;
+  --ll-body-size: 0.93rem;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  max-width: 100%;
+  color: var(--ll-ink);
+  font-family: var(--ll-font-sans);
+  font-size: var(--ll-body-size);
+  line-height: 1.7;
+  background-color: var(--ll-paper);
+  background-image:
+    radial-gradient(rgba(31, 27, 24, 0.045) 1px, transparent 1px),
+    linear-gradient(to right, rgba(31, 27, 24, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(31, 27, 24, 0.03) 1px, transparent 1px);
+  background-size: 20px 20px, 28px 28px, 28px 28px;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .ll-hand {
+  font-family: var(--ll-font-hand);
+  letter-spacing: 0.01em;
+  color: var(--ll-ink);
+  margin-top: 0;
+}
+
+.ll-mono {
+  font-family: var(--ll-font-mono);
+}
+
+/* ── Deterministic Seeded SVG Sketch Frame ── */
+.ll-sketch {
+  position: relative;
+}
+
+.ll-sketch > svg.ll-ink-border {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 2;
+}
+
+.ll-sketch > svg.ll-ink-border path {
+  fill: none;
+  stroke: var(--ll-ink);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ll-sketch.ll-sketch-accent > svg.ll-ink-border path {
+  stroke: var(--ll-marker);
+  stroke-width: 2.1;
+}
+
+.ll-sketch.ll-sketch-danger > svg.ll-ink-border path {
+  stroke: var(--ll-danger);
+}
+
+/* ── Full-Width Top Bar & Main Canvas (No Sidebar) ── */
+.ll-topbar {
+  background: var(--ll-paper-2);
+  border-bottom: 2px dashed rgba(31, 27, 24, 0.25);
+  padding: 0.9rem 2rem;
+}
+
+.ll-topbar-inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+}
+
+.ll-breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--ll-font-hand);
+  font-size: 1.08rem;
+}
+
+.ll-crumb-btn {
+  background: transparent;
+  border: none;
+  padding: 0.15rem 0.4rem;
+  font: inherit;
+  color: var(--ll-ink-muted);
+  cursor: pointer;
+  border-radius: 5px;
+  text-decoration: underline;
+  text-decoration-style: dashed;
+  text-underline-offset: 4px;
+}
+
+.ll-crumb-btn:hover {
+  color: var(--ll-ink);
+  background: rgba(31, 27, 24, 0.05);
+}
+
+.ll-crumb-current {
+  font-weight: 700;
+  color: var(--ll-ink);
+}
+
+.ll-controls-inline {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.ll-swatches {
+  display: flex;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.ll-swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 2px solid var(--ll-ink);
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+.ll-swatch:hover {
+  transform: scale(1.1);
+}
+
+.ll-swatch.active {
+  box-shadow: 0 0 0 2px var(--ll-paper-2), 0 0 0 4px var(--ll-ink);
+}
+
+.ll-main {
+  padding: 2.25rem 2rem 4.5rem;
+  max-width: 1160px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ll-gap-sec);
+  overflow-x: clip;
+}
+
+.ll-view[hidden] {
+  display: none !important;
+}
+
+/* ── Paper Cards & Ruled Notebook Paper ── */
+.ll-card {
+  background: var(--ll-paper-card);
+  padding: var(--ll-pad-card);
+  box-shadow: 4px 4px 0 var(--ll-shadow);
+}
+
+.ll-card-kraft {
+  background: var(--ll-paper-2);
+}
+
+.ll-card-clickable {
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+  text-align: left;
+  width: 100%;
+  border: none;
+  font: inherit;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.ll-card-clickable:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ll-shadow);
+}
+
+.ll-card-disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.ll-ruled-sheet {
+  background-color: var(--ll-paper-card);
+  background-image:
+    linear-gradient(90deg, transparent 42px, var(--ll-margin) 42px, var(--ll-margin) 44px, transparent 44px),
+    repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, var(--ll-rule) 31px, var(--ll-rule) 32px);
+  padding: 1.65rem 1.85rem 1.85rem 3.85rem;
+  box-shadow: 5px 5px 0 var(--ll-shadow);
+}
+
+/* ── Hero Banner ── */
+.ll-hero {
+  background: var(--ll-paper-card);
+  padding: 2rem 2.25rem;
+  box-shadow: 5px 5px 0 var(--ll-shadow);
+}
+
+.ll-hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.ll-hero h1 {
+  font-size: clamp(1.55rem, 4.8vw, 2.3rem);
+  line-height: 1.15;
+  margin-bottom: 0.55rem;
+}
+
+.ll-lead {
+  font-size: 1.03rem;
+  color: var(--ll-ink-muted);
+  margin: 0;
+  max-width: 82ch;
+}
+
+/* ── Stamps, Badges & Highlighter Marks ── */
+.ll-badge, .ll-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--ll-font-hand);
+  font-size: 0.92rem;
+  line-height: 1.25;
+  max-width: 100%;
+  white-space: normal;
+  padding: 0.32rem 0.72rem;
+  background: var(--ll-paper-2);
+  color: var(--ll-ink);
+  border: 1.6px solid var(--ll-ink);
+  border-radius: 6px 10px 7px 9px;
+}
+
+.ll-badge-marker {
+  background: var(--ll-marker-soft);
+  border-color: var(--ll-marker);
+  color: var(--ll-marker);
+  font-weight: 700;
+}
+
+.ll-badge-danger {
+  background: var(--ll-danger-soft);
+  border-color: var(--ll-danger);
+  color: var(--ll-danger);
+  font-weight: 700;
+}
+
+.ll-badge-amber {
+  background: var(--ll-amber-soft);
+  border-color: var(--ll-amber);
+  color: var(--ll-amber);
+  font-weight: 700;
+}
+
+.ll-stamp {
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  font-weight: 700;
+  border-width: 2px;
+  border-style: double;
+  transform: rotate(-1.5deg);
+  background: transparent;
+}
+
+mark.ll-hi {
+  background: linear-gradient(104deg, rgba(246, 223, 123, 0) 0.9%, var(--ll-hi) 2.4%, rgba(246, 223, 123, 0.75) 95%, rgba(246, 223, 123, 0) 98%);
+  color: var(--ll-ink);
+  padding: 0.05rem 0.35rem;
+  border-radius: 4px;
+}
+
+/* ── Taped Memo Alerts ── */
+.ll-alert {
+  position: relative;
+  background: #fffbeb;
+  padding: 1.25rem 1.35rem;
+  margin-top: 0.85rem;
+  box-shadow: 3px 3px 0 var(--ll-shadow);
+}
+
+.ll-alert::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 28px;
+  width: 78px;
+  height: 18px;
+  background: var(--ll-tape);
+  border-left: 1px dashed rgba(31, 27, 24, 0.2);
+  border-right: 1px dashed rgba(31, 27, 24, 0.2);
+  transform: rotate(-2.5deg);
+  z-index: 3;
+}
+
+.ll-alert-danger {
+  background: #fff5f3;
+}
+
+.ll-alert-marker {
+  background: #f2faf7;
+}
+
+.ll-alert-title {
+  font-family: var(--ll-font-hand);
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0 0 0.3rem;
+}
+
+/* ── Hand-Drawn Buttons ── */
+.ll-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--ll-font-hand);
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 0.46rem 1rem;
+  background: var(--ll-paper-card);
+  color: var(--ll-ink);
+  border: 2px solid var(--ll-ink);
+  border-radius: 8px 11px 9px 10px;
+  box-shadow: 2.5px 2.5px 0 var(--ll-ink);
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.12s ease;
+}
+
+.ll-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3.5px 3.5px 0 var(--ll-ink);
+}
+
+.ll-btn:active {
+  transform: translate(1.5px, 1.5px);
+  box-shadow: 1px 1px 0 var(--ll-ink);
+}
+
+.ll-btn-active {
+  background: var(--ll-hi);
+  color: var(--ll-ink);
+}
+
+/* ── Section Switcher Tabs (3 Clean Sections) ── */
+.ll-tabs-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  border-bottom: 2px solid var(--ll-ink);
+  padding-bottom: 0.8rem;
+}
+
+.ll-tab-btn {
+  font-family: var(--ll-font-hand);
+  font-size: 1.12rem;
+  padding: 0.52rem 1.15rem;
+  background: var(--ll-paper-2);
+  color: var(--ll-ink-muted);
+  border: 1.8px solid rgba(31, 27, 24, 0.35);
+  border-radius: 8px 10px 4px 4px;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.ll-tab-btn:hover {
+  color: var(--ll-ink);
+  border-color: var(--ll-ink);
+}
+
+.ll-tab-btn[aria-selected="true"] {
+  background: var(--ll-paper-card);
+  color: var(--ll-ink);
+  border-color: var(--ll-ink);
+  border-width: 2.2px;
+  box-shadow: 3px 3px 0 var(--ll-marker);
+  font-weight: 700;
+}
+
+.ll-tab-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ll-gap-sec);
+}
+
+.ll-tab-section[hidden] {
+  display: none !important;
+}
+
+/* ── Ruled Accordion ── */
+.ll-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.ll-acc-item {
+  background: var(--ll-paper-card);
+  box-shadow: 3px 3px 0 var(--ll-shadow);
+}
+
+.ll-acc-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--ll-font-hand);
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--ll-ink);
+}
+
+.ll-acc-trigger:hover {
+  background: rgba(31, 27, 24, 0.03);
+}
+
+.ll-acc-chevron {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.ll-acc-item[data-open="true"] .ll-acc-chevron {
+  transform: rotate(180deg);
+}
+
+.ll-acc-body {
+  padding: 0 1.25rem 1.25rem;
+  border-top: 1.5px dashed rgba(31, 27, 24, 0.22);
+  padding-top: 1rem;
+}
+
+.ll-acc-item[data-open="false"] .ll-acc-body {
+  display: none;
+}
+
+/* ── Grids, Step Calculations & Story Cards ── */
+.ll-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.ll-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.ll-calc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+  margin-top: 0.75rem;
+}
+
+.ll-calc-step {
+  background: var(--ll-paper);
+  border: 1.5px dashed rgba(31, 27, 24, 0.28);
+  border-radius: 8px;
+  padding: 1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.ll-calc-step h4 {
+  margin: 0;
+  font-size: 1.18rem;
+  color: var(--ll-ink);
+}
+
+.ll-calc-lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.91rem;
+}
+
+.ll-calc-lines li {
+  padding: 0.4rem 0.6rem;
+  background: var(--ll-paper-card);
+  border-left: 3px solid var(--ll-marker);
+  border-radius: 0 5px 5px 0;
+}
+
+.ll-calc-lines li.warn {
+  border-left-color: var(--ll-danger);
+  background: #fff7f5;
+}
+
+.ll-scenario-triad {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 0.65rem;
+}
+
+.ll-triad-cell {
+  background: var(--ll-paper);
+  padding: 0.95rem 1.05rem;
+  border: 1.5px dashed rgba(31, 27, 24, 0.28);
+  border-radius: 6px;
+}
+
+.ll-triad-cell.expected {
+  background: #f2faf7;
+  border-color: var(--ll-marker);
+}
+
+.ll-triad-cell.actual {
+  background: #fff5f3;
+  border-color: var(--ll-danger);
+}
+
+.ll-triad-label {
+  display: block;
+  font-family: var(--ll-font-hand);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.3rem;
+}
+
+/* ── Formula Box & Chips ── */
+.ll-formula {
+  background: var(--ll-paper-2);
+  border-left: 4px solid var(--ll-marker);
+  padding: 0.85rem 1rem;
+  margin: 0.75rem 0;
+  border-radius: 0 6px 6px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.ll-formula-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.45rem 0.65rem;
+  background: var(--ll-paper-card);
+  border-radius: 5px;
+  border: 1px dashed rgba(31, 27, 24, 0.22);
+}
+
+.ll-formula-label {
+  font-family: var(--ll-font-hand);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ll-marker);
+}
+
+.ll-formula-eq {
+  font-family: var(--ll-font-mono);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--ll-ink);
+  overflow-wrap: break-word;
+}
+
+.ll-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+}
+
+.ll-stat-chip {
+  display: inline-block;
+  font-family: var(--ll-font-mono);
+  font-size: 0.8rem;
+  padding: 0.22rem 0.55rem;
+  background: var(--ll-paper);
+  border: 1.4px solid rgba(31, 27, 24, 0.3);
+  border-radius: 5px;
+  color: var(--ll-ink);
+}
+
+.ll-nowrap {
+  white-space: nowrap;
+}
+
+.ll-card,
+.ll-alert,
+.ll-ruled-sheet,
+.ll-hero,
+.ll-calc-step,
+.ll-calc-lines li,
+.ll-triad-cell {
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.ll-table-wrap {
+  overflow-x: auto;
+  background: var(--ll-paper-card);
+  box-shadow: 3px 3px 0 var(--ll-shadow);
+}
+
+.ll-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.ll-table th {
+  font-family: var(--ll-font-hand);
+  font-size: 1.04rem;
+  text-align: left;
+  padding: 0.8rem 0.95rem;
+  background: var(--ll-paper-2);
+  border-bottom: 2px solid var(--ll-ink);
+  white-space: nowrap;
+}
+
+.ll-table td {
+  padding: 0.75rem 0.95rem;
+  border-bottom: 1.5px solid var(--ll-rule);
+  vertical-align: top;
+}
+
+.ll-table tr:hover td {
+  background: rgba(246, 223, 123, 0.16);
+}
+
+/* ── Section Headings ── */
+.ll-sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.65rem;
+  border-bottom: 2px dashed rgba(31, 27, 24, 0.28);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.1rem;
+}
+
+.ll-sec-head h2 {
+  font-size: clamp(1.3rem, 4vw, 1.75rem);
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .ll-topbar {
+    padding: 0.85rem 1rem;
+  }
+  .ll-main {
+    padding: 1.4rem 1rem 3.5rem;
+  }
+  .ll-grid-2, .ll-grid-3, .ll-calc-grid, .ll-scenario-triad {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  :root {
+    --ll-pad-card: 1.05rem;
+    --ll-gap-sec: 1.5rem;
+    --ll-body-size: 0.94rem;
+  }
+
+  .ll-topbar-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.55rem;
+  }
+
+  .ll-breadcrumbs {
+    font-size: 0.98rem;
+  }
+
+  .ll-hero {
+    padding: 1.25rem 1.1rem;
+  }
+
+  .ll-ruled-sheet {
+    background-image: none;
+    background-color: var(--ll-paper-card);
+    border-left: 3.5px solid var(--ll-margin);
+    padding: 1rem 1rem 1.1rem 1.1rem;
+  }
+
+  .ll-alert {
+    padding: 1.1rem 0.95rem;
+  }
+
+  .ll-tabs-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.45rem;
+  }
+
+  .ll-tab-btn {
+    width: 100%;
+    text-align: left;
+    min-height: 44px;
+    font-size: 1.05rem;
+  }
+
+  .ll-btn {
+    min-height: 42px;
+    font-size: 0.95rem;
+  }
+
+  #sim-presets {
+    flex-direction: column;
+  }
+
+  #sim-presets .ll-btn {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .ll-acc-trigger {
+    padding: 0.85rem 1rem;
+    font-size: 1.06rem;
+  }
+
+  .ll-acc-body {
+    padding: 0.85rem 0.95rem 1rem;
+  }
+
+  .ll-calc-step {
+    padding: 0.85rem 0.9rem;
+  }
+
+  .ll-formula {
+    padding: 0.65rem 0.75rem;
+  }
+
+  .ll-formula-eq {
+    font-size: 0.79rem;
+  }
+
+  .ll-stat-chip {
+    font-size: 0.76rem;
+  }
+
+  /* Transform ledger tables into spacious stacked mobile cards */
+  .ll-table-wrap {
+    box-shadow: none;
+    background: transparent;
+    overflow: visible;
+  }
+
+  .ll-table,
+  .ll-table tbody,
+  .ll-table tr,
+  .ll-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .ll-table thead {
+    display: none;
+  }
+
+  .ll-table tr {
+    background: var(--ll-paper-card);
+    border: 1.8px solid var(--ll-ink);
+    border-radius: 8px;
+    padding: 0.65rem 0.8rem;
+    margin-bottom: 0.85rem;
+    box-shadow: 2.5px 2.5px 0 var(--ll-shadow);
+  }
+
+  .ll-table tr:last-child {
+    margin-bottom: 0;
+  }
+
+  .ll-table td {
+    padding: 0.42rem 0;
+    border-bottom: 1px dashed rgba(31, 27, 24, 0.16);
+    display: flex;
+    flex-direction: column;
+    gap: 0.18rem;
+    font-size: 0.88rem;
+  }
+
+  .ll-table td:last-child {
+    border-bottom: none;
+    padding-bottom: 0.15rem;
+  }
+
+  .ll-table td::before {
+    content: attr(data-label);
+    font-family: var(--ll-font-hand);
+    font-size: 0.84rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ll-ink-muted);
+    font-weight: 700;
+  }
+}

@@ -76,11 +76,15 @@
       "whatsapp-crm": document.getElementById("view-whatsapp-crm"),
       segmentation: document.getElementById("view-segmentation"),
       offers: document.getElementById("view-offers"),
+      scheduling: document.getElementById("view-scheduling"),
+      "db-storage": document.getElementById("view-db-storage"),
     };
 
     const titles = {
       segmentation: "Customer Segmentation",
       offers: "Offer Matching & Smart Upselling",
+      scheduling: "Scheduler, Retry & Queue Recovery",
+      "db-storage": "Database & Storage",
     };
 
     Object.entries(map).forEach(([k, el]) => {
@@ -110,7 +114,10 @@
     }
 
     window.scrollTo({ top: 0, behavior: "smooth" });
-    requestAnimationFrame(renderSketchBorders);
+    requestAnimationFrame(() => {
+      renderSketchBorders();
+      renderAllErDiagrams();
+    });
   }
 
   function initNavigation() {
@@ -150,7 +157,10 @@
           if (info.el) info.el.hidden = k !== target;
         });
         if (labelEl && secMap[target]) labelEl.textContent = secMap[target].title;
-        requestAnimationFrame(renderSketchBorders);
+        requestAnimationFrame(() => {
+          renderSketchBorders();
+          renderAllErDiagrams();
+        });
       });
     });
   }
@@ -174,6 +184,28 @@
         "new-engine": { el: document.getElementById("offer-sec-new-engine"), title: "3. 3-Stage Scored Engine (New Logic)" },
       },
       document.getElementById("offer-active-sec-label")
+    );
+
+    bindTabGroup(
+      "data-sched-tab",
+      {
+        dictionary: { el: document.getElementById("sched-sec-dictionary"), title: "1. Term Dictionary" },
+        old: { el: document.getElementById("sched-sec-old"), title: "2. Mirror Queue (Old Logic)" },
+        new: { el: document.getElementById("sched-sec-new"), title: "3. 6-State Engine (New Logic)" },
+        examples: { el: document.getElementById("sched-sec-examples"), title: "4. Example Cases (10 Hard Tests)" },
+      },
+      document.getElementById("sched-active-sec-label")
+    );
+
+    bindTabGroup(
+      "data-db-tab",
+      {
+        architecture: { el: document.getElementById("db-sec-architecture"), title: "1. Entity Diagram & Collections" },
+        samples: { el: document.getElementById("db-sec-samples"), title: "2. Sample Docs & Indexes" },
+        relations: { el: document.getElementById("db-sec-relations"), title: "3. Links & Logic Usage" },
+        storage: { el: document.getElementById("db-sec-storage"), title: "4. Backblaze B2 Storage" },
+      },
+      document.getElementById("db-active-sec-label")
     );
 
     document.querySelectorAll(".ll-acc-trigger").forEach((trigger) => {
@@ -443,11 +475,11 @@
     meera: {
       title: "Meera — At-Risk (Groceries 85%, bought Bread/Milk/Tea/Rice/Oil, Upsell ON)",
       summary:
-        "<strong>Old Logic</strong> fills all 5 seats with Groceries Layer 1 staples (including expired Olive Oil) and starves <strong>O6 Win-Back (50%)</strong> out completely. <strong>New Engine</strong> drops expired O5, blocks VIP/Loyal Praise, puts O6 in <strong>Protected Seat #1 (4.55)</strong>, and enforces Max 2 Groceries!",
+        "<strong>Old Logic</strong> fills all 5 seats with Groceries Layer 1 staples (including expired Olive Oil) and pushes <strong>O6 Win-Back (50%)</strong> out of the list. <strong>New Engine</strong> drops expired O5, blocks VIP/Loyal Praise, puts O6 in <strong>Protected Seat #1 (4.55)</strong>, and enforces Max 2 Groceries.",
       rows: [
         {
           offer: "O6: We Miss You Win-Back! (At-Risk, 50%, 2d left)",
-          oldRes: "STARVED (Layer 5 never reached!)",
+          oldRes: "SKIPPED (Layer 5 never reached)",
           oldBadge: "ll-badge-danger",
           gate: "PASS (Direct Segment)",
           breakdown: "3.80 Seg + 0.25 Disc + 0.50 Urgent = 4.55 [Protected]",
@@ -524,7 +556,7 @@
     asha: {
       title: "Asha — VIP Champions (Groc 70% / Elec 30%, Companion = 4K Monitor, Upsell ON)",
       summary:
-        "<strong>Old Logic</strong> hits a dead-end at Layer 6 because no tier exists above VIP (zero luxury upsells!). <strong>New Engine</strong> unlocks <strong>Track B VIP Luxury (+1.10)</strong> + <strong>Basket-Lift Cross-Sell (+1.20)</strong> so Asha receives both her VIP Bundle and the 4K Monitor upgrade!",
+        "<strong>Old Logic</strong> stops at Layer 6 because no tier exists above VIP (zero luxury upsells). <strong>New Engine</strong> unlocks <strong>Track B VIP Luxury (+1.10)</strong> + <strong>Basket-Lift Cross-Sell (+1.20)</strong> so Asha receives both her VIP Bundle and the 4K Monitor upgrade.",
       rows: [
         {
           offer: "O7: VIP Ultimate Bundle (40% off, VIP)",
@@ -556,7 +588,7 @@
         },
         {
           offer: "O9: 4K Monitor Luxury (Electronics Top-5%)",
-          oldRes: "MISSED! (VIP Dead-End in Layer 6)",
+          oldRes: "MISSED (No tier above VIP in Layer 6)",
           oldBadge: "ll-badge-danger",
           gate: "PASS (General)",
           breakdown: "0.45 Aff + 1.20 Lift + 1.10 VIP Lux + 0.075 = 2.825 [Protected]",
@@ -689,6 +721,612 @@
     renderOfferSimulation("meera");
   }
 
+  // ── 8. Logic 03 Simulator: Scheduler, O(1) Cooldown & Crash Recovery ──
+  const SCHED_SIM_DATA = {
+    kaveri: {
+      title: "1. Kaveri Mart 5-Customer Mixed Batch (MD5 Deterministic Tracks)",
+      summary:
+        "Old logic retried invalid numbers 3 times across 4+ mins and kept hitting Rate Limits. New Engine drops Kiran (<code>invalid_number</code>) immediately, puts Vikram's <code>rate_limit</code> into <code>O(1)</code> campaign cooldown (<code>+15s</code>) so Rohan stays shielded, and recovers cleanly.",
+      axis: ["0s", "15s", "30s", "45s", "60s"],
+      gantt: [
+        { label: "M1 Asha (P1, bkt 45)", bars: [{ cls: "g-ok", left: 0, width: 18, text: "Sent T=0s" }] },
+        { label: "M2 Kiran (P2, bkt 1)", bars: [{ cls: "g-hi", left: 4, width: 10, text: "Try 1" }, { cls: "g-err", left: 15, width: 32, text: "Instant DLQ" }] },
+        { label: "M3 Vikram (P3, bkt 7)", bars: [{ cls: "g-hi", left: 8, width: 10, text: "RL1" }, { cls: "g-wait", left: 19, width: 20, text: "O(1) +15s" }, { cls: "g-ok", left: 40, width: 22, text: "Try 2 Sent" }] },
+        { label: "M5 Meera (P1, bkt 2)", bars: [{ cls: "g-hi", left: 2, width: 10, text: "T1" }, { cls: "g-wait", left: 13, width: 20, text: "+15s" }, { cls: "g-hi", left: 34, width: 10, text: "T2" }, { cls: "g-wait", left: 45, width: 34, text: "+30s" }, { cls: "g-err", left: 80, width: 20, text: "T3 DLQ" }] },
+      ],
+      rows: [
+        { item: "M1 Asha (Clean bkt 45)", oldRes: "Sent (slow 3.5-5s jitter)", action: "Single-step claim -> sent + provider_sid", state: "sent", badge: "ll-badge-marker", hi: true },
+        { item: "M2 Kiran (Invalid bkt 1)", oldRes: "Wasted 3 x 120s retries!", action: "outcome = permanent -> bypass retries", state: "failed_permanently", badge: "ll-badge-danger", hi: true },
+        { item: "M3 Vikram (Rate Limit bkt 7)", oldRes: "Polled pending items into error wall", action: "+15s retry_wait + O(1) campaign cooldown", state: "sent on Try 2", badge: "ll-badge-marker", hi: true },
+        { item: "M5 Meera (Network Drop bkt 2)", oldRes: "Fixed 120s waits", action: "15s then 30s backoff -> DLQ after 3 tries", state: "failed_permanently (DLQ)", badge: "ll-badge-danger" },
+      ],
+    },
+    paused: {
+      title: "2. Paused Priority-1 Campaign (50 msgs) vs. Active Priority-3 Campaign (20 msgs)",
+      summary:
+        "Old poller fetched global top 8 sorted by Priority 1 first, skipping paused rows on every tick and blocking active shops at 0%. New Engine pre-filters active un-cooled campaigns first so paused campaigns use zero claim slots.",
+      axis: ["0s", "7s", "14s", "21s", "28s"],
+      gantt: [
+        { label: "Camp A (Paused · P1)", bars: [{ cls: "g-idle", left: 0, width: 100, text: "Filtered out before claim (0 queries wasted)" }] },
+        { label: "Camp B (Active · P3)", bars: [{ cls: "g-ok", left: 0, width: 32, text: "Msgs 1-8 Sent" }, { cls: "g-ok", left: 34, width: 32, text: "Msgs 9-16 Sent" }, { cls: "g-ok", left: 68, width: 32, text: "Done (Auto-Complete)" }] },
+      ],
+      rows: [
+        { item: "Paused Camp A (50 VIP P1)", oldRes: "Grabbed 8/8 slots & skipped each tick", action: "Excluded in Step 4 active_cids query", state: "Untouched pending", badge: "ll-badge", hi: true },
+        { item: "Active Camp B (20 Loyal P3)", oldRes: "Blocked at 0% by P1 rows", action: "Delivered 8/tick -> auto-completed", state: "completed", badge: "ll-badge-marker", hi: true },
+      ],
+    },
+    crash: {
+      title: "3. Server Power Cut / OOM Crash Mid-Send (>60s Orphan Lease Recovery)",
+      summary:
+        "Backend dies 2s after claiming M1 (<code>status = processing</code>, <code>attempt_count = 1</code>). Zero RAM loss because MongoDB holds state; 60s later <code>_recover_orphans()</code> unlocks M1 cleanly WITHOUT double-incrementing attempts!",
+      axis: ["0s", "2s Crash", "40s Boot", "61s Sweep", "76s Retry 2"],
+      gantt: [
+        { label: "Message M1 Lease", bars: [{ cls: "g-hi", left: 0, width: 10, text: "lock(1)" }, { cls: "g-err", left: 11, width: 42, text: "dead/reboot (stuck processing)" }, { cls: "g-wait", left: 54, width: 22, text: "orphan -> att=1" }, { cls: "g-ok", left: 77, width: 23, text: "try 2 SENT!" }] },
+      ],
+      rows: [
+        { item: "Stranded Processing Lock", oldRes: "Stuck in processing without unlock", action: "locked_at < now - 60s detected in Step 2", state: "Recovered automatically", badge: "ll-badge-marker", hi: true },
+        { item: "Attempt Counter Integrity", oldRes: "N/A", action: "Reuses initial claim count (stays 1, not 2)", state: "attempt_count = 1", badge: "ll-badge-marker" },
+        { item: "Crash After SID Written", oldRes: "Risked double sending text", action: "provider_sid guard skips API call on re-claim", state: "sent (0 duplicates)", badge: "ll-badge-marker", hi: true },
+      ],
+    },
+    ratelimit: {
+      title: "4. Hitting 200/Day Cap at #195 + Mid-Day Server Reboot",
+      summary:
+        "At 3 PM after 195 sends today, server restarts. <code>sync_daily_count_from_db()</code> restores 195/200 from MongoDB history. At #201, <code>rate_limit</code> sets <code>cooldown_until = Tomorrow 9 AM IST</code> in O(1), keeping #202..#500 safe in <code>pending</code>.",
+      axis: ["3 PM Boot", "#196-200", "#201 Cap", "Overnight", "9 AM IST"],
+      gantt: [
+        { label: "Daily Quota & Cool", bars: [{ cls: "g-hi", left: 0, width: 20, text: "DB sync=195" }, { cls: "g-ok", left: 21, width: 18, text: "+5 (200)" }, { cls: "g-wait", left: 40, width: 38, text: "O(1) cooldown until 9AM" }, { cls: "g-ok", left: 79, width: 21, text: "Resumes!" }] },
+      ],
+      rows: [
+        { item: "Daily Sent Counter", oldRes: "Wiped to 0 on reboot -> banned phone!", action: "Recounted today's IST sent rows in DB (195)", state: "195/200 preserved", badge: "ll-badge-marker", hi: true },
+        { item: "Queued #202..#500", oldRes: "Slammed into wall 1 by 1 & corrupted", action: "Skipped via campaign cooldown_until in O(1)", state: "Clean pending until 9AM", badge: "ll-badge-marker", hi: true },
+      ],
+    },
+  };
+
+  function renderSchedSimulation(presetKey) {
+    const data = SCHED_SIM_DATA[presetKey];
+    if (!data) return;
+
+    const sumEl = document.getElementById("sched-sim-summary");
+    if (sumEl) {
+      sumEl.innerHTML =
+        `<p class="ll-alert-title">${data.title}</p>` +
+        `<p style="margin:0; font-size:0.92rem; line-height:1.55;">${data.summary}</p>`;
+    }
+
+    const ganttHost = document.getElementById("sched-sim-gantt");
+    if (ganttHost) {
+      const axisHtml = data.axis.map((lbl) => `<span>${lbl}</span>`).join("");
+      const rowsHtml = data.gantt
+        .map((row) => {
+          const barsHtml = row.bars
+            .map((b) => `<div class="ll-gbar ${b.cls}" style="left:${b.left}%; width:${b.width}%;">${b.text}</div>`)
+            .join("");
+          return (
+            `<div class="ll-gantt-row">` +
+            `<div class="ll-gantt-label">${row.label}</div>` +
+            `<div class="ll-gantt-track">${barsHtml}</div>` +
+            `</div>`
+          );
+        })
+        .join("");
+
+      ganttHost.innerHTML =
+        `<div class="ll-gantt ll-sketch" data-seed="590">` +
+        `<div class="ll-gantt-axis">${axisHtml}</div>` +
+        `<div class="ll-gantt-rows">${rowsHtml}</div>` +
+        `</div>`;
+    }
+
+    const tbody = document.querySelector("#sched-sim-table tbody");
+    if (tbody) {
+      tbody.innerHTML = data.rows
+        .map(
+          (r) =>
+            `<tr style="${r.hi ? "background:rgba(47,125,107,0.07);" : ""}">` +
+            `<td data-label="Event / Queue Item"><strong>${r.item}</strong></td>` +
+            `<td data-label="Old Scheduler Outcome"><span class="ll-badge ll-badge-danger">${r.oldRes}</span></td>` +
+            `<td data-label="New 6-State Action" class="ll-mono">${r.action}</td>` +
+            `<td data-label="Final Queue State"><span class="ll-badge ${r.badge}">${r.state}</span></td>` +
+            `</tr>`
+        )
+        .join("");
+    }
+
+    requestAnimationFrame(renderSketchBorders);
+  }
+
+  function initSchedSimulator() {
+    const btns = document.querySelectorAll("#sched-sim-presets [data-sched-preset]");
+    btns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-sched-preset");
+        btns.forEach((b) => b.classList.toggle("ll-btn-active", b === btn));
+        renderSchedSimulation(key);
+      });
+    });
+    renderSchedSimulation("kaveri");
+  }
+
+  // ── 9. Interactive dbdiagram-Style Visual Schema & SVG Connectors ──
+  const SCHEMA_TABLES = {
+    users: {
+      tag: "Root",
+      accent: false,
+      groups: ["all", "tenant"],
+      fields: [
+        { name: "_id", type: "ObjectId", key: "PK" },
+        { name: "email", type: "str", key: "UK" },
+        { name: "full_name", type: "str" },
+        { name: "email_verified", type: "bool" },
+      ],
+    },
+    otps: {
+      tag: "Auth",
+      accent: false,
+      groups: ["all", "tenant"],
+      fields: [
+        { name: "email", type: "str", key: "FK" },
+        { name: "otp", type: "str" },
+        { name: "purpose", type: "str" },
+        { name: "expires_at", type: "iso" },
+      ],
+    },
+    shops: {
+      tag: "Tenant",
+      accent: true,
+      groups: ["all", "tenant", "insights"],
+      fields: [
+        { name: "id", type: "uuid", key: "PK" },
+        { name: "user_id", type: "str", key: "FK" },
+        { name: "shop_name", type: "str", key: "UK" },
+        { name: "upload_cycle", type: "str" },
+      ],
+    },
+    files: {
+      tag: "CSV Meta",
+      accent: false,
+      groups: ["all", "tenant"],
+      fields: [
+        { name: "_id", type: "ObjectId", key: "PK" },
+        { name: "user_id", type: "str", key: "FK" },
+        { name: "shop_id", type: "uuid", key: "FK" },
+        { name: "b2_file_id", type: "str", key: "FK" },
+        { name: "content_hash", type: "sha256", key: "UK" },
+        { name: "period_tag", type: "str" },
+      ],
+    },
+    b2_bucket: {
+      tag: "Cloud B2",
+      accent: true,
+      groups: ["all", "tenant"],
+      fields: [
+        { name: "b2_file_id", type: "str", key: "PK" },
+        { name: "file_name", type: "path" },
+        { name: "file_url", type: "url" },
+        { name: "data_bytes", type: "csv <=100MB" },
+      ],
+    },
+    customers: {
+      tag: "Identity",
+      accent: false,
+      groups: ["all", "insights"],
+      fields: [
+        { name: "id", type: "uuid", key: "PK" },
+        { name: "shop_id", type: "uuid", key: "FK" },
+        { name: "file_id", type: "str", key: "FK" },
+        { name: "customer_id", type: "str" },
+        { name: "phone", type: "str", key: "UK" },
+      ],
+    },
+    products: {
+      tag: "Catalog",
+      accent: false,
+      groups: ["all", "insights"],
+      fields: [
+        { name: "product_id", type: "str", key: "PK" },
+        { name: "shop_id", type: "uuid", key: "FK" },
+        { name: "category", type: "str" },
+        { name: "price_per_unit", type: "float" },
+        { name: "is_premium", type: "bool" },
+        { name: "is_bulk", type: "bool" },
+      ],
+    },
+    transactions: {
+      tag: "Events",
+      accent: false,
+      groups: ["all", "insights"],
+      fields: [
+        { name: "transaction_id", type: "uuid", key: "PK" },
+        { name: "shop_id", type: "uuid", key: "FK" },
+        { name: "customer_id", type: "str", key: "FK" },
+        { name: "product_id", type: "str", key: "FK" },
+        { name: "purchase_date", type: "dt" },
+        { name: "purchase_qty", type: "int" },
+        { name: "total_amount", type: "float" },
+      ],
+    },
+    customer_insights: {
+      tag: "Logic 01->02",
+      accent: true,
+      groups: ["all", "insights"],
+      fields: [
+        { name: "shop_id", type: "uuid", key: "FK" },
+        { name: "customer_id", type: "str", key: "UK" },
+        { name: "segment", type: "str" },
+        { name: "composite_value_score", type: "float" },
+        { name: "churn_threshold_days", type: "float" },
+        { name: "category_affinity", type: "dict" },
+        { name: "complementary_product", type: "str" },
+      ],
+    },
+    offers: {
+      tag: "Logic 02",
+      accent: false,
+      groups: ["all", "insights", "queue"],
+      fields: [
+        { name: "id", type: "uuid", key: "PK" },
+        { name: "shop_id", type: "uuid", key: "FK" },
+        { name: "product_ids", type: "arr", key: "FK" },
+        { name: "target_segments", type: "arr" },
+        { name: "offer_mode", type: "str" },
+        { name: "valid_until", type: "date" },
+      ],
+    },
+    templates: {
+      tag: "Text",
+      accent: false,
+      groups: ["all", "queue"],
+      fields: [
+        { name: "id", type: "uuid", key: "PK" },
+        { name: "user_id", type: "str", key: "FK" },
+        { name: "shop_id", type: "uuid", key: "FK" },
+        { name: "placeholders", type: "arr" },
+      ],
+    },
+    campaigns: {
+      tag: "Container",
+      accent: false,
+      groups: ["all", "queue"],
+      fields: [
+        { name: "_id", type: "uuid", key: "PK" },
+        { name: "shop_id", type: "uuid", key: "FK" },
+        { name: "file_id", type: "str", key: "FK" },
+        { name: "status", type: "str" },
+        { name: "cooldown_until", type: "dt" },
+      ],
+    },
+    batches: {
+      tag: "30s Slice",
+      accent: false,
+      groups: ["all", "queue"],
+      fields: [
+        { name: "id", type: "uuid", key: "PK" },
+        { name: "campaign_id", type: "uuid", key: "FK" },
+        { name: "shop_id", type: "uuid", key: "FK" },
+        { name: "priority", type: "int" },
+        { name: "status", type: "str" },
+      ],
+    },
+    messages: {
+      tag: "Queue + Log",
+      accent: true,
+      groups: ["all", "queue"],
+      fields: [
+        { name: "id", type: "uuid", key: "PK" },
+        { name: "batch_id", type: "uuid", key: "FK" },
+        { name: "campaign_id", type: "uuid", key: "FK" },
+        { name: "customer_id", type: "uuid", key: "FK" },
+        { name: "template_id", type: "uuid", key: "FK" },
+        { name: "offer_id", type: "uuid", key: "FK" },
+        { name: "status", type: "6-state" },
+        { name: "next_attempt_at", type: "dt" },
+        { name: "locked_at", type: "dt" },
+        { name: "provider_sid", type: "str" },
+      ],
+    },
+    system_health: {
+      tag: "Heartbeat",
+      accent: false,
+      groups: ["all", "queue"],
+      fields: [
+        { name: "_id", type: "scheduler_worker", key: "PK" },
+        { name: "status", type: "str" },
+        { name: "last_tick_at", type: "dt" },
+        { name: "queue_depth", type: "int" },
+      ],
+    },
+  };
+
+  const SCHEMA_EDGES = [
+    ["users._id", "shops.user_id"],
+    ["users.email", "otps.email"],
+    ["users._id", "files.user_id"],
+    ["shops.id", "files.shop_id"],
+    ["files.b2_file_id", "b2_bucket.b2_file_id"],
+    ["shops.id", "customers.shop_id"],
+    ["files._id", "customers.file_id"],
+    ["shops.id", "products.shop_id"],
+    ["shops.id", "transactions.shop_id"],
+    ["customers.customer_id", "transactions.customer_id"],
+    ["products.product_id", "transactions.product_id"],
+    ["shops.id", "customer_insights.shop_id"],
+    ["customers.customer_id", "customer_insights.customer_id"],
+    ["products.product_id", "offers.product_ids"],
+    ["shops.id", "offers.shop_id"],
+    ["users._id", "templates.user_id"],
+    ["shops.id", "campaigns.shop_id"],
+    ["files._id", "campaigns.file_id"],
+    ["campaigns._id", "batches.campaign_id"],
+    ["batches.id", "messages.batch_id"],
+    ["campaigns._id", "messages.campaign_id"],
+    ["customers.id", "messages.customer_id"],
+    ["templates.id", "messages.template_id"],
+    ["offers.id", "messages.offer_id"],
+  ];
+
+  const erInstances = [];
+  let erFullFilter = "all";
+  let erSelectedTable = null;
+
+  function buildSchemaBoxHtml(tblName, edgeList) {
+    const def = SCHEMA_TABLES[tblName];
+    if (!def) return "";
+    const rowsHtml = def.fields
+      .map((f) => {
+        const keyBadge = f.key
+          ? `<span class="ll-skey ${f.key.toLowerCase()}">${f.key}</span>`
+          : "";
+        return (
+          `<div class="ll-srow" data-field="${tblName}.${f.name}">` +
+          `<span class="ll-sname">${f.name}</span>` +
+          `<span class="ll-smeta">${keyBadge}<span>${f.type}</span></span>` +
+          `</div>`
+        );
+      })
+      .join("");
+
+    const mobLinks = edgeList
+      .filter(([a, b]) => a.startsWith(tblName + ".") || b.startsWith(tblName + "."))
+      .map(([a, b]) => `<span class="ll-stat-chip">${a} &harr; ${b}</span>`)
+      .join("");
+
+    return (
+      `<div class="ll-schema-box ${def.accent ? "box-accent" : ""}" data-table="${tblName}">` +
+      `<div class="ll-shead"><span>${tblName}</span><span class="ll-shead-tag">${def.tag}</span></div>` +
+      `<div class="ll-srows">${rowsHtml}</div>` +
+      (mobLinks ? `<div class="ll-schema-mob-links">${mobLinks}</div>` : "") +
+      `</div>`
+    );
+  }
+
+  function renderSchemaBoard(containerId, columns, edges, twoCol) {
+    const host = document.getElementById(containerId);
+    if (!host) return;
+    const colsHtml = columns
+      .map(
+        (colTables) =>
+          `<div class="ll-schema-col">${colTables.map((t) => buildSchemaBoxHtml(t, edges)).join("")}</div>`
+      )
+      .join("");
+
+    host.innerHTML =
+      `<svg class="ll-er-svg" aria-hidden="true"></svg>` +
+      `<div class="ll-schema-cols ${twoCol ? "ll-schema-cols-2" : ""}">${colsHtml}</div>`;
+
+    erInstances.push({ host, edges, interactive: containerId === "er-full-canvas" });
+
+    if (containerId === "er-full-canvas") {
+      host.querySelectorAll(".ll-schema-box").forEach((box) => {
+        box.addEventListener("click", () => {
+          const tbl = box.getAttribute("data-table");
+          erSelectedTable = erSelectedTable === tbl ? null : tbl;
+          applyErFullSelection();
+          drawConnectorsForInstance(host, edges, true);
+        });
+      });
+    }
+  }
+
+  function applyErFullSelection() {
+    const host = document.getElementById("er-full-canvas");
+    const cap = document.getElementById("er-full-caption");
+    if (!host) return;
+
+    const connected = new Set();
+    if (erSelectedTable) {
+      connected.add(erSelectedTable);
+      SCHEMA_EDGES.forEach(([a, b]) => {
+        const ta = a.split(".")[0];
+        const tb = b.split(".")[0];
+        if (ta === erSelectedTable) connected.add(tb);
+        if (tb === erSelectedTable) connected.add(ta);
+      });
+    }
+
+    host.querySelectorAll(".ll-schema-box").forEach((box) => {
+      const tbl = box.getAttribute("data-table");
+      const def = SCHEMA_TABLES[tbl];
+      const matchesFilter = erFullFilter === "all" || (def && def.groups.includes(erFullFilter));
+      const matchesSelected = !erSelectedTable || connected.has(tbl);
+
+      box.classList.toggle("is-selected", tbl === erSelectedTable);
+      box.classList.toggle("is-dim", !(matchesFilter && matchesSelected));
+    });
+
+    if (cap) {
+      if (erSelectedTable) {
+        const rels = SCHEMA_EDGES.filter(
+          ([a, b]) => a.startsWith(erSelectedTable + ".") || b.startsWith(erSelectedTable + ".")
+        ).map(([a, b]) => `<code>${a} &harr; ${b}</code>`);
+        cap.innerHTML =
+          `Selected <strong>${erSelectedTable}</strong> (${rels.length} direct field links): ` +
+          (rels.length ? rels.join(" · ") : "Standalone worker heartbeat table.") +
+          ` — Click again to clear.`;
+      } else {
+        cap.textContent =
+          "Showing field-to-field links across MongoDB collections and Backblaze B2. Click any table box (or pick a filter above) to isolate its exact keys.";
+      }
+    }
+  }
+
+  function drawConnectorsForInstance(host, edges, isMain) {
+    const svg = host.querySelector(":scope > svg.ll-er-svg");
+    if (!svg) return;
+    if (window.innerWidth <= 900 || host.offsetParent === null) {
+      svg.innerHTML = "";
+      return;
+    }
+
+    const hostRect = host.getBoundingClientRect();
+    if (hostRect.width < 20 || hostRect.height < 20) return;
+    svg.setAttribute("viewBox", `0 0 ${hostRect.width} ${hostRect.height}`);
+
+    let html = "";
+    let sameColCount = 0;
+
+    edges.forEach(([fromKey, toKey]) => {
+      const r1El = host.querySelector(`[data-field="${fromKey}"]`);
+      const r2El = host.querySelector(`[data-field="${toKey}"]`);
+      if (!r1El || !r2El) return;
+
+      const t1 = fromKey.split(".")[0];
+      const t2 = toKey.split(".")[0];
+
+      let isActive = false;
+      let isDim = false;
+      if (isMain) {
+        if (erSelectedTable) {
+          isActive = t1 === erSelectedTable || t2 === erSelectedTable;
+          isDim = !isActive;
+        } else if (erFullFilter !== "all") {
+          const g1 = SCHEMA_TABLES[t1]?.groups.includes(erFullFilter);
+          const g2 = SCHEMA_TABLES[t2]?.groups.includes(erFullFilter);
+          isActive = Boolean(g1 && g2);
+          isDim = !isActive;
+        }
+      }
+
+      const r1 = r1El.getBoundingClientRect();
+      const r2 = r2El.getBoundingClientRect();
+      const y1 = r1.top + r1.height / 2 - hostRect.top;
+      const y2 = r2.top + r2.height / 2 - hostRect.top;
+
+      let x1, x2, pathD;
+      if (r1.right < r2.left - 12) {
+        x1 = r1.right - hostRect.left;
+        x2 = r2.left - hostRect.left;
+        const mx = (x1 + x2) / 2;
+        pathD = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${mx.toFixed(1)} ${y1.toFixed(1)}, ${mx.toFixed(1)} ${y2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+      } else if (r1.left > r2.right + 12) {
+        x1 = r1.left - hostRect.left;
+        x2 = r2.right - hostRect.left;
+        const mx = (x1 + x2) / 2;
+        pathD = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${mx.toFixed(1)} ${y1.toFixed(1)}, ${mx.toFixed(1)} ${y2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+      } else {
+        sameColCount++;
+        x1 = r1.right - hostRect.left;
+        x2 = r2.right - hostRect.left;
+        const loopX = Math.min(hostRect.width - 8, Math.max(x1, x2) + 14 + (sameColCount % 3) * 5);
+        pathD = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${loopX.toFixed(1)} ${y1.toFixed(1)}, ${loopX.toFixed(1)} ${y2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+      }
+
+      const cls = isActive ? "active" : isDim ? "dim" : "";
+      html +=
+        `<path class="ll-er-edge ${cls}" d="${pathD}" />` +
+        `<circle class="ll-er-dot ${cls}" cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="2.7" />` +
+        `<circle class="ll-er-dot ${cls}" cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="3.2" />`;
+    });
+
+    svg.innerHTML = html;
+  }
+
+  function renderAllErDiagrams() {
+    erInstances.forEach((inst) => drawConnectorsForInstance(inst.host, inst.edges, inst.interactive));
+  }
+
+  function initSchemaDiagrams() {
+    erInstances.length = 0;
+
+    renderSchemaBoard(
+      "er-full-canvas",
+      [
+        ["users", "otps", "shops", "files", "b2_bucket"],
+        ["customers", "products", "transactions", "customer_insights", "offers"],
+        ["templates", "campaigns", "batches", "messages", "system_health"],
+      ],
+      SCHEMA_EDGES,
+      false
+    );
+
+    renderSchemaBoard(
+      "er-sub-b2",
+      [
+        ["users", "otps", "shops"],
+        ["files", "b2_bucket"],
+      ],
+      [
+        ["users.email", "otps.email"],
+        ["users._id", "shops.user_id"],
+        ["users._id", "files.user_id"],
+        ["shops.id", "files.shop_id"],
+        ["files.b2_file_id", "b2_bucket.b2_file_id"],
+      ],
+      true
+    );
+
+    renderSchemaBoard(
+      "er-sub-logic12",
+      [
+        ["shops", "customers", "products"],
+        ["transactions", "customer_insights", "offers"],
+      ],
+      [
+        ["shops.id", "customers.shop_id"],
+        ["shops.id", "products.shop_id"],
+        ["shops.id", "transactions.shop_id"],
+        ["customers.customer_id", "transactions.customer_id"],
+        ["products.product_id", "transactions.product_id"],
+        ["shops.id", "customer_insights.shop_id"],
+        ["customers.customer_id", "customer_insights.customer_id"],
+        ["products.product_id", "offers.product_ids"],
+        ["shops.id", "offers.shop_id"],
+      ],
+      true
+    );
+
+    renderSchemaBoard(
+      "er-sub-logic3",
+      [
+        ["templates", "offers", "campaigns"],
+        ["batches", "messages", "system_health"],
+      ],
+      [
+        ["campaigns._id", "batches.campaign_id"],
+        ["batches.id", "messages.batch_id"],
+        ["campaigns._id", "messages.campaign_id"],
+        ["templates.id", "messages.template_id"],
+        ["offers.id", "messages.offer_id"],
+      ],
+      true
+    );
+
+    const filterBtns = document.querySelectorAll("#er-filter-bar [data-er-filter]");
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        erFullFilter = btn.getAttribute("data-er-filter") || "all";
+        erSelectedTable = null;
+        filterBtns.forEach((b) => b.classList.toggle("ll-btn-active", b === btn));
+        applyErFullSelection();
+        renderAllErDiagrams();
+      });
+    });
+
+    applyErFullSelection();
+    renderAllErDiagrams();
+  }
+
   // ── Boot ──
   window.addEventListener("DOMContentLoaded", () => {
     initNavigation();
@@ -696,11 +1334,28 @@
     initSectionsAndAccordions();
     initSimulator();
     initOfferSimulator();
+    initSchedSimulator();
+    initSchemaDiagrams();
     setView("projects");
-    window.addEventListener("resize", () => requestAnimationFrame(renderSketchBorders));
-    window.addEventListener("orientationchange", () => setTimeout(renderSketchBorders, 120));
+    window.addEventListener("resize", () =>
+      requestAnimationFrame(() => {
+        renderSketchBorders();
+        renderAllErDiagrams();
+      })
+    );
+    window.addEventListener("orientationchange", () =>
+      setTimeout(() => {
+        renderSketchBorders();
+        renderAllErDiagrams();
+      }, 120)
+    );
     if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(() => requestAnimationFrame(renderSketchBorders));
+      document.fonts.ready.then(() =>
+        requestAnimationFrame(() => {
+          renderSketchBorders();
+          renderAllErDiagrams();
+        })
+      );
     }
   });
 })();

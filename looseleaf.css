@@ -812,6 +812,495 @@ code {
   margin: 0;
 }
 
+/* ── Hand-Drawn Looseleaf Gantt Timelines ── */
+.ll-gantt {
+  background: var(--ll-paper-card);
+  padding: 1.05rem 1.2rem;
+  box-shadow: 3px 3px 0 var(--ll-shadow);
+  margin-top: 0.9rem;
+  min-width: 0;
+}
+
+.ll-gantt-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.75rem;
+}
+
+.ll-gantt-head h4 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.ll-gantt-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  font-size: 0.78rem;
+  color: var(--ll-ink-muted);
+}
+
+.ll-gantt-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.ll-gdot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  border: 1.4px solid var(--ll-ink);
+}
+
+.ll-gantt-axis {
+  margin-left: 185px;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--ll-font-mono);
+  font-size: 0.72rem;
+  color: var(--ll-ink-muted);
+  border-bottom: 1.5px dashed rgba(31, 27, 24, 0.28);
+  padding-bottom: 0.28rem;
+  margin-bottom: 0.5rem;
+}
+
+.ll-gantt-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+}
+
+.ll-gantt-row {
+  display: grid;
+  grid-template-columns: 175px minmax(0, 1fr);
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.ll-gantt-label {
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--ll-ink);
+  line-height: 1.3;
+}
+
+.ll-gantt-track {
+  position: relative;
+  height: 28px;
+  background-color: var(--ll-paper);
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(31, 27, 24, 0.04) 0px,
+    rgba(31, 27, 24, 0.04) 1px,
+    transparent 1px,
+    transparent 25%
+  );
+  border: 1.4px dashed rgba(31, 27, 24, 0.25);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.ll-gbar {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  border: 1.5px solid var(--ll-ink);
+  border-radius: 4px;
+  font-family: var(--ll-font-mono);
+  font-size: 0.69rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  padding: 0 0.35rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.g-ok {
+  background: var(--ll-marker-soft);
+  border-color: var(--ll-marker);
+  color: var(--ll-marker);
+}
+
+.g-wait {
+  background: var(--ll-amber-soft);
+  border-color: var(--ll-amber);
+  color: var(--ll-amber);
+}
+
+.g-hi {
+  background: rgba(246, 223, 123, 0.72);
+  border-color: var(--ll-ink);
+  color: var(--ll-ink);
+}
+
+.g-err {
+  background: var(--ll-danger-soft);
+  border-color: var(--ll-danger);
+  color: var(--ll-danger);
+}
+
+.g-idle {
+  background: var(--ll-paper-2);
+  border-color: rgba(31, 27, 24, 0.42);
+  color: var(--ll-ink-muted);
+}
+
+.ll-case-card {
+  background: var(--ll-paper-card);
+  padding: var(--ll-pad-card);
+  box-shadow: 4px 4px 0 var(--ll-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  min-width: 0;
+}
+
+/* ── Database ER Flow Diagrams, Folder Trees & Sample JSON ── */
+.ll-flow-diagram {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: 0.5rem;
+}
+
+.ll-flow-stage {
+  background: var(--ll-paper);
+  border: 1.6px dashed rgba(31, 27, 24, 0.32);
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.ll-flow-stage-accent {
+  background: #f2faf7;
+  border-color: var(--ll-marker);
+}
+
+.ll-flow-stage-title {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--ll-font-hand);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.ll-flow-nodes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 0.65rem;
+}
+
+.ll-flow-node {
+  background: var(--ll-paper-card);
+  border: 1.6px solid var(--ll-ink);
+  border-radius: 6px;
+  padding: 0.55rem 0.7rem;
+  box-shadow: 2px 2px 0 var(--ll-shadow);
+  font-size: 0.84rem;
+  min-width: 0;
+}
+
+.ll-flow-node strong {
+  display: block;
+  font-family: var(--ll-font-mono);
+  font-size: 0.82rem;
+  color: var(--ll-marker);
+  margin-bottom: 0.18rem;
+}
+
+.ll-flow-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--ll-font-mono);
+  font-size: 0.76rem;
+  color: var(--ll-ink-muted);
+  padding: 0.1rem 0.4rem;
+  text-align: center;
+  flex-wrap: wrap;
+}
+
+.ll-json-box {
+  background: var(--ll-paper-2);
+  border: 1.5px dashed rgba(31, 27, 24, 0.3);
+  border-radius: 6px;
+  padding: 0.7rem 0.85rem;
+  font-family: var(--ll-font-mono);
+  font-size: 0.76rem;
+  line-height: 1.48;
+  color: var(--ll-ink);
+  overflow-x: auto;
+  max-width: 100%;
+  margin: 0.35rem 0;
+  white-space: pre;
+}
+
+.ll-tree-box {
+  background: #fdfbf4;
+  border-left: 4px solid var(--ll-marker);
+  border-radius: 0 6px 6px 0;
+  padding: 0.85rem 1rem;
+  font-family: var(--ll-font-mono);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  overflow-x: auto;
+  max-width: 100%;
+  white-space: pre;
+}
+
+.ll-link-chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.38rem;
+  font-family: var(--ll-font-mono);
+  font-size: 0.79rem;
+}
+
+/* ── Visual ER Schema Diagrams (dbdiagram-style on Looseleaf Paper) ── */
+.ll-schema-board {
+  background: var(--ll-paper-card);
+  padding: 1.2rem;
+  box-shadow: 4px 4px 0 var(--ll-shadow);
+  margin-bottom: 1.35rem;
+  min-width: 0;
+}
+
+.ll-schema-canvas {
+  position: relative;
+  background-color: var(--ll-paper);
+  background-image: radial-gradient(rgba(31, 27, 24, 0.08) 1px, transparent 1px);
+  background-size: 16px 16px;
+  border: 1.5px dashed rgba(31, 27, 24, 0.28);
+  border-radius: 8px;
+  padding: 1.25rem 2.2rem 1.25rem 1.45rem;
+  overflow: hidden;
+}
+
+.ll-er-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.ll-er-edge {
+  fill: none;
+  stroke: rgba(31, 27, 24, 0.34);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.14s ease, stroke-width 0.14s ease, opacity 0.14s ease;
+}
+
+.ll-er-edge.active {
+  stroke: var(--ll-marker);
+  stroke-width: 2.6;
+}
+
+.ll-er-edge.dim {
+  opacity: 0.16;
+}
+
+.ll-er-dot {
+  fill: var(--ll-ink);
+  opacity: 0.55;
+  transition: fill 0.14s ease, opacity 0.14s ease;
+}
+
+.ll-er-dot.active {
+  fill: var(--ll-marker);
+  opacity: 1;
+}
+
+.ll-er-dot.dim {
+  opacity: 0.16;
+}
+
+.ll-schema-cols {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 3.6rem;
+  row-gap: 1.25rem;
+  align-items: start;
+}
+
+.ll-schema-cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 4.2rem;
+}
+
+.ll-schema-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  min-width: 0;
+}
+
+.ll-schema-box {
+  background: var(--ll-paper-card);
+  border: 1.8px solid var(--ll-ink);
+  border-radius: 7px;
+  box-shadow: 3px 3px 0 var(--ll-shadow);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.14s ease, border-color 0.14s ease;
+  min-width: 0;
+}
+
+.ll-schema-box:hover,
+.ll-schema-box.is-selected {
+  transform: translate(-1px, -1px);
+  border-color: var(--ll-marker);
+  box-shadow: 4px 4px 0 var(--ll-marker-soft);
+}
+
+.ll-schema-box.is-dim {
+  opacity: 0.32;
+}
+
+.ll-shead {
+  background: var(--ll-ink);
+  color: #fffdf7;
+  padding: 0.42rem 0.72rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--ll-font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.ll-schema-box.box-accent .ll-shead,
+.ll-schema-box.is-selected .ll-shead {
+  background: var(--ll-marker);
+}
+
+.ll-shead-tag {
+  font-family: var(--ll-font-sans);
+  font-size: 0.66rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.12rem 0.38rem;
+  border-radius: 4px;
+  background: rgba(255, 253, 247, 0.18);
+  color: #fffdf7;
+}
+
+.ll-srows {
+  display: flex;
+  flex-direction: column;
+}
+
+.ll-srow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.28rem 0.72rem;
+  border-bottom: 1px solid rgba(31, 27, 24, 0.09);
+  font-family: var(--ll-font-mono);
+  font-size: 0.73rem;
+  line-height: 1.35;
+}
+
+.ll-srow:last-child {
+  border-bottom: none;
+}
+
+.ll-srow.is-lit {
+  background: rgba(246, 223, 123, 0.35);
+}
+
+.ll-sname {
+  color: var(--ll-ink);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.ll-smeta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  flex-shrink: 0;
+  color: var(--ll-ink-muted);
+  font-size: 0.69rem;
+}
+
+.ll-skey {
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 0.04rem 0.28rem;
+  border-radius: 3px;
+  border: 1px solid currentColor;
+}
+
+.ll-skey.pk {
+  color: var(--ll-marker);
+  background: var(--ll-marker-soft);
+}
+
+.ll-skey.fk {
+  color: var(--ll-amber);
+  background: var(--ll-amber-soft);
+}
+
+.ll-skey.uk {
+  color: var(--ll-ink);
+  background: var(--ll-paper-2);
+}
+
+.ll-schema-mob-links {
+  display: none;
+  padding: 0.4rem 0.72rem 0.48rem;
+  background: var(--ll-paper);
+  border-top: 1.4px dashed rgba(31, 27, 24, 0.2);
+  font-family: var(--ll-font-mono);
+  font-size: 0.69rem;
+  color: var(--ll-ink-muted);
+  line-height: 1.45;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+@media (max-width: 900px) {
+  .ll-schema-cols,
+  .ll-schema-cols-2 {
+    grid-template-columns: 1fr;
+    column-gap: 0;
+    row-gap: 1rem;
+  }
+  .ll-schema-canvas {
+    padding: 0.85rem;
+  }
+  .ll-er-svg {
+    display: none;
+  }
+  .ll-schema-mob-links {
+    display: flex;
+  }
+}
+
 @media (max-width: 900px) {
   .ll-topbar {
     padding: 0.85rem 1rem;
@@ -843,6 +1332,66 @@ code {
 
   .ll-hero {
     padding: 1.25rem 1.1rem;
+  }
+
+  .ll-gantt {
+    padding: 0.9rem 0.85rem;
+  }
+
+  .ll-gantt-axis {
+    margin-left: 0;
+    font-size: 0.68rem;
+  }
+
+  .ll-gantt-row {
+    grid-template-columns: 1fr;
+    gap: 0.22rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .ll-gantt-label {
+    font-size: 0.82rem;
+  }
+
+  .ll-gantt-track {
+    height: 26px;
+  }
+
+  .ll-gbar {
+    font-size: 0.65rem;
+    padding: 0 0.25rem;
+  }
+
+  .ll-flow-nodes {
+    grid-template-columns: 1fr;
+  }
+
+  .ll-schema-board {
+    padding: 0.85rem;
+  }
+
+  .ll-schema-canvas {
+    padding: 0.65rem;
+  }
+
+  .ll-shead {
+    padding: 0.38rem 0.58rem;
+    font-size: 0.78rem;
+  }
+
+  .ll-srow {
+    padding: 0.26rem 0.58rem;
+    font-size: 0.69rem;
+  }
+
+  .ll-schema-mob-links {
+    padding: 0.38rem 0.58rem 0.45rem;
+  }
+
+  .ll-json-box,
+  .ll-tree-box {
+    font-size: 0.72rem;
+    padding: 0.6rem 0.7rem;
   }
 
   .ll-ruled-sheet {

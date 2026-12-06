@@ -123,6 +123,7 @@
     requestAnimationFrame(() => {
       renderSketchBorders();
       renderAllErDiagrams();
+      refreshAllScrollBars();
     });
   }
 
@@ -156,6 +157,7 @@
         root.setAttribute("data-marker", marker);
         swatches.forEach((s) => s.classList.toggle("active", s === btn));
         renderSketchBorders();
+        refreshAllScrollBars();
       });
     });
   }
@@ -174,6 +176,7 @@
         requestAnimationFrame(() => {
           renderSketchBorders();
           renderAllErDiagrams();
+          refreshAllScrollBars();
         });
       });
     });
@@ -1465,19 +1468,19 @@
       const diff = Math.abs(it.c1 - it.c2);
 
       if (diff === 0) {
-        // Same column: tight staggered loop in that column's right gutter
+        // Band A: Same-column staggered loops (col.right + 8 .. +20)
         const isLastCol = it.c1 === colBounds.length - 1;
         const baseRight = colBounds[it.c1].right;
-        const maxWidth = isLastCol ? 38 : 20;
-        const step = it.laneTotal > 1 ? Math.min(7, maxWidth / (it.laneTotal + 0.5)) : 0;
-        const loopX = Math.min(stageRect.width - 8, baseRight + 10 + it.laneIdx * step);
+        const maxSpan = isLastCol ? 34 : 12;
+        const step = it.laneTotal > 1 ? Math.min(5.5, maxSpan / (it.laneTotal - 1)) : 0;
+        const loopX = Math.min(stageRect.width - 8, baseRight + 8 + it.laneIdx * step);
         pts.push([loopX, y1], [loopX, y2], [x2, y2]);
       } else if (diff === 1) {
-        // Adjacent columns: staggered vertical channel in central band of gutter
+        // Band C: Central vertical tracks for adjacent columns (col.right + 34 .. next.left - 22)
         const minC = Math.min(it.c1, it.c2);
-        const gutL = colBounds[minC].right + 26;
-        const gutR = colBounds[minC + 1].left - 12;
-        const usable = Math.max(12, gutR - gutL);
+        const gutL = colBounds[minC].right + 34;
+        const gutR = colBounds[minC + 1].left - 22;
+        const usable = Math.max(14, gutR - gutL);
         let chX;
         if (it.laneTotal <= 1) {
           chX = (gutL + gutR) / 2;
@@ -1488,23 +1491,23 @@
         }
         pts.push([chX, y1], [chX, y2], [x2, y2]);
       } else {
-        // Cross-column jump (>= 2 cols apart): clean overhead Skyway or Floor highway
+        // Bands B & D + Skyway/Floor overhead/underpass highways for >= 2 column jumps
         const useSky = it.skyIdx !== undefined;
         const trackIdx = useSky ? it.skyIdx : it.floorIdx;
         const trackTot = useSky ? it.skyTotal : it.floorTotal;
-        const bandStep = trackTot > 1 ? Math.min(7.5, 34 / trackTot) : 0;
+        const bandStep = trackTot > 1 ? Math.min(8, 36 / trackTot) : 0;
         const routeY = useSky
           ? Math.max(10, globalTop - 13 - trackIdx * bandStep)
           : Math.min(stageRect.height - 10, globalBottom + 13 + trackIdx * bandStep);
 
         const vx1 =
           it.side1 === "R"
-            ? colBounds[it.c1].right + 12 + (trackIdx % 3) * 4
-            : colBounds[it.c1].left - 14 - (trackIdx % 3) * 4;
+            ? colBounds[it.c1].right + 22 + (trackIdx % 3) * 3.5
+            : colBounds[it.c1].left - 12 - (trackIdx % 3) * 3.5;
         const vx2 =
           it.side2 === "L"
-            ? colBounds[it.c2].left - 16 - (trackIdx % 3) * 4
-            : colBounds[it.c2].right + 16 + (trackIdx % 3) * 4;
+            ? colBounds[it.c2].left - 12 - (trackIdx % 3) * 3.5
+            : colBounds[it.c2].right + 22 + (trackIdx % 3) * 3.5;
 
         pts.push([vx1, y1], [vx1, routeY], [vx2, routeY], [vx2, y2], [x2, y2]);
       }
@@ -2591,6 +2594,369 @@
     renderAllErDiagrams();
   }
 
+  // ── 10. Looseleaf Hand-Drawn ScrollBar System ──
+  const scrollBarInstances = [];
+  let scrollBarSeq = 0;
+
+  function hashSeedValue(seed) {
+    if (typeof seed === "number" && Number.isFinite(seed)) return seed >>> 0;
+    const str = String(seed || "sb-" + ++scrollBarSeq);
+    let h = 2166136261 >>> 0;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  function createLooseleafScrollBar(opts) {
+    const container = opts.container;
+    const orientation = opts.orientation === "horizontal" ? "horizontal" : "vertical";
+    const isHoriz = orientation === "horizontal";
+    const isWindow = Boolean(opts.isWindow);
+    const seedNum = hashSeedValue(opts.seed || (container && (container.id || container.getAttribute("data-seed"))) || ("ll-sb-" + ++scrollBarSeq));
+
+    const barEl = document.createElement("div");
+    barEl.className = "ll-scrollbar" + (opts.extraClass ? " " + opts.extraClass : "");
+    barEl.setAttribute("data-orientation", orientation);
+    barEl.setAttribute("data-seed", String(seedNum));
+    barEl.setAttribute("role", "scrollbar");
+    barEl.setAttribute("aria-orientation", orientation);
+    barEl.setAttribute("aria-valuemin", "0");
+    barEl.setAttribute("aria-valuemax", "100");
+    barEl.setAttribute("aria-valuenow", "0");
+    barEl.hidden = true;
+
+    const gutterSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    gutterSvg.classList.add("ll-sb-gutter");
+    gutterSvg.setAttribute("aria-hidden", "true");
+
+    const thumbEl = document.createElement("div");
+    thumbEl.className = "ll-sb-thumb";
+    const thumbSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    thumbSvg.classList.add("ll-sb-thumb-svg");
+    thumbSvg.setAttribute("aria-hidden", "true");
+    thumbEl.appendChild(thumbSvg);
+
+    barEl.appendChild(gutterSvg);
+    barEl.appendChild(thumbEl);
+
+    if (opts.mountFn) {
+      opts.mountFn(barEl);
+    }
+
+    let lastTrackLen = -1;
+    let lastThumbLen = -1;
+    let curTrackLen = 0;
+    let curThumbLen = 28;
+    let curMaxScroll = 0;
+    let curMaxPos = 0;
+
+    function getMetrics() {
+      if (isWindow) {
+        const doc = document.documentElement;
+        return {
+          clientSize: window.innerHeight,
+          scrollSize: Math.max(doc.scrollHeight, document.body ? document.body.scrollHeight : 0),
+          scrollPos: window.scrollY || doc.scrollTop || 0,
+        };
+      }
+      if (isHoriz) {
+        return {
+          clientSize: container.clientWidth,
+          scrollSize: container.scrollWidth,
+          scrollPos: container.scrollLeft,
+        };
+      }
+      return {
+        clientSize: container.clientHeight,
+        scrollSize: container.scrollHeight,
+        scrollPos: container.scrollTop,
+      };
+    }
+
+    function applyScrollOffset(targetPos) {
+      const clamped = Math.max(0, Math.min(curMaxScroll, targetPos));
+      if (isWindow) {
+        window.scrollTo({ top: clamped, behavior: "instant" });
+      } else if (isHoriz) {
+        container.scrollLeft = clamped;
+      } else {
+        container.scrollTop = clamped;
+      }
+    }
+
+    function drawGutter(trackLen) {
+      if (Math.abs(trackLen - lastTrackLen) < 1) return;
+      lastTrackLen = trackLen;
+      const rng = mulberry32(seedNum);
+      const j = (lim) => (rng() - 0.5) * lim;
+      const w = isHoriz ? trackLen : 16;
+      const h = isHoriz ? 16 : trackLen;
+      gutterSvg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+
+      if (isHoriz) {
+        const m = w / 2;
+        gutterSvg.innerHTML =
+          `<rect class="ll-sb-slot" x="2" y="4" width="${Math.max(4, w - 4)}" height="8" rx="4" />` +
+          `<path class="ll-sb-rail" d="M 3 ${(4.2 + j(0.7)).toFixed(1)} Q ${(m + j(2)).toFixed(1)} ${(3.8 + j(0.9)).toFixed(1)} ${(w - 3).toFixed(1)} ${(4.3 + j(0.7)).toFixed(1)}" />` +
+          `<path class="ll-sb-rail" d="M 3 ${(11.8 + j(0.7)).toFixed(1)} Q ${(m + j(2)).toFixed(1)} ${(12.1 + j(0.9)).toFixed(1)} ${(w - 3).toFixed(1)} ${(11.6 + j(0.7)).toFixed(1)}" />`;
+      } else {
+        const m = h / 2;
+        gutterSvg.innerHTML =
+          `<rect class="ll-sb-slot" x="4" y="2" width="8" height="${Math.max(4, h - 4)}" rx="4" />` +
+          `<path class="ll-sb-rail" d="M ${(4.2 + j(0.7)).toFixed(1)} 3 Q ${(3.8 + j(0.9)).toFixed(1)} ${(m + j(2)).toFixed(1)} ${(4.3 + j(0.7)).toFixed(1)} ${(h - 3).toFixed(1)}" />` +
+          `<path class="ll-sb-rail" d="M ${(11.8 + j(0.7)).toFixed(1)} 3 Q ${(12.1 + j(0.9)).toFixed(1)} ${(m + j(2)).toFixed(1)} ${(11.6 + j(0.7)).toFixed(1)} ${(h - 3).toFixed(1)}" />`;
+      }
+    }
+
+    function drawThumb(thumbLen) {
+      if (Math.abs(thumbLen - lastThumbLen) < 1) return;
+      lastThumbLen = thumbLen;
+      const rng = mulberry32((seedNum + 31) >>> 0);
+      const j = (lim) => (rng() - 0.5) * lim;
+      const w = isHoriz ? thumbLen : 16;
+      const h = isHoriz ? 16 : thumbLen;
+      thumbEl.style.width = `${w}px`;
+      thumbEl.style.height = `${h}px`;
+      thumbSvg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+
+      const x1 = 1.5, y1 = 1.8, x2 = w - 1.5, y2 = h - 1.8;
+      const mx = w / 2, my = h / 2;
+      const outline = [
+        `M ${(x1 + j(0.7)).toFixed(1)} ${(y1 + j(0.6)).toFixed(1)}`,
+        `Q ${(mx + j(1.2)).toFixed(1)} ${(y1 + j(0.7)).toFixed(1)} ${(x2 + j(0.7)).toFixed(1)} ${(y1 + j(0.6)).toFixed(1)}`,
+        `Q ${(x2 + j(0.7)).toFixed(1)} ${(my + j(1.2)).toFixed(1)} ${(x2 + j(0.7)).toFixed(1)} ${(y2 + j(0.6)).toFixed(1)}`,
+        `Q ${(mx + j(1.2)).toFixed(1)} ${(y2 + j(0.7)).toFixed(1)} ${(x1 + j(0.7)).toFixed(1)} ${(y2 + j(0.6)).toFixed(1)}`,
+        `Q ${(x1 + j(0.7)).toFixed(1)} ${(my + j(1.2)).toFixed(1)} ${(x1 + j(0.7)).toFixed(1)} ${(y1 + j(0.6)).toFixed(1)} Z`,
+      ].join(" ");
+
+      const echo = [
+        `M ${(x1 + 0.6 + j(0.6)).toFixed(1)} ${(y1 + 0.5 + j(0.5)).toFixed(1)}`,
+        `L ${(x2 - 0.5 + j(0.6)).toFixed(1)} ${(y1 + 0.4 + j(0.5)).toFixed(1)}`,
+        `L ${(x2 - 0.4 + j(0.6)).toFixed(1)} ${(y2 - 0.5 + j(0.5)).toFixed(1)}`,
+        `L ${(x1 + 0.5 + j(0.6)).toFixed(1)} ${(y2 - 0.4 + j(0.5)).toFixed(1)} Z`,
+      ].join(" ");
+
+      let ticks = "";
+      // Exact spec: thumb over 44 px gets two short cross-strokes at its middle
+      if (thumbLen > 44) {
+        if (isHoriz) {
+          const mid = w / 2;
+          ticks =
+            `<path class="ll-sb-thumb-ticks" d="M ${(mid - 3 + j(0.4)).toFixed(1)} 4.6 L ${(mid - 3 + j(0.5)).toFixed(1)} 11.4" />` +
+            `<path class="ll-sb-thumb-ticks" d="M ${(mid + 3 + j(0.4)).toFixed(1)} 4.6 L ${(mid + 3 + j(0.5)).toFixed(1)} 11.4" />`;
+        } else {
+          const mid = h / 2;
+          ticks =
+            `<path class="ll-sb-thumb-ticks" d="M 4.6 ${(mid - 3 + j(0.4)).toFixed(1)} L 11.4 ${(mid - 3 + j(0.5)).toFixed(1)}" />` +
+            `<path class="ll-sb-thumb-ticks" d="M 4.6 ${(mid + 3 + j(0.4)).toFixed(1)} L 11.4 ${(mid + 3 + j(0.5)).toFixed(1)}" />`;
+        }
+      }
+
+      thumbSvg.innerHTML =
+        `<path class="ll-sb-thumb-bg" d="${outline}" />` +
+        `<path class="ll-sb-thumb-echo" d="${echo}" />` +
+        ticks;
+    }
+
+    function updatePositionOnly() {
+      if (barEl.hidden || curMaxPos <= 0 || curMaxScroll <= 0) return;
+      const { scrollPos } = getMetrics();
+      const ratio = Math.max(0, Math.min(1, scrollPos / curMaxScroll));
+      const thumbPos = ratio * curMaxPos;
+      thumbEl.style.transform = isHoriz
+        ? `translate3d(${thumbPos.toFixed(1)}px, 0, 0)`
+        : `translate3d(0, ${thumbPos.toFixed(1)}px, 0)`;
+      barEl.setAttribute("aria-valuenow", String(Math.round(ratio * 100)));
+    }
+
+    function syncLayout() {
+      if (!isWindow && container.offsetParent === null) {
+        barEl.hidden = true;
+        return;
+      }
+      const { clientSize, scrollSize } = getMetrics();
+      const needsScroll = scrollSize > clientSize + 2 && clientSize > 20;
+      if (!needsScroll) {
+        barEl.hidden = true;
+        return;
+      }
+
+      barEl.hidden = false;
+      const rect = barEl.getBoundingClientRect();
+      const trackLen = Math.round(isHoriz ? rect.width : rect.height);
+      if (trackLen < 32) {
+        barEl.hidden = true;
+        return;
+      }
+
+      curTrackLen = trackLen;
+      curMaxScroll = Math.max(1, scrollSize - clientSize);
+      curThumbLen = Math.max(28, Math.min(trackLen - 8, Math.round((clientSize / scrollSize) * trackLen)));
+      curMaxPos = Math.max(1, trackLen - curThumbLen);
+
+      drawGutter(trackLen);
+      drawThumb(curThumbLen);
+      updatePositionOnly();
+    }
+
+    // Smooth pointer dragging on thumb (mouse, pen, touch)
+    thumbEl.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0 && e.pointerType === "mouse") return;
+      e.stopPropagation();
+      e.preventDefault();
+      thumbEl.classList.add("is-dragging");
+      thumbEl.setPointerCapture(e.pointerId);
+
+      const startCoord = isHoriz ? e.clientX : e.clientY;
+      const startScroll = getMetrics().scrollPos;
+
+      function onMove(ev) {
+        const curCoord = isHoriz ? ev.clientX : ev.clientY;
+        const deltaPx = curCoord - startCoord;
+        if (curMaxPos > 0) {
+          applyScrollOffset(startScroll + (deltaPx / curMaxPos) * curMaxScroll);
+        }
+      }
+
+      function onUp(ev) {
+        thumbEl.classList.remove("is-dragging");
+        try {
+          thumbEl.releasePointerCapture(ev.pointerId);
+        } catch (_) {}
+        thumbEl.removeEventListener("pointermove", onMove);
+        thumbEl.removeEventListener("pointerup", onUp);
+        thumbEl.removeEventListener("pointercancel", onUp);
+      }
+
+      thumbEl.addEventListener("pointermove", onMove);
+      thumbEl.addEventListener("pointerup", onUp);
+      thumbEl.addEventListener("pointercancel", onUp);
+    });
+
+    // Click along gutter track jumps thumb center to pointer coordinate
+    barEl.addEventListener("pointerdown", (e) => {
+      if (e.target === thumbEl || thumbEl.contains(e.target)) return;
+      if (e.button !== 0 && e.pointerType === "mouse") return;
+      const rect = barEl.getBoundingClientRect();
+      const clickPx = isHoriz ? e.clientX - rect.left : e.clientY - rect.top;
+      const targetPos = ((clickPx - curThumbLen / 2) / Math.max(1, curMaxPos)) * curMaxScroll;
+      applyScrollOffset(targetPos);
+    });
+
+    const scrollTarget = isWindow ? window : container;
+    scrollTarget.addEventListener("scroll", updatePositionOnly, { passive: true });
+
+    if (typeof ResizeObserver !== "undefined") {
+      const ro = new ResizeObserver(() => requestAnimationFrame(syncLayout));
+      if (isWindow) {
+        ro.observe(document.documentElement);
+        ro.observe(document.body);
+      } else {
+        ro.observe(container);
+        if (container.firstElementChild) ro.observe(container.firstElementChild);
+      }
+    }
+
+    const inst = { syncLayout };
+    scrollBarInstances.push(inst);
+    syncLayout();
+    return inst;
+  }
+
+  function refreshAllScrollBars() {
+    scrollBarInstances.forEach((inst) => inst.syncLayout());
+  }
+
+  function initScrollBars() {
+    scrollBarInstances.length = 0;
+
+    // 1. Page root vertical scrollbar
+    createLooseleafScrollBar({
+      container: document.documentElement,
+      orientation: "vertical",
+      seed: "page-root-v",
+      isWindow: true,
+      extraClass: "ll-sb-page",
+      mountFn: (barEl) => document.body.appendChild(barEl),
+    });
+
+    // 2. Scrollable ledger tables (.ll-table-scroll inside .ll-table-wrap) -> Vertical + Horizontal inside card
+    document.querySelectorAll(".ll-table-scroll").forEach((scroller, idx) => {
+      scroller.classList.add("ll-sb-viewport");
+      const wrap = scroller.closest(".ll-table-wrap");
+      if (wrap) {
+        wrap.classList.add("ll-sb-table-grid");
+        createLooseleafScrollBar({
+          container: scroller,
+          orientation: "vertical",
+          seed: `tbl-scroll-v-${idx + 1}`,
+          mountFn: (barEl) => wrap.appendChild(barEl),
+        });
+        createLooseleafScrollBar({
+          container: scroller,
+          orientation: "horizontal",
+          seed: `tbl-scroll-h-${idx + 1}`,
+          mountFn: (barEl) => wrap.appendChild(barEl),
+        });
+      }
+    });
+
+    // 3. Schema & flow canvases -> Horizontal scrollbar tucked neatly under canvas
+    document.querySelectorAll(".ll-schema-canvas").forEach((canvas, idx) => {
+      canvas.classList.add("ll-sb-viewport");
+      createLooseleafScrollBar({
+        container: canvas,
+        orientation: "horizontal",
+        seed: canvas.id || `schema-h-${idx + 1}`,
+        extraClass: "ll-sb-under",
+        mountFn: (barEl) => canvas.insertAdjacentElement("afterend", barEl),
+      });
+    });
+
+    // 4. Standalone horizontal tables (.ll-table-wrap without inner .ll-table-scroll)
+    document.querySelectorAll(".ll-table-wrap").forEach((wrap, idx) => {
+      if (wrap.querySelector(".ll-table-scroll")) return;
+      wrap.classList.add("ll-sb-viewport");
+      const shell = document.createElement("div");
+      shell.className = "ll-sb-shell";
+      if (wrap.style.marginBottom) {
+        shell.style.marginBottom = wrap.style.marginBottom;
+        wrap.style.marginBottom = "";
+      }
+      wrap.parentNode.insertBefore(shell, wrap);
+      shell.appendChild(wrap);
+      createLooseleafScrollBar({
+        container: wrap,
+        orientation: "horizontal",
+        seed: wrap.getAttribute("data-seed") || `tbl-wrap-h-${idx + 1}`,
+        mountFn: (barEl) => shell.appendChild(barEl),
+      });
+    });
+
+    // 5. Code/JSON & directory tree boxes (.ll-json-box, .ll-tree-box)
+    document.querySelectorAll(".ll-json-box, .ll-tree-box").forEach((pre, idx) => {
+      pre.classList.add("ll-sb-viewport");
+      const shell = document.createElement("div");
+      shell.className = "ll-sb-shell";
+      if (pre.style.marginBottom) {
+        shell.style.marginBottom = pre.style.marginBottom;
+      } else {
+        shell.style.margin = "0.35rem 0";
+      }
+      pre.style.margin = "0";
+      pre.parentNode.insertBefore(shell, pre);
+      shell.appendChild(pre);
+      createLooseleafScrollBar({
+        container: pre,
+        orientation: "horizontal",
+        seed: `pre-h-${idx + 1}`,
+        mountFn: (barEl) => shell.appendChild(barEl),
+      });
+    });
+  }
+
   // ── Boot ──
   window.addEventListener("DOMContentLoaded", () => {
     initNavigation();
@@ -2600,17 +2966,20 @@
     initOfferSimulator();
     initSchedSimulator();
     initSchemaDiagrams();
+    initScrollBars();
     setView("projects");
     window.addEventListener("resize", () =>
       requestAnimationFrame(() => {
         renderSketchBorders();
         renderAllErDiagrams();
+        refreshAllScrollBars();
       })
     );
     window.addEventListener("orientationchange", () =>
       setTimeout(() => {
         renderSketchBorders();
         renderAllErDiagrams();
+        refreshAllScrollBars();
       }, 120)
     );
     if (document.fonts && document.fonts.ready) {
@@ -2618,6 +2987,7 @@
         requestAnimationFrame(() => {
           renderSketchBorders();
           renderAllErDiagrams();
+          refreshAllScrollBars();
         })
       );
     }

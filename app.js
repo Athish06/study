@@ -75,16 +75,22 @@
       projects: document.getElementById("view-projects"),
       "whatsapp-crm": document.getElementById("view-whatsapp-crm"),
       segmentation: document.getElementById("view-segmentation"),
+      "behavior-profiler": document.getElementById("view-behavior-profiler"),
       offers: document.getElementById("view-offers"),
       scheduling: document.getElementById("view-scheduling"),
       "db-storage": document.getElementById("view-db-storage"),
+      auth: document.getElementById("view-auth"),
+      "shop-ingestion": document.getElementById("view-shop-ingestion"),
     };
 
     const titles = {
       segmentation: "Customer Segmentation",
+      "behavior-profiler": "Behavior Profiler & Category Affinity",
       offers: "Offer Matching & Smart Upselling",
       scheduling: "Scheduler, Retry & Queue Recovery",
       "db-storage": "Database & Storage",
+      auth: "Auth & JWT Security",
+      "shop-ingestion": "Shop Creation & Data Ingestion",
     };
 
     Object.entries(map).forEach(([k, el]) => {
@@ -125,7 +131,15 @@
       btn.addEventListener("click", () => setView(btn.getAttribute("data-open-project")));
     });
     document.querySelectorAll("[data-open-module]").forEach((btn) => {
-      btn.addEventListener("click", () => setView(btn.getAttribute("data-open-module")));
+      btn.addEventListener("click", () => {
+        const mod = btn.getAttribute("data-open-module");
+        const targetBpTab = btn.getAttribute("data-target-bp-tab");
+        setView(mod);
+        if (mod === "behavior-profiler" && targetBpTab) {
+          const tabBtn = document.querySelector(`[data-bp-tab="${targetBpTab}"]`);
+          if (tabBtn) tabBtn.click();
+        }
+      });
     });
     document.querySelectorAll("[data-nav]").forEach((btn) => {
       btn.addEventListener("click", () => setView(btn.getAttribute("data-nav")));
@@ -177,6 +191,17 @@
     );
 
     bindTabGroup(
+      "data-bp-tab",
+      {
+        terms: { el: document.getElementById("bp-sec-terms"), title: "1. Terms & What Is Affinity" },
+        affinity: { el: document.getElementById("bp-sec-affinity"), title: "2. Product Tags & Affinity Math" },
+        walkthrough: { el: document.getElementById("bp-sec-walkthrough"), title: "3. Level 2 Picks & Storage Walkthrough" },
+        complementary: { el: document.getElementById("bp-sec-complementary"), title: "4. Complementary Product (Basket Lift)" },
+      },
+      document.getElementById("bp-active-sec-label")
+    );
+
+    bindTabGroup(
       "data-offer-tab",
       {
         dictionary: { el: document.getElementById("offer-sec-dictionary"), title: "1. Term Dictionary" },
@@ -207,6 +232,44 @@
       },
       document.getElementById("db-active-sec-label")
     );
+
+    bindTabGroup(
+      "data-auth-tab",
+      {
+        components: { el: document.getElementById("auth-sec-components"), title: "1. Components, Ciphers & Hashing" },
+        flows: { el: document.getElementById("auth-sec-flows"), title: "2. Sign Up, Sign In & Verification Flows" },
+      },
+      document.getElementById("auth-active-sec-label")
+    );
+
+    bindTabGroup(
+      "data-ingest-tab",
+      {
+        terms: { el: document.getElementById("ingest-sec-terms"), title: "1. Term Dictionary" },
+        overview: { el: document.getElementById("ingest-sec-overview"), title: "2. Master Overview & Mixed Flow Diagram" },
+        part1: { el: document.getElementById("ingest-sec-part1"), title: "Part 1: Shop Creation & Owner Link" },
+        part2: { el: document.getElementById("ingest-sec-part2"), title: "Part 2: Creation Overview vs. Shop Dashboard" },
+        part3: { el: document.getElementById("ingest-sec-part3"), title: "Part 3: CSV Upload, Backblaze B2 & Column Mapping" },
+        part4: { el: document.getElementById("ingest-sec-part4"), title: "Part 4: Extraction, Storage & Cross-Collection Mapping" },
+        part5: { el: document.getElementById("ingest-sec-part5"), title: "Part 5: Uploading Same CSV n Times (Duplicates)" },
+        part6: { el: document.getElementById("ingest-sec-part6"), title: "Part 6: Fresh Pipeline (First-Time Upload)" },
+        part7: { el: document.getElementById("ingest-sec-part7"), title: "Part 7: Level 2 Behavioral Profiler Bridge" },
+        part8: { el: document.getElementById("ingest-sec-part8"), title: "Part 8: Refresh Pipeline (Month 2+ & Re-Uploads)" },
+        part9: { el: document.getElementById("ingest-sec-part9"), title: "Part 9: Subtle Code Caveats & Edge Cases" },
+      },
+      document.getElementById("ingest-active-sec-label")
+    );
+
+    document.querySelectorAll("[data-jump-ingest-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-jump-ingest-tab");
+        const tabBtn = document.querySelector(`[data-ingest-tab="${target}"]`);
+        if (tabBtn) {
+          tabBtn.click();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+    });
 
     document.querySelectorAll(".ll-acc-trigger").forEach((trigger) => {
       trigger.addEventListener("click", () => {
@@ -1112,10 +1175,13 @@
       .join("");
 
     host.innerHTML =
+      `<div class="ll-schema-stage">` +
       `<svg class="ll-er-svg" aria-hidden="true"></svg>` +
-      `<div class="ll-schema-cols ${twoCol ? "ll-schema-cols-2" : ""}">${colsHtml}</div>`;
+      `<div class="ll-schema-cols ${twoCol ? "ll-schema-cols-2" : ""}">${colsHtml}</div>` +
+      `</div>`;
 
-    erInstances.push({ host, edges, interactive: containerId === "er-full-canvas" });
+    const inst = { host, edges, interactive: containerId === "er-full-canvas" };
+    erInstances.push(inst);
 
     if (containerId === "er-full-canvas") {
       host.querySelectorAll(".ll-schema-box").forEach((box) => {
@@ -1123,7 +1189,7 @@
           const tbl = box.getAttribute("data-table");
           erSelectedTable = erSelectedTable === tbl ? null : tbl;
           applyErFullSelection();
-          drawConnectorsForInstance(host, edges, true);
+          drawConnectorsForInstance(inst);
         });
       });
     }
@@ -1171,79 +1237,1275 @@
     }
   }
 
-  function drawConnectorsForInstance(host, edges, isMain) {
-    const svg = host.querySelector(":scope > svg.ll-er-svg");
+  function roundedOrthoPath(pts, radius) {
+    if (!pts.length) return "";
+    if (pts.length === 2) {
+      return `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)} L ${pts[1][0].toFixed(1)} ${pts[1][1].toFixed(1)}`;
+    }
+    let d = `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+    for (let i = 1; i < pts.length - 1; i++) {
+      const [px, py] = pts[i - 1];
+      const [cx, cy] = pts[i];
+      const [nx, ny] = pts[i + 1];
+      const dx1 = cx - px, dy1 = cy - py;
+      const dx2 = nx - cx, dy2 = ny - cy;
+      const len1 = Math.hypot(dx1, dy1);
+      const len2 = Math.hypot(dx2, dy2);
+      if (len1 < 0.5 || len2 < 0.5) continue;
+      const r = Math.min(radius, len1 / 2, len2 / 2);
+      const ax = cx - (dx1 / len1) * r;
+      const ay = cy - (dy1 / len1) * r;
+      const bx = cx + (dx2 / len2) * r;
+      const by = cy + (dy2 / len2) * r;
+      d += ` L ${ax.toFixed(1)} ${ay.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)}, ${bx.toFixed(1)} ${by.toFixed(1)}`;
+    }
+    const last = pts[pts.length - 1];
+    d += ` L ${last[0].toFixed(1)} ${last[1].toFixed(1)}`;
+    return d;
+  }
+
+  function drawConnectorsForInstance(inst) {
+    const { host, edges, interactive, isFlow } = inst;
+    const stage = host.querySelector(":scope > .ll-schema-stage") || host;
+    const svg = stage.querySelector(":scope > svg.ll-er-svg");
     if (!svg) return;
     if (window.innerWidth <= 900 || host.offsetParent === null) {
       svg.innerHTML = "";
       return;
     }
 
-    const hostRect = host.getBoundingClientRect();
-    if (hostRect.width < 20 || hostRect.height < 20) return;
-    svg.setAttribute("viewBox", `0 0 ${hostRect.width} ${hostRect.height}`);
+    const stageRect = stage.getBoundingClientRect();
+    if (stageRect.width < 20 || stageRect.height < 20) return;
+    svg.setAttribute("viewBox", `0 0 ${stageRect.width} ${stageRect.height}`);
 
     let html = "";
-    let sameColCount = 0;
+    if (isFlow) {
+      const mNorm = `${host.id}-arr`;
+      const mAct = `${host.id}-arr-act`;
+      const mDim = `${host.id}-arr-dim`;
+      html +=
+        `<defs>` +
+        `<marker id="${mNorm}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">` +
+        `<path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="rgba(31,27,24,0.48)" />` +
+        `</marker>` +
+        `<marker id="${mAct}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">` +
+        `<path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#2f7d6b" />` +
+        `</marker>` +
+        `<marker id="${mDim}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">` +
+        `<path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="rgba(31,27,24,0.16)" />` +
+        `</marker>` +
+        `</defs>`;
+    }
 
-    edges.forEach(([fromKey, toKey]) => {
-      const r1El = host.querySelector(`[data-field="${fromKey}"]`);
-      const r2El = host.querySelector(`[data-field="${toKey}"]`);
+    // Measure every column and map each box to its column index
+    const colEls = [...stage.querySelectorAll(".ll-schema-col")];
+    const colBounds = colEls.map((colEl) => {
+      const boxes = [...colEl.querySelectorAll(".ll-schema-box")];
+      let l = Infinity, r = -Infinity, t = Infinity, b = -Infinity;
+      boxes.forEach((bx) => {
+        const br = bx.getBoundingClientRect();
+        l = Math.min(l, br.left - stageRect.left);
+        r = Math.max(r, br.right - stageRect.left);
+        t = Math.min(t, br.top - stageRect.top);
+        b = Math.max(b, br.bottom - stageRect.top);
+      });
+      if (!boxes.length) {
+        const cr = colEl.getBoundingClientRect();
+        l = cr.left - stageRect.left;
+        r = cr.right - stageRect.left;
+        t = cr.top - stageRect.top;
+        b = cr.bottom - stageRect.top;
+      }
+      return { left: l, right: r, top: t, bottom: b };
+    });
+
+    const colOfTable = {};
+    colEls.forEach((colEl, cIdx) => {
+      colEl.querySelectorAll(".ll-schema-box").forEach((bx) => {
+        colOfTable[bx.getAttribute("data-table")] = cIdx;
+      });
+    });
+
+    const globalTop = colBounds.length ? Math.min(...colBounds.map((b) => b.top)) : 20;
+    const globalBottom = colBounds.length ? Math.max(...colBounds.map((b) => b.bottom)) : stageRect.height - 20;
+    const midCanvasY = (globalTop + globalBottom) / 2;
+
+    // Collect valid edge items & bucket them for non-overlapping corridor tracks
+    const items = [];
+    const portTotals = {};
+    edges.forEach(([fromKey, toKey], idx) => {
+      const r1El = stage.querySelector(`[data-field="${fromKey}"]`);
+      const r2El = stage.querySelector(`[data-field="${toKey}"]`);
       if (!r1El || !r2El) return;
 
       const t1 = fromKey.split(".")[0];
       const t2 = toKey.split(".")[0];
+      const c1 = colOfTable[t1] ?? 0;
+      const c2 = colOfTable[t2] ?? 0;
+      const r1 = r1El.getBoundingClientRect();
+      const r2 = r2El.getBoundingClientRect();
+      const rawY1 = r1.top + r1.height / 2 - stageRect.top;
+      const rawY2 = r2.top + r2.height / 2 - stageRect.top;
 
+      let side1 = "R", side2 = "L";
+      if (c1 === c2) {
+        side1 = "R";
+        side2 = "R";
+      } else if (c1 > c2) {
+        side1 = "L";
+        side2 = "R";
+      }
+
+      const pKey1 = `${fromKey}:${side1}`;
+      const pKey2 = `${toKey}:${side2}`;
+      portTotals[pKey1] = (portTotals[pKey1] || 0) + 1;
+      portTotals[pKey2] = (portTotals[pKey2] || 0) + 1;
+
+      items.push({
+        idx, fromKey, toKey, t1, t2, c1, c2, r1, r2, rawY1, rawY2, side1, side2, pKey1, pKey2,
+      });
+    });
+
+    // Assign corridor slots per bucket
+    const adjBuckets = {};
+    const sameBuckets = {};
+    const skyList = [];
+    const floorList = [];
+
+    items.forEach((it) => {
+      const diff = Math.abs(it.c1 - it.c2);
+      if (diff === 0) {
+        (sameBuckets[it.c1] = sameBuckets[it.c1] || []).push(it);
+      } else if (diff === 1) {
+        const gIdx = Math.min(it.c1, it.c2);
+        (adjBuckets[gIdx] = adjBuckets[gIdx] || []).push(it);
+      } else {
+        if ((it.rawY1 + it.rawY2) / 2 < midCanvasY) {
+          skyList.push(it);
+        } else {
+          floorList.push(it);
+        }
+      }
+    });
+
+    // Sort adj buckets cleanly so vertical runs layer in order without crossings
+    Object.values(adjBuckets).forEach((arr) => {
+      arr.sort((a, b) => Math.min(a.rawY1, a.rawY2) - Math.min(b.rawY1, b.rawY2));
+      arr.forEach((it, k) => {
+        it.laneIdx = k;
+        it.laneTotal = arr.length;
+      });
+    });
+    Object.values(sameBuckets).forEach((arr) => {
+      arr.sort((a, b) => a.rawY1 - b.rawY2 - (b.rawY1 - a.rawY2));
+      arr.forEach((it, k) => {
+        it.laneIdx = k;
+        it.laneTotal = arr.length;
+      });
+    });
+    skyList.sort((a, b) => a.c1 - b.c1 || a.rawY1 - b.rawY1);
+    skyList.forEach((it, k) => {
+      it.skyIdx = k;
+      it.skyTotal = skyList.length;
+    });
+    floorList.sort((a, b) => a.c1 - b.c1 || a.rawY1 - b.rawY1);
+    floorList.forEach((it, k) => {
+      it.floorIdx = k;
+      it.floorTotal = floorList.length;
+    });
+
+    const portSeen = {};
+    function getStaggeredY(rawY, pKey) {
+      const tot = portTotals[pKey] || 1;
+      const k = portSeen[pKey] || 0;
+      portSeen[pKey] = k + 1;
+      if (tot <= 1) return rawY;
+      const spread = Math.min(10, (tot - 1) * 3);
+      return rawY - spread / 2 + (k * spread) / (tot - 1);
+    }
+
+    items.forEach((it) => {
       let isActive = false;
       let isDim = false;
-      if (isMain) {
+      if (isFlow) {
+        if (inst.selectedNode) {
+          isActive = it.t1 === inst.selectedNode || it.t2 === inst.selectedNode;
+          isDim = !isActive;
+        } else if (inst.filter && inst.filter !== "all" && inst.nodeGroups) {
+          const g1 = inst.nodeGroups[it.t1]?.includes(inst.filter);
+          const g2 = inst.nodeGroups[it.t2]?.includes(inst.filter);
+          isActive = Boolean(g1 && g2);
+          isDim = !isActive;
+        }
+      } else if (interactive) {
         if (erSelectedTable) {
-          isActive = t1 === erSelectedTable || t2 === erSelectedTable;
+          isActive = it.t1 === erSelectedTable || it.t2 === erSelectedTable;
           isDim = !isActive;
         } else if (erFullFilter !== "all") {
-          const g1 = SCHEMA_TABLES[t1]?.groups.includes(erFullFilter);
-          const g2 = SCHEMA_TABLES[t2]?.groups.includes(erFullFilter);
+          const g1 = SCHEMA_TABLES[it.t1]?.groups.includes(erFullFilter);
+          const g2 = SCHEMA_TABLES[it.t2]?.groups.includes(erFullFilter);
           isActive = Boolean(g1 && g2);
           isDim = !isActive;
         }
       }
 
-      const r1 = r1El.getBoundingClientRect();
-      const r2 = r2El.getBoundingClientRect();
-      const y1 = r1.top + r1.height / 2 - hostRect.top;
-      const y2 = r2.top + r2.height / 2 - hostRect.top;
+      const y1 = getStaggeredY(it.rawY1, it.pKey1);
+      const y2 = getStaggeredY(it.rawY2, it.pKey2);
+      const x1 =
+        it.side1 === "R"
+          ? it.r1.right - stageRect.left
+          : it.r1.left - stageRect.left;
+      const endOffset = isFlow ? 3.5 : 0;
+      const x2 =
+        it.side2 === "L"
+          ? it.r2.left - stageRect.left - endOffset
+          : it.r2.right - stageRect.left + endOffset;
 
-      let x1, x2, pathD;
-      if (r1.right < r2.left - 12) {
-        x1 = r1.right - hostRect.left;
-        x2 = r2.left - hostRect.left;
-        const mx = (x1 + x2) / 2;
-        pathD = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${mx.toFixed(1)} ${y1.toFixed(1)}, ${mx.toFixed(1)} ${y2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
-      } else if (r1.left > r2.right + 12) {
-        x1 = r1.left - hostRect.left;
-        x2 = r2.right - hostRect.left;
-        const mx = (x1 + x2) / 2;
-        pathD = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${mx.toFixed(1)} ${y1.toFixed(1)}, ${mx.toFixed(1)} ${y2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+      const pts = [[x1, y1]];
+      const diff = Math.abs(it.c1 - it.c2);
+
+      if (diff === 0) {
+        // Same column: tight staggered loop in that column's right gutter
+        const isLastCol = it.c1 === colBounds.length - 1;
+        const baseRight = colBounds[it.c1].right;
+        const maxWidth = isLastCol ? 38 : 20;
+        const step = it.laneTotal > 1 ? Math.min(7, maxWidth / (it.laneTotal + 0.5)) : 0;
+        const loopX = Math.min(stageRect.width - 8, baseRight + 10 + it.laneIdx * step);
+        pts.push([loopX, y1], [loopX, y2], [x2, y2]);
+      } else if (diff === 1) {
+        // Adjacent columns: staggered vertical channel in central band of gutter
+        const minC = Math.min(it.c1, it.c2);
+        const gutL = colBounds[minC].right + 26;
+        const gutR = colBounds[minC + 1].left - 12;
+        const usable = Math.max(12, gutR - gutL);
+        let chX;
+        if (it.laneTotal <= 1) {
+          chX = (gutL + gutR) / 2;
+        } else {
+          const step = Math.min(8, usable / (it.laneTotal - 1));
+          const span = step * (it.laneTotal - 1);
+          chX = (gutL + gutR) / 2 - span / 2 + it.laneIdx * step;
+        }
+        pts.push([chX, y1], [chX, y2], [x2, y2]);
       } else {
-        sameColCount++;
-        x1 = r1.right - hostRect.left;
-        x2 = r2.right - hostRect.left;
-        const loopX = Math.min(hostRect.width - 8, Math.max(x1, x2) + 14 + (sameColCount % 3) * 5);
-        pathD = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${loopX.toFixed(1)} ${y1.toFixed(1)}, ${loopX.toFixed(1)} ${y2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+        // Cross-column jump (>= 2 cols apart): clean overhead Skyway or Floor highway
+        const useSky = it.skyIdx !== undefined;
+        const trackIdx = useSky ? it.skyIdx : it.floorIdx;
+        const trackTot = useSky ? it.skyTotal : it.floorTotal;
+        const bandStep = trackTot > 1 ? Math.min(7.5, 34 / trackTot) : 0;
+        const routeY = useSky
+          ? Math.max(10, globalTop - 13 - trackIdx * bandStep)
+          : Math.min(stageRect.height - 10, globalBottom + 13 + trackIdx * bandStep);
+
+        const vx1 =
+          it.side1 === "R"
+            ? colBounds[it.c1].right + 12 + (trackIdx % 3) * 4
+            : colBounds[it.c1].left - 14 - (trackIdx % 3) * 4;
+        const vx2 =
+          it.side2 === "L"
+            ? colBounds[it.c2].left - 16 - (trackIdx % 3) * 4
+            : colBounds[it.c2].right + 16 + (trackIdx % 3) * 4;
+
+        pts.push([vx1, y1], [vx1, routeY], [vx2, routeY], [vx2, y2], [x2, y2]);
       }
 
+      const pathD = roundedOrthoPath(pts, 7);
       const cls = isActive ? "active" : isDim ? "dim" : "";
-      html +=
-        `<path class="ll-er-edge ${cls}" d="${pathD}" />` +
-        `<circle class="ll-er-dot ${cls}" cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="2.7" />` +
-        `<circle class="ll-er-dot ${cls}" cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="3.2" />`;
+      if (isFlow) {
+        const markId = isActive ? `${host.id}-arr-act` : isDim ? `${host.id}-arr-dim` : `${host.id}-arr`;
+        html +=
+          `<path class="ll-er-edge ${cls}" d="${pathD}" marker-end="url(#${markId})" />` +
+          `<circle class="ll-er-dot ${cls}" cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="2.8" />`;
+      } else {
+        html +=
+          `<path class="ll-er-edge ${cls}" d="${pathD}" />` +
+          `<circle class="ll-er-dot ${cls}" cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="2.7" />` +
+          `<circle class="ll-er-dot ${cls}" cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="3.2" />`;
+      }
     });
 
     svg.innerHTML = html;
   }
 
   function renderAllErDiagrams() {
-    erInstances.forEach((inst) => drawConnectorsForInstance(inst.host, inst.edges, inst.interactive));
+    erInstances.forEach((inst) => drawConnectorsForInstance(inst));
+  }
+
+  const INGESTION_FLOW_BOARDS = [
+    {
+      id: "ingest-diag-overview",
+      cols: 4,
+      captionId: "ingest-flow-caption",
+      defaultCaption:
+        "Click any box to spotlight its upstream triggers and downstream steps, or choose a phase filter above.",
+      colTitles: [
+        "Stage 1 · Auth & Store",
+        "Stage 2 · Split CSV Branches",
+        "Stage 3 · Dedup & Storage",
+        "Stage 4 · Intelligence Loop",
+      ],
+      columns: [
+        [
+          {
+            id: "jwt_auth",
+            title: "1. JWT Owner Session",
+            tag: "Auth",
+            groups: ["all", "setup"],
+            rows: [
+              { key: "token", name: "access_token / Bearer", badge: "HS256", badgeCls: "uk", meta: "verify" },
+              { key: "sub", name: "sub -> user_id", badge: "PK", badgeCls: "pk", meta: "ObjectId" },
+            ],
+          },
+          {
+            id: "shop_create",
+            title: "2. Create Shop (Part 1)",
+            tag: "POST /shops/create",
+            tone: "accent",
+            groups: ["all", "setup"],
+            rows: [
+              { key: "guard", name: "(user_id, shop_name)", badge: "UK", badgeCls: "uk", meta: "400 dup" },
+              { key: "shop_id", name: "id (UUID shop_id)", badge: "PK", badgeCls: "pk", meta: "uuid4" },
+              { key: "cycle", name: "upload_cycle", badge: "", meta: "monthly/weekly" },
+            ],
+          },
+          {
+            id: "dash_ui",
+            title: "3. Dual UI (Part 2)",
+            tag: "Overview -> Shop",
+            groups: ["all", "setup"],
+            rows: [
+              { key: "list", name: "/dashboard cards", badge: "", meta: "pulse + csv" },
+              { key: "detail", name: "/shop/{shop_id}", badge: "FK", badgeCls: "fk", meta: "6 zones" },
+            ],
+          },
+        ],
+        [
+          {
+            id: "core_upload",
+            title: "4A. Core CSV Upload",
+            tag: "Part 3 · /upload",
+            tone: "accent",
+            groups: ["all", "csv"],
+            rows: [
+              { key: "hash", name: "SHA-256 content_hash", badge: "UK", badgeCls: "uk", meta: "check B2" },
+              { key: "b2", name: "Backblaze B2 + db.files", badge: "B2", badgeCls: "pk", meta: "skip if dup" },
+              { key: "headers", name: "Peek row 0 headers", badge: "", meta: "suggest map" },
+            ],
+          },
+          {
+            id: "core_map",
+            title: "5A. Map & Process",
+            tag: "Part 3 · /process",
+            groups: ["all", "csv"],
+            rows: [
+              { key: "modal", name: "ColumnMappingModal", badge: "", meta: "arbitrary hdr" },
+              { key: "write", name: "Clean + attach shop_id", badge: "FK", badgeCls: "fk", meta: "DB write" },
+            ],
+          },
+          {
+            id: "offers_ram",
+            title: "4B. Offers CSV (RAM)",
+            tag: "No B2",
+            tone: "amber",
+            groups: ["all", "csv"],
+            rows: [
+              { key: "ram", name: "POST /offers/upload-csv", badge: "", meta: "UTF-8/Latin1" },
+              { key: "check", name: "Check all product_ids", badge: "FK", badgeCls: "fk", meta: "all-or-nothing" },
+            ],
+          },
+        ],
+        [
+          {
+            id: "cust_prod_db",
+            title: "6A. Customers & Products",
+            tag: "Parts 4 & 5",
+            tone: "accent",
+            groups: ["all", "csv"],
+            rows: [
+              { key: "cust", name: "db.customers", badge: "UK", badgeCls: "uk", meta: "(shop_id, phone)" },
+              { key: "prod", name: "db.products", badge: "UK", badgeCls: "uk", meta: "(shop_id, pid)" },
+              { key: "edit", name: "Manual Premium/Bulk", badge: "UI", badgeCls: "fk", meta: "Save & Recalc" },
+            ],
+          },
+          {
+            id: "tx_db",
+            title: "6B. Transactions Store",
+            tag: "2-Layer Shield",
+            tone: "amber",
+            groups: ["all", "csv", "intel"],
+            rows: [
+              { key: "wipe", name: "period_tag wipe (YYYY-MM)", badge: "DEL", badgeCls: "fk", meta: "month scoped" },
+              { key: "idx6", name: "6-tuple unique_row", badge: "UK", badgeCls: "uk", meta: "bulk skip" },
+            ],
+          },
+          {
+            id: "offers_db",
+            title: "6C. Offers Collection",
+            tag: "Part 5 Warning",
+            tone: "danger",
+            groups: ["all", "csv"],
+            rows: [
+              { key: "raw", name: "db.offers insert_one", badge: "NODUP", badgeCls: "warn", meta: "new uuid4()" },
+              { key: "dup", name: "n uploads -> n copies", badge: "", meta: "manual clean" },
+            ],
+          },
+        ],
+        [
+          {
+            id: "fresh_l1",
+            title: "7. Fresh / Level 1 RFM+B",
+            tag: "Part 6",
+            groups: ["all", "intel"],
+            rows: [
+              { key: "hist", name: "Read ALL shop history", badge: "ALL", badgeCls: "pk", meta: "not delta" },
+              { key: "rfmb", name: "Percentiles + MAD+IPT", badge: "", meta: "old_seg={}|prev" },
+            ],
+          },
+          {
+            id: "prof_l2",
+            title: "8. Behavior Profiler",
+            tag: "Part 7 Bridge",
+            tone: "amber",
+            groups: ["all", "intel"],
+            rows: [
+              { key: "aff", name: "30d decay Affinity + Tags", badge: "L2", badgeCls: "fk", meta: "category" },
+              { key: "picks", name: "*_id vs Fallbacks + Lift", badge: "", meta: "Logic 02 ->" },
+            ],
+          },
+          {
+            id: "refresh_db",
+            title: "9. Refresh & Persist",
+            tag: "Part 8",
+            tone: "accent",
+            groups: ["all", "intel"],
+            rows: [
+              { key: "ups", name: "db.customer_insights", badge: "PK", badgeCls: "pk", meta: "upsert + diff" },
+              { key: "dorm", name: "Absent -> dormant", badge: "", meta: "0 dropped" },
+            ],
+          },
+        ],
+      ],
+      edges: [
+        ["jwt_auth.sub", "shop_create.guard"],
+        ["shop_create.shop_id", "dash_ui.detail"],
+        ["dash_ui.detail", "core_upload.hash"],
+        ["dash_ui.detail", "offers_ram.ram"],
+        ["core_upload.headers", "core_map.modal"],
+        ["core_map.write", "cust_prod_db.cust"],
+        ["core_map.write", "tx_db.wipe"],
+        ["offers_ram.check", "offers_db.raw"],
+        ["cust_prod_db.prod", "offers_ram.check"],
+        ["tx_db.idx6", "fresh_l1.hist"],
+        ["cust_prod_db.edit", "fresh_l1.hist"],
+        ["fresh_l1.rfmb", "prof_l2.aff"],
+        ["prof_l2.picks", "refresh_db.ups"],
+        ["refresh_db.ups", "dash_ui.detail"],
+      ],
+    },
+    {
+      id: "ingest-diag-part1",
+      cols: 3,
+      colTitles: ["Step 1 · Auth & Inputs", "Step 2 · Index & UUID", "Step 3 · Mongo & UI"],
+      columns: [
+        [
+          {
+            id: "p1_ui",
+            title: "Add New Shop Modal",
+            tag: "DashboardPage.js",
+            rows: [
+              { key: "name", name: "shop_name", badge: "REQ", badgeCls: "uk", meta: "Kaveri Mart" },
+              { key: "cycle", name: "upload_cycle", badge: "", meta: "monthly|weekly" },
+            ],
+          },
+          {
+            id: "p1_jwt",
+            title: "get_current_user",
+            tag: "middleware/auth.py",
+            rows: [
+              { key: "cookie", name: "access_token / Bearer", badge: "JWT", badgeCls: "uk", meta: "HS256" },
+              { key: "uid", name: "user_id (sub)", badge: "FK", badgeCls: "fk", meta: "db.users._id" },
+            ],
+          },
+        ],
+        [
+          {
+            id: "p1_guard",
+            title: "unique_user_shop_name",
+            tag: "Compound Index",
+            tone: "amber",
+            rows: [
+              { key: "pair", name: "(user_id, shop_name)", badge: "UK", badgeCls: "uk", meta: "unique=True" },
+              { key: "err", name: "Same owner duplicate", badge: "400", badgeCls: "warn", meta: "blocked" },
+              { key: "other", name: "Different owner same name", badge: "OK", badgeCls: "pk", meta: "allowed" },
+            ],
+          },
+          {
+            id: "p1_svc",
+            title: "ShopService.create_shop",
+            tag: "shop_service.py",
+            tone: "accent",
+            rows: [
+              { key: "gen", name: "id = str(uuid.uuid4())", badge: "PK", badgeCls: "pk", meta: "public shop_id" },
+            ],
+          },
+        ],
+        [
+          {
+            id: "p1_doc",
+            title: "db.shops Document",
+            tag: "MongoDB",
+            tone: "accent",
+            rows: [
+              { key: "id", name: "id (shop_id UUID)", badge: "PK", badgeCls: "pk", meta: "b7f9c120..." },
+              { key: "uid", name: "user_id", badge: "FK", badgeCls: "fk", meta: "665f1a9c..." },
+              { key: "cycle", name: "upload_cycle", badge: "", meta: "monthly" },
+            ],
+          },
+          {
+            id: "p1_route",
+            title: "Navigate to Store",
+            tag: "React Router",
+            rows: [
+              { key: "go", name: "/shop/{shop_id}", badge: "GO", badgeCls: "pk", meta: "ShopDashboard" },
+            ],
+          },
+        ],
+      ],
+      edges: [
+        ["p1_ui.name", "p1_guard.pair"],
+        ["p1_jwt.uid", "p1_guard.pair"],
+        ["p1_guard.pair", "p1_svc.gen"],
+        ["p1_svc.gen", "p1_doc.id"],
+        ["p1_jwt.uid", "p1_doc.uid"],
+        ["p1_doc.id", "p1_route.go"],
+      ],
+    },
+    {
+      id: "ingest-diag-part2",
+      cols: 2,
+      colTitles: ["Level 1 · Shop Overview (/dashboard)", "Level 2 · Inside Shop (/shop/{shop_id})"],
+      columns: [
+        [
+          {
+            id: "p2_list",
+            title: "GET /api/shops/list",
+            tag: "DashboardPage.js",
+            rows: [
+              { key: "modal", name: "Add Shop Modal", badge: "", meta: "name + cycle" },
+              { key: "counts", name: "Store Counts", badge: "", meta: "cust/prod/tx" },
+              { key: "pulse", name: "Live Pulse Bar", badge: "", meta: "sentPct% + fail" },
+              { key: "ribbon", name: "CSV Status Ribbon", badge: "FILES", badgeCls: "pk", meta: "Uploaded/Pend" },
+              { key: "open", name: "Open Shop Button", badge: "GO", badgeCls: "pk", meta: "-> /shop/{id}" },
+            ],
+          },
+        ],
+        [
+          {
+            id: "p2_zones",
+            title: "GET /api/shops/{shop_id}",
+            tag: "Zones 1 to 5",
+            tone: "accent",
+            rows: [
+              { key: "active", name: "1. Active Delivery Ribbon", badge: "", meta: "if total>0" },
+              { key: "actions", name: "2. Offers · Monitor · Campaign", badge: "", meta: "Top Action Bar" },
+              { key: "cards", name: "3. 3 CSV Upload Cards", badge: "CSV", badgeCls: "fk", meta: "Cust/Prod/Tx" },
+              { key: "rfm", name: "4. RFMChart ($lookup)", badge: "JOIN", badgeCls: "pk", meta: "null -> boring" },
+              { key: "behav", name: "5. Behavioral Panel + Edit", badge: "EDIT", badgeCls: "fk", meta: "Save & Recalc" },
+            ],
+          },
+          {
+            id: "p2_danger",
+            title: "Zone 6 · Danger Controls",
+            tag: "Cleanup Scope",
+            tone: "danger",
+            rows: [
+              { key: "camp", name: "DELETE /campaign", badge: "SAFE", badgeCls: "fk", meta: "msgs/batch only" },
+              { key: "shop", name: "DELETE /shops/{id}", badge: "WIPE", badgeCls: "warn", meta: "all collections" },
+            ],
+          },
+        ],
+      ],
+      edges: [
+        ["p2_list.open", "p2_zones.active"],
+        ["p2_list.counts", "p2_zones.rfm"],
+        ["p2_list.ribbon", "p2_zones.cards"],
+        ["p2_zones.cards", "p2_zones.behav"],
+      ],
+    },
+    {
+      id: "ingest-diag-part3",
+      cols: 3,
+      colTitles: ["Step 1 · Upload & Hash", "SHA-256 Hash Decision", "Map Headers & Step 2 Process"],
+      columns: [
+        [
+          {
+            id: "p3_up",
+            title: "POST /upload/{data_type}",
+            tag: "Step 1",
+            rows: [
+              { key: "ext", name: "Check .csv & <= 100 MB", badge: "GUARD", badgeCls: "uk", meta: "MIME check" },
+              { key: "sha", name: "SHA-256(file_bytes)", badge: "HASH", badgeCls: "fk", meta: "64-hex digest" },
+            ],
+          },
+        ],
+        [
+          {
+            id: "p3_hit",
+            title: "Hash Match Found",
+            tag: "duplicate: true",
+            tone: "amber",
+            rows: [
+              { key: "skip", name: "Skip Backblaze B2 upload", badge: "SKIP", badgeCls: "fk", meta: "0 new B2 bytes" },
+              { key: "reuse", name: "Return existing file_id", badge: "ID", badgeCls: "uk", meta: "allow remap" },
+            ],
+          },
+          {
+            id: "p3_miss",
+            title: "New CSV Content",
+            tag: "Upload to B2",
+            tone: "accent",
+            rows: [
+              { key: "b2", name: "users/{uid}/files/{ts}_{uuid8}", badge: "B2", badgeCls: "pk", meta: "b2_file_id" },
+              { key: "db", name: "Insert db.files meta", badge: "PK", badgeCls: "pk", meta: "content_hash" },
+            ],
+          },
+        ],
+        [
+          {
+            id: "p3_map",
+            title: "Header Peek & Modal",
+            tag: "nrows = 0",
+            rows: [
+              { key: "sugg", name: "_suggest_mapping_for_type", badge: "", meta: "Buyer Mobile->phone" },
+              { key: "confirm", name: "ColumnMappingModal", badge: "UI", badgeCls: "uk", meta: "owner confirm" },
+            ],
+          },
+          {
+            id: "p3_proc",
+            title: "POST /process/{type}/{file_id}",
+            tag: "Step 2",
+            tone: "accent",
+            rows: [
+              { key: "dl", name: "Re-download B2 bytes", badge: "B2", badgeCls: "pk", meta: "rename cols" },
+              { key: "ins", name: "Write Mongo + recalc if Tx", badge: "RUN", badgeCls: "pk", meta: "L1 + L2" },
+            ],
+          },
+        ],
+      ],
+      edges: [
+        ["p3_up.sha", "p3_hit.skip"],
+        ["p3_up.sha", "p3_miss.b2"],
+        ["p3_hit.reuse", "p3_map.sugg"],
+        ["p3_miss.db", "p3_map.sugg"],
+        ["p3_map.confirm", "p3_proc.dl"],
+      ],
+    },
+    {
+      id: "ingest-diag-part4",
+      cols: 3,
+      colTitles: ["Tenant & Cloud Root", "Uploaded Entities (shop_id)", "Joined Events & Insights"],
+      columns: [
+        [
+          {
+            id: "p4_users",
+            title: "db.users",
+            tag: "Owner",
+            rows: [{ key: "id", name: "_id", badge: "PK", badgeCls: "pk", meta: "user_id" }],
+          },
+          {
+            id: "p4_shops",
+            title: "db.shops",
+            tag: "Tenant Root",
+            tone: "accent",
+            rows: [
+              { key: "id", name: "id (shop_id)", badge: "PK", badgeCls: "pk", meta: "UUID" },
+              { key: "uid", name: "user_id", badge: "FK", badgeCls: "fk", meta: "owner" },
+            ],
+          },
+          {
+            id: "p4_files",
+            title: "db.files",
+            tag: "Archive",
+            rows: [
+              { key: "id", name: "_id (file_id)", badge: "PK", badgeCls: "pk", meta: "B2 ref" },
+              { key: "sid", name: "shop_id", badge: "FK", badgeCls: "fk", meta: "UUID" },
+            ],
+          },
+        ],
+        [
+          {
+            id: "p4_cust",
+            title: "db.customers",
+            tag: "Identity Only",
+            rows: [
+              { key: "sid", name: "shop_id + file_id", badge: "FK", badgeCls: "fk", meta: "tenant" },
+              { key: "cid", name: "customer_id (or phone)", badge: "UK", badgeCls: "uk", meta: "C1" },
+            ],
+          },
+          {
+            id: "p4_prod",
+            title: "db.products",
+            tag: "Catalog",
+            rows: [
+              { key: "sid", name: "shop_id", badge: "FK", badgeCls: "fk", meta: "tenant" },
+              { key: "pid", name: "product_id", badge: "PK", badgeCls: "pk", meta: "P04" },
+              { key: "tags", name: "is_premium / is_bulk", badge: "", meta: "Q80 + regex" },
+            ],
+          },
+          {
+            id: "p4_off",
+            title: "db.offers",
+            tag: "Promotions",
+            tone: "amber",
+            rows: [
+              { key: "sid", name: "shop_id", badge: "FK", badgeCls: "fk", meta: "tenant" },
+              { key: "pids", name: "product_ids[]", badge: "FK", badgeCls: "fk", meta: "checked in DB" },
+            ],
+          },
+        ],
+        [
+          {
+            id: "p4_tx",
+            title: "db.transactions",
+            tag: "Purchase Lines",
+            tone: "accent",
+            rows: [
+              { key: "cid", name: "customer_id", badge: "FK", badgeCls: "fk", meta: "-> Customers" },
+              { key: "pid", name: "product_id + category", badge: "FK", badgeCls: "fk", meta: "-> Products" },
+              { key: "ptag", name: "period_tag", badge: "", meta: "2026-05" },
+            ],
+          },
+          {
+            id: "p4_ins",
+            title: "db.customer_insights",
+            tag: "Unified Output",
+            tone: "accent",
+            rows: [
+              { key: "key", name: "(shop_id, customer_id)", badge: "UK", badgeCls: "uk", meta: "1 doc/buyer" },
+              { key: "data", name: "RFM+B + L2 favorites", badge: "", meta: "-> Offers" },
+            ],
+          },
+        ],
+      ],
+      edges: [
+        ["p4_users.id", "p4_shops.uid"],
+        ["p4_shops.id", "p4_files.sid"],
+        ["p4_files.id", "p4_cust.sid"],
+        ["p4_shops.id", "p4_cust.sid"],
+        ["p4_shops.id", "p4_prod.sid"],
+        ["p4_shops.id", "p4_off.sid"],
+        ["p4_cust.cid", "p4_tx.cid"],
+        ["p4_prod.pid", "p4_tx.pid"],
+        ["p4_prod.pid", "p4_off.pids"],
+        ["p4_tx.ptag", "p4_ins.key"],
+        ["p4_ins.data", "p4_off.pids"],
+      ],
+    },
+    {
+      id: "ingest-diag-part5",
+      cols: 3,
+      colTitles: ["Trigger & File Hash Layer", "Catalog Upsert Layers", "Transactions & Offers Layers"],
+      columns: [
+        [
+          {
+            id: "p5_trig",
+            title: "n-th CSV Re-Upload",
+            tag: "Same File 5x",
+            rows: [
+              { key: "same", name: "Identical bytes uploaded", badge: "SHA", badgeCls: "uk", meta: "tries 2..5" },
+              { key: "edit", name: "1 comma edited", badge: "NEW", badgeCls: "fk", meta: "new B2 audit" },
+            ],
+          },
+          {
+            id: "p5_b2",
+            title: "1. Backblaze B2 & db.files",
+            tag: "SHA-256 Index",
+            tone: "accent",
+            rows: [
+              { key: "idx", name: "unique_file_content_hash", badge: "UK", badgeCls: "uk", meta: "4-field key" },
+              { key: "act", name: "Skip B2 upload on match", badge: "OK", badgeCls: "pk", meta: "duplicate: true" },
+            ],
+          },
+        ],
+        [
+          {
+            id: "p5_cust",
+            title: "2. Customers (db.customers)",
+            tag: "Double Dedup",
+            tone: "accent",
+            rows: [
+              { key: "mem", name: "Python in-file phone dedup", badge: "1st", badgeCls: "pk", meta: "skip blank" },
+              { key: "ups", name: "Upsert (shop_id, phone)", badge: "UK", badgeCls: "uk", meta: "keep first_seen" },
+            ],
+          },
+          {
+            id: "p5_prod",
+            title: "3. Products (db.products)",
+            tag: "Accumulation",
+            tone: "accent",
+            rows: [
+              { key: "ups", name: "Upsert (shop_id, product_id)", badge: "UK", badgeCls: "uk", meta: "0 dup SKUs" },
+              { key: "keep", name: "Older SKUs stay intact", badge: "OK", badgeCls: "pk", meta: "no delete" },
+            ],
+          },
+        ],
+        [
+          {
+            id: "p5_tx",
+            title: "4. Transactions",
+            tag: "2-Layer Shield",
+            tone: "amber",
+            rows: [
+              { key: "layA", name: "Layer A: delete period_tag", badge: "WIPE", badgeCls: "fk", meta: "same YYYY-MM" },
+              { key: "layB", name: "Layer B: 6-tuple unique idx", badge: "UK", badgeCls: "uk", meta: "ordered=False" },
+            ],
+          },
+          {
+            id: "p5_off",
+            title: "5. Offers CSV",
+            tag: "Exception!",
+            tone: "danger",
+            rows: [
+              { key: "nob2", name: "Bypasses B2 & db.files", badge: "SKIP", badgeCls: "warn", meta: "direct RAM" },
+              { key: "ins", name: "insert_one() new uuid4()", badge: "NODUP", badgeCls: "warn", meta: "3x = 3x offers!" },
+            ],
+          },
+        ],
+      ],
+      edges: [
+        ["p5_trig.same", "p5_b2.idx"],
+        ["p5_trig.edit", "p5_cust.mem"],
+        ["p5_b2.act", "p5_cust.ups"],
+        ["p5_b2.act", "p5_prod.ups"],
+        ["p5_b2.act", "p5_tx.layA"],
+        ["p5_trig.same", "p5_off.nob2"],
+      ],
+    },
+    {
+      id: "ingest-diag-part6",
+      cols: 3,
+      colTitles: ["Step 1 · Trigger & Init", "Step 2 · Aggregate & Rank", "Step 3 · Dynamic Waterfall"],
+      columns: [
+        [
+          {
+            id: "p6_trig",
+            title: "CSV Auto-Run Matrix",
+            tag: "Month 1 Triggers",
+            rows: [
+              { key: "cp", name: "Customers / Products CSV", badge: "NO", badgeCls: "uk", meta: "no auto run" },
+              { key: "tx", name: "Transactions CSV / Edit Save", badge: "RUN", badgeCls: "pk", meta: "triggers L1+L2" },
+            ],
+          },
+          {
+            id: "p6_init",
+            title: "Fresh State Setup",
+            tag: "old_segments = {}",
+            rows: [
+              { key: "clk", name: "today = tx_max (2026-05-30)", badge: "CLK", badgeCls: "fk", meta: "staleness logged" },
+              { key: "prev", name: "previous_segment = None", badge: "", meta: "was_high=False" },
+            ],
+          },
+        ],
+        [
+          {
+            id: "p6_agg",
+            title: "6 Raw Customer Metrics",
+            tag: "All shop_id Rows",
+            tone: "accent",
+            rows: [
+              { key: "rfm", name: "R(days), F(dates), M(Rs)", badge: "RFM", badgeCls: "pk", meta: "Asha:0d,2v,4.2k" },
+              { key: "bulk", name: "count, qty, bulkiness, IPT", badge: "B", badgeCls: "pk", meta: "qty / freq" },
+            ],
+          },
+          {
+            id: "p6_rank",
+            title: "Adaptive Percentiles",
+            tag: "compute_dynamic_rfm_b",
+            tone: "accent",
+            rows: [
+              { key: "prfm", name: "p_r, p_f, p_m, p_b", badge: "0..1", badgeCls: "uk", meta: "empirical" },
+              { key: "val", name: "value_score = (p_r+p_f+p_m)/3", badge: "VAL", badgeCls: "pk", meta: "Asha: 0.958" },
+            ],
+          },
+        ],
+        [
+          {
+            id: "p6_cut",
+            title: "Dynamic Store Thresholds",
+            tag: "MAD + IPT",
+            tone: "amber",
+            rows: [
+              { key: "pct", name: "p80_value=0.858 | p25=0.375", badge: "CUT", badgeCls: "fk", meta: "cohort-driven" },
+              { key: "ch", name: "base_churn_thresh = 18.12d", badge: "MAD", badgeCls: "fk", meta: "2*med / sigma / IPT" },
+            ],
+          },
+          {
+            id: "p6_seg",
+            title: "Assigned Segments -> DB",
+            tag: "5 Waterfall Tiers",
+            tone: "accent",
+            rows: [
+              { key: "res", name: "Asha->vip | Ravi->loyal", badge: "OUT", badgeCls: "pk", meta: "Neha->bulk" },
+              { key: "guard", name: "Vikram: p_m<0.6 -> boring", badge: "SAFE", badgeCls: "uk", meta: "-> Part 7" },
+            ],
+          },
+        ],
+      ],
+      edges: [
+        ["p6_trig.tx", "p6_init.clk"],
+        ["p6_init.clk", "p6_agg.rfm"],
+        ["p6_agg.bulk", "p6_rank.prfm"],
+        ["p6_rank.val", "p6_cut.pct"],
+        ["p6_cut.ch", "p6_seg.res"],
+      ],
+    },
+    {
+      id: "ingest-diag-part7",
+      cols: 3,
+      colTitles: ["Inputs From Level 1", "build_customer_profiles()", "Storage Split & Consumers"],
+      columns: [
+        [
+          {
+            id: "p7_in",
+            title: "Inputs Handed to Profiler",
+            tag: "insights_service.py",
+            rows: [
+              { key: "tx", name: "tx_df (all shop history)", badge: "DF", badgeCls: "uk", meta: "Mongo rows" },
+              { key: "prod", name: "products_df + overrides", badge: "DF", badgeCls: "uk", meta: "Q80 / UI flags" },
+              { key: "seg", name: "today + segment_map", badge: "MAP", badgeCls: "pk", meta: "Level 1 output" },
+            ],
+          },
+        ],
+        [
+          {
+            id: "p7_ab",
+            title: "Steps A & B · Tags & Taste",
+            tag: "level2_profiler.py",
+            tone: "accent",
+            rows: [
+              { key: "tag", name: "Step A: Premium Q80 + Bulk", badge: "A", badgeCls: "pk", meta: "see Logic 02" },
+              { key: "aff", name: "Step B: 30d Decay Affinity", badge: "B", badgeCls: "pk", meta: "favorite_cat" },
+            ],
+          },
+          {
+            id: "p7_cd",
+            title: "Steps C & D · Picks & Lift",
+            tag: "level2_profiler.py",
+            tone: "amber",
+            rows: [
+              { key: "ids", name: "Step C: *_id vs Fallback + TopN", badge: "C", badgeCls: "fk", meta: "10 / 8 / 5" },
+              { key: "lift", name: "Step D: 2-Tier Basket Lift", badge: "D", badgeCls: "fk", meta: "co_cnt >= 2" },
+            ],
+          },
+        ],
+        [
+          {
+            id: "p7_store",
+            title: "3-Collection Storage Split",
+            tag: "MongoDB",
+            tone: "accent",
+            rows: [
+              { key: "ins", name: "db.customer_insights", badge: "TRUTH", badgeCls: "pk", meta: "L1 + 15 L2 fields" },
+              { key: "cust", name: "db.customers / products", badge: "SPLIT", badgeCls: "uk", meta: "identity / flags" },
+            ],
+          },
+          {
+            id: "p7_use",
+            title: "Downstream Activation",
+            tag: "Consumers",
+            rows: [
+              { key: "off", name: "OffersService (3-Stage)", badge: "ID", badgeCls: "pk", meta: "reads *_id only" },
+              { key: "msg", name: "BatchService + Shop UI", badge: "TXT", badgeCls: "fk", meta: "{{vars}} + chips" },
+            ],
+          },
+        ],
+      ],
+      edges: [
+        ["p7_in.tx", "p7_ab.tag"],
+        ["p7_in.prod", "p7_ab.tag"],
+        ["p7_in.seg", "p7_cd.ids"],
+        ["p7_ab.aff", "p7_cd.ids"],
+        ["p7_cd.lift", "p7_store.ins"],
+        ["p7_store.ins", "p7_use.off"],
+        ["p7_store.ins", "p7_use.msg"],
+      ],
+    },
+    {
+      id: "ingest-diag-part8",
+      cols: 3,
+      colTitles: ["Step 1 · Period & Snapshot", "Step 2 · Full-History Re-Score", "Step 3 · Upsert & Dormant Sweep"],
+      columns: [
+        [
+          {
+            id: "p8_write",
+            title: "Month 2 / Flag Trigger",
+            tag: "June 2026 CSV",
+            rows: [
+              { key: "m2", name: "Insert 2026-06 (keep 05)", badge: "ADD", badgeCls: "pk", meta: "or wipe 05 only" },
+              { key: "all", name: "Load May + June history", badge: "ALL", badgeCls: "uk", meta: "never delta-only" },
+            ],
+          },
+          {
+            id: "p8_snap",
+            title: "Snapshot Previous Tier",
+            tag: "Before Recalc",
+            tone: "amber",
+            rows: [
+              { key: "prev", name: "old_segments -> previous_seg", badge: "SNAP", badgeCls: "fk", meta: "Ravi: loyal" },
+              { key: "high", name: "was_high_tier = True/False", badge: "FLAG", badgeCls: "fk", meta: "protects drops" },
+            ],
+          },
+        ],
+        [
+          {
+            id: "p8_clk",
+            title: "Advance Clock & Churn",
+            tag: "today +31d",
+            tone: "accent",
+            rows: [
+              { key: "rshift", name: "today = 2026-06-30 (+31d)", badge: "CLK", badgeCls: "pk", meta: "Ravi: 4d->35d" },
+              { key: "m2sum", name: "Asha M: 4.2k->7.7k (F 2->4)", badge: "SUM", badgeCls: "pk", meta: "cumulative" },
+            ],
+          },
+          {
+            id: "p8_l2",
+            title: "Level 2 Time Decay",
+            tag: "30-Day Half-Life",
+            rows: [
+              { key: "dec", name: "May weights * ~0.49x", badge: "EXP", badgeCls: "fk", meta: "June buys lead" },
+              { key: "cap", name: "Resize top_n_product_ids", badge: "CAP", badgeCls: "uk", meta: "loyal 10 -> risk 5" },
+            ],
+          },
+        ],
+        [
+          {
+            id: "p8_ups",
+            title: "Non-Destructive Upsert",
+            tag: "db.customer_insights",
+            tone: "accent",
+            rows: [
+              { key: "chg", name: "segment_changed = (prev!=new)", badge: "DIFF", badgeCls: "pk", meta: "Ravi -> at_risk" },
+              { key: "ts", name: "Update timestamps", badge: "OK", badgeCls: "pk", meta: "powers win-back" },
+            ],
+          },
+          {
+            id: "p8_dorm",
+            title: "Absent Buyer Sweep",
+            tag: "Zero Drops",
+            tone: "danger",
+            rows: [
+              { key: "miss", name: "In old insights, 0 remaining Tx", badge: "SWEEP", badgeCls: "warn", meta: "e.g. period wipe" },
+              { key: "set", name: "Flip segment = \"dormant\"", badge: "SAFE", badgeCls: "uk", meta: "record retained" },
+            ],
+          },
+        ],
+      ],
+      edges: [
+        ["p8_write.all", "p8_snap.prev"],
+        ["p8_snap.high", "p8_clk.rshift"],
+        ["p8_write.m2", "p8_clk.m2sum"],
+        ["p8_clk.rshift", "p8_l2.dec"],
+        ["p8_l2.cap", "p8_ups.chg"],
+        ["p8_snap.prev", "p8_ups.chg"],
+        ["p8_snap.prev", "p8_dorm.miss"],
+        ["p8_dorm.miss", "p8_dorm.set"],
+      ],
+    },
+    {
+      id: "ingest-diag-part9",
+      cols: 2,
+      colTitles: ["Upload & Order Caveats (#1, #2, #5)", "Keys, Fallbacks & Deletion (#3, #4, #6)"],
+      columns: [
+        [
+          {
+            id: "p9_up",
+            title: "Upload Pipeline Edge Cases",
+            tag: "Before Uploading",
+            tone: "danger",
+            rows: [
+              { key: "c1", name: "#1 Offers CSV Re-Upload", badge: "NODUP", badgeCls: "warn", meta: "appends dup rows" },
+              { key: "c2", name: "#2 Products Uploaded Last", badge: "ORDER", badgeCls: "warn", meta: "Tx stamped Unknown" },
+            ],
+          },
+          {
+            id: "p9_ext",
+            title: "File Extension Guard vs Parser",
+            tag: "Route Rule #5",
+            rows: [
+              { key: "c5", name: "/upload/{type} checks .csv", badge: ".CSV", badgeCls: "uk", meta: "strict in UI" },
+            ],
+          },
+        ],
+        [
+          {
+            id: "p9_keys",
+            title: "ID Separation & Join Keys",
+            tag: "Caveats #3 & #6",
+            tone: "amber",
+            rows: [
+              { key: "c3", name: "#3 Personal *_id vs Fallbacks", badge: "SPLIT", badgeCls: "fk", meta: "score vs WhatsApp" },
+              { key: "c6", name: "#6 phone vs customer_id join", badge: "KEY", badgeCls: "uk", meta: "$ifNull alignment" },
+            ],
+          },
+          {
+            id: "p9_del",
+            title: "Deletion Cleanup Scope",
+            tag: "Caveat #4",
+            rows: [
+              { key: "fdel", name: "DELETE /files/file/{id}", badge: "B2+DB", badgeCls: "pk", meta: "removes B2 + meta" },
+              { key: "sdel", name: "DELETE /shops/{id}", badge: "DB ONLY", badgeCls: "fk", meta: "11 colls, keeps B2" },
+            ],
+          },
+        ],
+      ],
+      edges: [
+        ["p9_up.c2", "p9_keys.c3"],
+        ["p9_up.c2", "p9_keys.c6"],
+        ["p9_ext.c5", "p9_del.fdel"],
+        ["p9_keys.c6", "p9_del.sdel"],
+      ],
+    },
+  ];
+
+  function renderFlowDiagramBoard(spec) {
+    const host = document.getElementById(spec.id);
+    if (!host) return;
+
+    const nodeGroups = {};
+    const flatNodes = [];
+    spec.columns.forEach((colNodes) =>
+      colNodes.forEach((n) => {
+        flatNodes.push(n);
+        if (n.groups) nodeGroups[n.id] = n.groups;
+      })
+    );
+
+    const colsClass =
+      spec.cols === 4 ? "ll-schema-cols-4" : spec.cols === 2 ? "ll-schema-cols-2" : "";
+
+    const colsHtml = spec.columns
+      .map((colNodes, idx) => {
+        const colHead =
+          spec.colTitles && spec.colTitles[idx]
+            ? `<div class="ll-schema-col-label">${spec.colTitles[idx]}</div>`
+            : "";
+        const boxesHtml = colNodes
+          .map((node) => {
+            const toneCls =
+              node.tone === "accent"
+                ? "box-accent"
+                : node.tone === "amber"
+                ? "box-amber"
+                : node.tone === "danger"
+                ? "box-danger"
+                : "";
+            const rowsHtml = node.rows
+              .map((r) => {
+                const badge = r.badge
+                  ? `<span class="ll-skey ${r.badgeCls || "uk"}">${r.badge}</span>`
+                  : "";
+                return (
+                  `<div class="ll-srow" data-field="${node.id}.${r.key}">` +
+                  `<span class="ll-sname">${r.name}</span>` +
+                  `<span class="ll-smeta">${badge}<span>${r.meta}</span></span>` +
+                  `</div>`
+                );
+              })
+              .join("");
+
+            const mobLinks = spec.edges
+              .filter(([a, b]) => a.startsWith(node.id + ".") || b.startsWith(node.id + "."))
+              .map(([a, b]) => `<span class="ll-stat-chip">${a.split(".")[0]} &rarr; ${b.split(".")[0]}</span>`)
+              .join("");
+
+            return (
+              `<div class="ll-schema-box ${toneCls}" data-table="${node.id}">` +
+              `<div class="ll-shead"><span>${node.title}</span><span class="ll-shead-tag">${node.tag}</span></div>` +
+              `<div class="ll-srows">${rowsHtml}</div>` +
+              (mobLinks ? `<div class="ll-schema-mob-links">${mobLinks}</div>` : "") +
+              `</div>`
+            );
+          })
+          .join("");
+        return `<div class="ll-schema-col">${colHead}${boxesHtml}</div>`;
+      })
+      .join("");
+
+    host.innerHTML =
+      `<div class="ll-schema-stage">` +
+      `<svg class="ll-er-svg" aria-hidden="true"></svg>` +
+      `<div class="ll-schema-cols ${colsClass}">${colsHtml}</div>` +
+      `</div>`;
+
+    const inst = {
+      host,
+      edges: spec.edges,
+      interactive: true,
+      isFlow: true,
+      selectedNode: null,
+      filter: "all",
+      nodeGroups,
+    };
+    erInstances.push(inst);
+
+    function applyFlowSelection() {
+      const connected = new Set();
+      if (inst.selectedNode) {
+        connected.add(inst.selectedNode);
+        spec.edges.forEach(([a, b]) => {
+          const ta = a.split(".")[0];
+          const tb = b.split(".")[0];
+          if (ta === inst.selectedNode) connected.add(tb);
+          if (tb === inst.selectedNode) connected.add(ta);
+        });
+      }
+      host.querySelectorAll(".ll-schema-box").forEach((box) => {
+        const nid = box.getAttribute("data-table");
+        const groups = nodeGroups[nid];
+        const matchesFilter = inst.filter === "all" || (groups && groups.includes(inst.filter));
+        const matchesSelected = !inst.selectedNode || connected.has(nid);
+        box.classList.toggle("is-selected", nid === inst.selectedNode);
+        box.classList.toggle("is-dim", !(matchesFilter && matchesSelected));
+      });
+      if (spec.captionId) {
+        const capEl = document.getElementById(spec.captionId);
+        if (capEl) {
+          if (inst.selectedNode) {
+            const nodeObj = flatNodes.find((n) => n.id === inst.selectedNode);
+            const relCount = spec.edges.filter(
+              ([a, b]) => a.startsWith(inst.selectedNode + ".") || b.startsWith(inst.selectedNode + ".")
+            ).length;
+            capEl.innerHTML =
+              `Selected <strong>${nodeObj ? nodeObj.title : inst.selectedNode}</strong> ` +
+              `(${relCount} direct flow links highlighted) — Click again to clear.`;
+          } else {
+            capEl.textContent = spec.defaultCaption || "";
+          }
+        }
+      }
+    }
+
+    host.querySelectorAll(".ll-schema-box").forEach((box) => {
+      box.addEventListener("click", () => {
+        const nid = box.getAttribute("data-table");
+        inst.selectedNode = inst.selectedNode === nid ? null : nid;
+        applyFlowSelection();
+        drawConnectorsForInstance(inst);
+      });
+    });
+
+    if (spec.id === "ingest-diag-overview") {
+      const filterBtns = document.querySelectorAll("#ingest-flow-filter-bar [data-ingest-flow-filter]");
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          inst.filter = btn.getAttribute("data-ingest-flow-filter") || "all";
+          inst.selectedNode = null;
+          filterBtns.forEach((b) => b.classList.toggle("ll-btn-active", b === btn));
+          applyFlowSelection();
+          drawConnectorsForInstance(inst);
+        });
+      });
+    }
   }
 
   function initSchemaDiagrams() {
@@ -1311,6 +2573,8 @@
       ],
       true
     );
+
+    INGESTION_FLOW_BOARDS.forEach(renderFlowDiagramBoard);
 
     const filterBtns = document.querySelectorAll("#er-filter-bar [data-er-filter]");
     filterBtns.forEach((btn) => {
